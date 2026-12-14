@@ -12,24 +12,28 @@
 \contentsline {section}{\numberline {2.3}Các mô hình học máy và phương pháp giải thích hậu kiểm}{12}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Mô hình học máy tiền huấn luyện}{12}{subsection.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}Các phương pháp giải thích hậu kiểm}{13}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Hệ thống 11 độ đo định lượng và đánh giá công bằng}{14}{section.2.4}%
+\contentsline {section}{\numberline {2.4}Hệ thống 11 độ đo định lượng và đánh giá công bằng}{13}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Độ trung thực theo lời giải thích chuẩn (Ground-truth Faithfulness)}{14}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Độ trung thực dự đoán (Predictive Faithfulness)}{15}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.2}Độ trung thực dự đoán (Predictive Faithfulness)}{14}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Độ ổn định (Stability)}{15}{subsection.2.4.3}%
 \contentsline {subsection}{\numberline {2.4.4}Đánh giá tính công bằng (Fairness)}{16}{subsection.2.4.4}%
 \contentsline {section}{\numberline {2.5}Tổng hợp kết quả và nhận xét chính của nhóm tác giả}{16}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Triển khai thực nghiệm của nhóm nghiên cứu}{17}{chapter.3}%
+\contentsline {chapter}{\numberline {3}Triển khai thực nghiệm của nhóm}{17}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Mục tiêu và kịch bản thực nghiệm}{17}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Môi trường triển khai và cấu hình hệ thống}{17}{section.3.2}%
 \contentsline {section}{\numberline {3.3}Kết quả tái lập thực nghiệm trên bộ dữ liệu chuẩn}{18}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Đánh giá độ trung thực trên mô hình Hồi quy Logistic (LR)}{18}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Đánh giá độ ổn định (Stability) trên mô hình LR}{19}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}{20}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Kết quả thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}{21}{section.3.4}%
-\contentsline {chapter}{\numberline {4}Phân tích mở rộng tài liệu}{24}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}{24}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Đánh giá ưu điểm và hạn chế của OpenXAI}{24}{section.4.2}%
-\contentsline {chapter}{\numberline {5}Liên hệ với định hướng nghiên cứu của nhóm}{26}{chapter.5}%
-\contentsline {chapter}{Kết luận}{27}{chapter*.4}%
-\contentsline {chapter}{Tài liệu tham khảo}{28}{chapter*.5}%
-\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{29}{appendix.A}%
+\contentsline {section}{\numberline {3.4}Thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}{21}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Thực nghiệm mở rộng: Tích hợp mô hình cây (Random Forest và TreeSHAP)}{23}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Động cơ nghiên cứu và thiết kế kiến trúc tích hợp}{23}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Kết quả đánh giá hiệu năng và độ trung thực trên mô hình Random Forest}{23}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Đối chiếu liên mô hình: LR, ANN và Random Forest trên tập Adult Income}{24}{subsection.3.5.3}%
+\contentsline {chapter}{\numberline {4}Phân tích mở rộng tài liệu}{26}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}{26}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Đánh giá ưu điểm và hạn chế của OpenXAI}{26}{section.4.2}%
+\contentsline {chapter}{\numberline {5}Liên hệ với định hướng nghiên cứu của nhóm}{28}{chapter.5}%
+\contentsline {chapter}{Kết luận}{29}{chapter*.4}%
+\contentsline {chapter}{Tài liệu tham khảo}{31}{chapter*.5}%
+\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{32}{appendix.A}%

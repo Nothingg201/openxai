@@ -207,10 +207,10 @@
 % TRANG TÓM TẮT
 % ========================================================
 \begin{preamble}{Tóm tắt}
-Trí tuệ nhân tạo có thể giải thích được (Explainable AI -- XAI) đóng vai trò then chốt trong việc xây dựng niềm tin và đảm bảo tính minh bạch cho các hệ thống học máy hiện đại, đặc biệt trong các lĩnh vực rủi ro cao như tài chính, y tế và tư pháp. Tuy nhiên, việc đánh giá khách quan và so sánh công bằng giữa các phương pháp giải thích hậu kiểm (post-hoc explanation methods) vẫn gặp nhiều thách thức do thiếu một khung chuẩn thống nhất về dữ liệu, mô hình và các độ đo đánh giá.
+Trí tuệ nhân tạo có thể giải thích được (XAI) đóng vai trò quan trọng trong việc xây dựng niềm tin và đảm bảo tính minh bạch cho các hệ thống học máy hiện đại, đặc biệt trong các lĩnh vực có tính rủi ro cao như tài chính, y tế và tư pháp. Tuy nhiên, việc đánh giá khách quan và so sánh công bằng giữa các phương pháp giải thích hậu kiểm (post-hoc explanation methods) vẫn gặp nhiều thách thức do thiếu một khung chuẩn thống nhất về dữ liệu, mô hình và các độ đo đánh giá.
 
 \vspace{0.25cm}
-Báo cáo này tập trung nghiên cứu, phân tích và triển khai thực nghiệm khung đánh giá mã nguồn mở \textbf{OpenXAI} (Agarwal và cộng sự, 2022) — một hệ sinh thái toàn diện bao gồm bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}, các bộ dữ liệu thực tế đa lĩnh vực, các mô hình học máy chuẩn hóa (LR, ANN) cùng hệ thống 11 độ đo định lượng trên ba trụ cột cốt lõi: độ trung thực (faithfulness), độ ổn định (stability) và tính công bằng (fairness). Bên cạnh việc tái lập các kết quả chuẩn đối sánh (benchmark) của bài báo gốc, nhóm nghiên cứu còn mở rộng thực nghiệm đánh giá sự đánh đổi giữa chi phí thời gian tính toán và chất lượng giải thích khi thay đổi siêu tham số số lượng mẫu nhiễu ($n_{\text{samples}}$) của các phương pháp dựa trên nhiễu như LIME và SHAP.
+Báo cáo này tập trung tìm hiểu và triển khai thực nghiệm trên \textbf{OpenXAI} (Agarwal và cộng sự, 2022) — một khung đánh giá mã nguồn mở cung cấp bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}, các tập dữ liệu thực tế đa lĩnh vực, các mô hình học máy tiêu chuẩn (LR, ANN) cùng hệ thống 11 độ đo định lượng xoay quanh ba khía cạnh: độ trung thực, độ ổn định và tính công bằng. Ngoài việc tái lập lại các kết quả thực nghiệm chuẩn từ bài báo gốc, nhóm còn mở rộng thực nghiệm để phân tích sự đánh đổi giữa thời gian tính toán và chất lượng giải thích khi thay đổi số lượng mẫu nhiễu ($n_{\text{samples}}$) ở các phương pháp như LIME và SHAP.
 
 \vspace{0.5cm}
 \noindent\textbf{Từ khóa:} Explainable AI (XAI), OpenXAI, Giải thích hậu kiểm (Post-hoc Explanations), Độ trung thực (Faithfulness), Độ ổn định (Stability), Tính công bằng (Fairness).
@@ -270,67 +270,66 @@ XAI & Explainable Artificial Intelligence & Trí tuệ nhân tạo có thể gi�
 \chapter{Giới thiệu và phân tích nội dung bài báo}
 
 \section{Bối cảnh nghiên cứu và đặt vấn đề}
-Trong những năm gần đây, các mô hình học máy (Machine Learning -- ML) ngày càng được ứng dụng sâu rộng vào những bài toán ra quyết định có mức độ rủi ro cao (high-stakes domains) như thẩm định tín dụng, chẩn đoán y khoa, tuyển dụng nhân sự và hỗ trợ xét xử tư pháp. Tuy đạt được độ chính xác dự đoán vượt trội, phần lớn các mô hình hiện đại (như mạng nơ-ron sâu hay các mô hình tổ hợp phức tạp) lại hoạt động như những ``hộp đen'' (black-box), khiến người dùng cuối, chuyên gia nghiệp vụ và cơ quan quản lý khó có thể hiểu được cơ sở đằng sau từng quyết định dự đoán.
+Trong những năm gần đây, các mô hình học máy (ML) ngày càng được ứng dụng phổ biến vào những bài toán ra quyết định có độ rủi ro cao như thẩm định tín dụng, chẩn đoán y khoa, tuyển dụng nhân sự hay hỗ trợ xét xử tư pháp. Dù mang lại độ chính xác dự đoán khá cao, phần lớn các mô hình hiện đại (như mạng nơ-ron sâu hay các mô hình tổ hợp phức tạp) lại hoạt động như những ``hộp đen'' (black-box). Điều này khiến người dùng cuối, chuyên gia nghiệp vụ lẫn các cơ quan quản lý rất khó nắm bắt được cơ sở đằng sau mỗi quyết định của mô hình.
 
-Để khắc phục hạn chế này, lĩnh vực Trí tuệ nhân tạo có thể giải thích được (Explainable AI -- XAI) đã phát triển mạnh mẽ với hàng loạt phương pháp giải thích hậu kiểm (post-hoc explanation methods) nhằm gán trọng số đóng góp cho từng đặc trưng đầu vào (feature attribution), tiêu biểu như LIME~\cite{ribeiro2016lime}, SHAP~\cite{lundberg2017shap}, Vanilla Gradients, SmoothGrad~\cite{smilkov2017smoothgrad} hay Integrated Gradients~\cite{sundararajan2017ig}. Tuy nhiên, khi số lượng phương pháp giải thích ngày càng nhiều, cộng đồng nghiên cứu và thực hành lại phải đối mặt với một bài toán lớn: \textbf{làm thế nào để đánh giá khách quan và lựa chọn phương pháp giải thích đáng tin cậy nhất?}
+Để giải quyết bài toán này, lĩnh vực Trí tuệ nhân tạo có thể giải thích được (XAI) đã phát triển mạnh mẽ với nhiều phương pháp giải thích hậu kiểm (post-hoc) nhằm lượng hóa mức độ đóng góp của từng đặc trưng đầu vào, tiêu biểu như LIME~\cite{ribeiro2016lime}, SHAP~\cite{lundberg2017shap}, Vanilla Gradients, SmoothGrad~\cite{smilkov2017smoothgrad} hay Integrated Gradients~\cite{sundararajan2017ig}. Tuy nhiên, khi số lượng phương pháp ngày càng đa dạng, cộng đồng nghiên cứu lại nảy sinh một thách thức mới: \textbf{làm thế nào để đánh giá khách quan và chọn ra phương pháp giải thích đáng tin cậy nhất?}
 
-Phân tích thực trạng các nghiên cứu tiền nhiệm cho thấy bốn khoảng trống nghiêm trọng cản trở việc chuẩn hóa đánh giá XAI:
+Tổng hợp từ các nghiên cứu trước đây, có bốn hạn chế lớn đang cản trở việc chuẩn hóa đánh giá trong XAI:
 \begin{itemize}
-    \item \textbf{Thiếu bộ dữ liệu chuẩn và lời giải thích chuẩn (ground-truth explanations):} Các bộ dữ liệu thực tế hiếm khi có sẵn lời giải thích đúng tuyệt đối để đối chiếu, trong khi các bộ dữ liệu tổng hợp trước đây thường mắc lỗi về tính tương quan giữa các đặc trưng hoặc sự chồng lấn cục bộ, làm sai lệch bản chất đánh giá.
-    \item \textbf{Độ đo phân tán và thiếu nhất quán:} Nhiều công trình chỉ đánh giá một khía cạnh đơn lẻ (chẳng hạn chỉ xem xét độ trung thực mà bỏ qua độ ổn định hay tính công bằng), dẫn đến những kết luận mâu thuẫn nhau giữa các bài báo.
-    \item \textbf{Khó khăn trong việc tái lập (reproducibility):} Các mã nguồn thử nghiệm nằm rải rác ở nhiều kho lưu trữ khác nhau, sử dụng quy trình tiền xử lý dữ liệu và cấu hình siêu tham số không đồng nhất, gây trở ngại lớn khi so sánh công bằng giữa phương pháp mới và các phương pháp nền tảng.
-    \item \textbf{Thiếu minh bạch trong quá trình đối sánh (benchmarking):} Chưa có một nền tảng bảng xếp hạng tập trung, công khai giúp theo dõi tiến bộ chung của cộng đồng XAI tương tự như vai trò của ImageNet trong thị giác máy tính hay GLUE trong xử lý ngôn ngữ tự nhiên.
+    \item \textbf{Thiếu dữ liệu và lời giải thích chuẩn:} Các bộ dữ liệu thực tế hiếm khi có sẵn đáp án giải thích chuẩn để đối chiếu. Trong khi đó, các bộ dữ liệu tổng hợp trước đây lại thường gặp vấn đề về sự tương quan giữa các đặc trưng hoặc sự chồng lấn cục bộ, làm sai lệch kết quả đánh giá.
+    \item \textbf{Độ đo phân tán và thiếu nhất quán:} Nhiều nghiên cứu chỉ tập trung đánh giá một khía cạnh riêng lẻ (ví dụ chỉ xét độ trung thực mà bỏ qua độ ổn định hay tính công bằng), dẫn đến các kết luận thiếu đồng nhất, thậm chí trái ngược nhau giữa các công trình.
+    \item \textbf{Khó khăn khi tái lập thực nghiệm:} Mã nguồn của các phương pháp thường nằm rải rác ở nhiều kho lưu trữ khác nhau, sử dụng quy trình tiền xử lý và bộ siêu tham số không đồng bộ. Điều này gây nhiều trở ngại khi muốn so sánh công bằng giữa phương pháp mới với các phương pháp nền tảng.
+    \item \textbf{Thiếu minh bạch trong quá trình so sánh đánh giá:} Lĩnh vực XAI vẫn thiếu một bảng xếp hạng tập trung, công khai để theo dõi sự phát triển chung, tương tự như vai trò của ImageNet trong thị giác máy tính hay GLUE trong xử lý ngôn ngữ tự nhiên.
 \end{itemize}
 
 \section{Tổng quan bài báo OpenXAI}
-Nhằm giải quyết triệt để các thách thức nêu trên, nhóm tác giả Chirag Agarwal, Satyapriya Krishna, Eshika Saxena, Martin Pawelczyk, Nari Johnson, Isha Puri, Marinka Zitnik và Himabindu Lakkaraju đã công bố công trình \textit{``OpenXAI: Towards a Transparent Evaluation of Model Explanations''}~\cite{agarwal2022openxai} tại hội nghị hàng đầu về học máy \textbf{NeurIPS 2022} (phân ban Datasets and Benchmarks Track) và liên tục mở rộng trong các phiên bản cập nhật sau đó (2023--2024).
+Nhằm khắc phục các hạn chế nêu trên, Chirag Agarwal và cộng sự đã công bố công trình \textit{``OpenXAI: Towards a Transparent Evaluation of Model Explanations''}~\cite{agarwal2022openxai} tại hội nghị \textbf{NeurIPS 2022}, đồng thời tiếp tục mở rộng và cập nhật khung đánh giá này trong giai đoạn 2023--2024.
 
-\textbf{OpenXAI} được định vị là một khung đánh giá mã nguồn mở toàn diện, linh hoạt và có khả năng mở rộng cao, cung cấp một đường ống (pipeline) tự động hóa đầu--cuối (end-to-end) để kiểm thử và đối sánh các phương pháp giải thích hậu kiểm trên dữ liệu dạng bảng (tabular data). Thay vì đề xuất thêm một thuật toán giải thích mới, giá trị cốt lõi của bài báo nằm ở việc xây dựng hạ tầng chuẩn mực, giúp đơn giản hóa toàn bộ quy trình từ tải dữ liệu, nạp mô hình tiền huấn luyện, sinh lời giải thích đến tính toán hệ thống độ đo đa chiều chỉ thông qua vài dòng mã nguồn Python.
+\textbf{OpenXAI} là một khung đánh giá mã nguồn mở toàn diện, linh hoạt và dễ mở rộng, cung cấp một quy trình tự động khép kín để kiểm thử và so sánh các phương pháp giải thích hậu kiểm trên dữ liệu dạng bảng. Thay vì đề xuất thêm một thuật toán giải thích mới, giá trị cốt lõi của công trình này nằm ở việc xây dựng một nền tảng thống nhất, giúp đơn giản hóa toàn bộ các bước từ tải dữ liệu, nạp mô hình đã huấn luyện sẵn, tạo lời giải thích cho đến tính toán các độ đo đa chiều.
 
 \section{Những đóng góp chính và điểm mới của bài báo}
-Qua quá trình phân tích nội dung, có thể khái quát bốn đóng góp mang tính nền tảng của bài báo OpenXAI:
+Qua quá trình tìm hiểu và phân tích bài báo, có thể tổng hợp bốn đóng góp chính của khung đánh giá OpenXAI:
 \begin{enumerate}
-    \item \textbf{Xây dựng hệ sinh thái API thống nhất và dễ mở rộng:} OpenXAI tích hợp toàn bộ các thành phần rời rạc (dữ liệu, mô hình, bộ giải thích, bộ đánh giá) vào một giao diện lập trình chuẩn hóa. Nhờ thiết kế hướng đối tượng trừu tượng, các nhà nghiên cứu có thể dễ dàng cắm thêm (plug-in) tập dữ liệu mới, mô hình mới hoặc thuật toán giải thích tự định nghĩa để đối sánh trực tiếp với các chuẩn hiện có.
-    \item \textbf{Đề xuất bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}:} Đây là điểm mới quan trọng về mặt phương pháp luận. \texttt{SynthGauss} cho phép tạo ra các tập dữ liệu tổng hợp có thể tùy chỉnh kích thước, số chiều và mức độ phức tạp, đồng thời đảm bảo sinh ra được lời giải thích chuẩn (ground-truth) rõ ràng và đáng tin cậy mà không vi phạm các giả định về tính độc lập đặc trưng.
-    \item \textbf{Bộ tài nguyên dữ liệu, mô hình và 11 độ đo đánh giá đa chiều:} Phiên bản hoàn thiện của OpenXAI quy tụ 8 tập dữ liệu (1 tập tổng hợp và 7 tập thực tế thuộc các lĩnh vực tài chính, y tế, tư pháp), 16 mô hình tiền huấn luyện (gồm Hồi quy Logistic -- LR và Mạng nơ-ron nhân tạo -- ANN), 6 phương pháp giải thích hậu kiểm phổ biến nhất cùng 11 độ đo định lượng bao phủ trọn vẹn ba chiều đánh giá: \textit{Độ trung thực (Faithfulness)}, \textit{Độ ổn định (Stability)} và \textit{Tính công bằng (Fairness)}.
-    \item \textbf{Xây dựng bảng xếp hạng công khai (OpenXAI Leaderboard):} Nhóm tác giả cung cấp hệ thống bảng xếp hạng trực tuyến minh bạch, thúc đẩy tinh thần khoa học mở và cho phép cộng đồng gửi kết quả đánh giá các phương pháp XAI mới một cách chuẩn xác, dễ kiểm chứng.
+    \item \textbf{Xây dựng hệ thống API thống nhất và dễ mở rộng:} OpenXAI tích hợp toàn bộ các thành phần rời rạc (dữ liệu, mô hình, phương pháp giải thích và độ đo đánh giá) vào một giao diện lập trình chuẩn hóa. Nhờ thiết kế hướng đối tượng linh hoạt, người dùng có thể dễ dàng tích hợp thêm tập dữ liệu mới, mô hình mới hoặc thuật toán giải thích tự định nghĩa để so sánh trực tiếp với các phương pháp hiện có.
+    \item \textbf{Đề xuất bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}:} Đây là điểm mới quan trọng về mặt phương pháp. \texttt{SynthGauss} cho phép tạo ra các tập dữ liệu tổng hợp có thể tùy chỉnh kích thước, số chiều và mức độ phức tạp, đồng thời cung cấp sẵn lời giải thích rõ ràng, đáng tin cậy mà không vi phạm các giả định về tính độc lập giữa các đặc trưng.
+    \item \textbf{Cung cấp bộ dữ liệu, mô hình và 11 độ đo đánh giá đa chiều:} Phiên bản hoàn thiện của OpenXAI bao gồm 8 tập dữ liệu (1 tập tổng hợp và 7 tập thực tế thuộc các lĩnh vực tài chính, y tế, tư pháp), 16 mô hình đã huấn luyện sẵn (gồm Hồi quy Logistic -- LR và Mạng nơ-ron nhân tạo -- ANN), 6 phương pháp giải thích hậu kiểm phổ biến cùng 11 độ đo định lượng bao phủ ba khía cạnh: Độ trung thực, Độ ổn định và Tính công bằng.
+    \item \textbf{Xây dựng bảng xếp hạng công khai (OpenXAI Leaderboard):} Nhóm tác giả phát triển một bảng xếp hạng trực tuyến minh bạch, khuyến khích tinh thần nghiên cứu mở và cho phép cộng đồng gửi kết quả đánh giá các phương pháp XAI mới một cách nhất quán, dễ kiểm chứng.
 \end{enumerate}
 
 \section{Mục tiêu và phạm vi nghiên cứu của báo cáo}
-Xuất phát từ tầm quan trọng của OpenXAI trong lĩnh vực Hệ thống Thông tin và Trí tuệ nhân tạo có trách nhiệm, báo cáo của nhóm hướng tới ba mục tiêu cụ thể:
+Xuất phát từ tính ứng dụng của OpenXAI trong lĩnh vực Hệ thống Thông tin và Trí tuệ nhân tạo có trách nhiệm, báo cáo của nhóm tập trung vào ba mục tiêu chính:
 \begin{itemize}
-    \item Hệ thống hóa cơ sở lý thuyết, kiến trúc phần mềm, công thức toán học của 11 độ đo và các phát hiện khoa học trọng tâm từ bài báo gốc.
-    \item Triển khai cài đặt môi trường và tái lập thực nghiệm đối sánh (benchmark) các phương pháp giải thích trên các tập dữ liệu chuẩn của OpenXAI nhằm kiểm chứng độ tin cậy và tính tái lập của khung đánh giá.
-    \item Mở rộng phân tích theo góc độ triển khai hệ thống thực tế thông qua thực nghiệm khảo sát sự đánh đổi giữa \textit{thời gian thực thi (execution time)} và \textit{độ trung thực (PGI)} khi biến thiên siêu tham số số mẫu nhiễu ($n_{\text{samples}}$) của LIME và SHAP, từ đó rút ra khuyến nghị cấu hình và liên hệ với định hướng nghiên cứu của nhóm.
+    \item Hệ thống hóa cơ sở lý thuyết, kiến trúc phần mềm, công thức của 11 độ đo đánh giá cùng các kết luận quan trọng từ bài báo gốc.
+    \item Cài đặt môi trường và tái lập lại các thực nghiệm benchmark trên những tập dữ liệu chuẩn của OpenXAI nhằm kiểm chứng độ tin cậy và khả năng tái lập của khung đánh giá.
+    \item Mở rộng phân tích dưới góc độ triển khai thực tế thông qua việc khảo sát sự đánh đổi giữa thời gian thực thi và độ trung thực (PGI) khi thay đổi số lượng mẫu nhiễu ($n_{\text{samples}}$) ở hai phương pháp LIME và SHAP, từ đó rút ra khuyến nghị cấu hình và liên hệ với định hướng nghiên cứu tiếp theo của nhóm.
 \end{itemize}
-
 % ========================================================
 % CHƯƠNG 2: MÔ HÌNH, PHƯƠNG PHÁP VÀ ĐÁNH GIÁ CỦA TÁC GIẢ
 % ========================================================
 \chapter{Mô hình, phương pháp và đánh giá của tác giả}
 
 \section{Kiến trúc tổng thể của khung đánh giá OpenXAI}
-Khung phần mềm OpenXAI được thiết kế theo kiến trúc mô-đun gồm bốn khối chức năng liên kết tuần tự trong một quy trình khép kín:
+Khung đánh giá OpenXAI được thiết kế theo kiến trúc mô-đun gồm bốn khối chức năng liên kết tuần tự trong một quy trình khép kín:
 \begin{enumerate}
-    \item \textbf{Khối tải và tiền xử lý dữ liệu (\texttt{ReturnLoaders}):} Tự động tải xuống, chia tập huấn luyện/kiểm thử (train/test split), chuẩn hóa đặc trưng liên tục và mã hóa one-hot các đặc trưng phân loại để tạo ra dữ liệu ``sẵn sàng cho XAI'' (XAI-ready), đồng thời trả về ground-truth giải thích nếu có.
-    \item \textbf{Khối quản lý mô hình (\texttt{LoadModel}):} Cung cấp các mô hình học máy đã được huấn luyện sẵn (pre-trained models) theo chuẩn PyTorch trên từng tập dữ liệu, đảm bảo mọi nhóm nghiên cứu đều đánh giá các phương pháp XAI trên cùng một bộ trọng số mô hình đồng nhất.
-    \item \textbf{Khối sinh lời giải thích (\texttt{Explainer}):} Cài đặt lớp trừu tượng chung cho các thuật toán gán trọng số đặc trưng (feature attribution), nhận vào mô hình $f$ và điểm dữ liệu kiểm thử $x \in \mathbb{R}^d$ để xuất ra vector giải thích $e_x \in \mathbb{R}^d$.
-    \item \textbf{Khối đánh giá định lượng (\texttt{Evaluator}):} Nhận đầu vào gồm mô hình, dữ liệu, lời giải thích hậu kiểm và lời giải thích chuẩn (nếu áp dụng) để tính toán giá trị trung bình và sai số chuẩn của 11 độ đo đánh giá cùng các chỉ số chênh lệch công bằng giữa các phân nhóm dữ liệu.
+    \item \textbf{Khối tải và tiền xử lý dữ liệu (\texttt{ReturnLoaders}):} Tự động tải dữ liệu, chia tập huấn luyện/kiểm thử, chuẩn hóa đặc trưng liên tục và mã hóa one-hot các đặc trưng phân loại để đưa dữ liệu về định dạng chuẩn cho việc giải thích, đồng thời trả về lời giải thích chuẩn nếu có.
+    \item \textbf{Khối quản lý mô hình (\texttt{LoadModel}):} Cung cấp các mô hình học máy đã huấn luyện sẵn trên nền tảng PyTorch cho từng tập dữ liệu, đảm bảo mọi thử nghiệm đều đánh giá các phương pháp XAI trên cùng một bộ trọng số đồng nhất.
+    \item \textbf{Khối sinh lời giải thích (\texttt{Explainer}):} Xây dựng giao diện lập trình thống nhất cho các thuật toán gán trọng số đặc trưng, nhận đầu vào là mô hình $f$ cùng điểm dữ liệu kiểm thử $x \in \mathbb{R}^d$ để xuất ra vector giải thích $e_x \in \mathbb{R}^d$.
+    \item \textbf{Khối đánh giá định lượng (\texttt{Evaluator}):} Tổng hợp mô hình, dữ liệu, lời giải thích cần kiểm thử và lời giải thích chuẩn (nếu có) để tính toán giá trị trung bình, sai số chuẩn của 11 độ đo đánh giá cùng các chỉ số chênh lệch công bằng giữa các nhóm dữ liệu.
 \end{enumerate}
 
 \section{Hệ thống tập dữ liệu và bộ sinh dữ liệu tổng hợp SynthGauss}
-OpenXAI là một trong những khung đối sánh đầu tiên kết hợp song song cả dữ liệu tổng hợp (để kiểm chứng độ chính xác so với ground-truth) và dữ liệu thực tế đa lĩnh vực (để phản ánh hành vi của thuật toán trong các bài toán đời thực phức tạp).
+OpenXAI là một trong những khung đánh giá đầu tiên kết hợp song song cả dữ liệu tổng hợp (nhằm kiểm chứng độ chính xác dựa trên lời giải thích chuẩn ground-truth) và dữ liệu thực tế đa lĩnh vực (nhằm phản ánh hoạt động của thuật toán trong các bài toán phức tạp ngoài thực tế).
 
 \subsection{Cơ chế bộ sinh dữ liệu tổng hợp SynthGauss}
-Các phương pháp sinh dữ liệu tổng hợp trước đây thường mắc phải ba vấn đề: (i) các đặc trưng có tương quan phức tạp khiến khó xác định đóng góp thực sự, (ii) sự chồng lấn giữa các vùng quyết định cục bộ, hoặc (iii) giả định tuyến tính quá đơn giản. Để khắc phục, OpenXAI đề xuất \texttt{SynthGauss} hoạt động dựa trên mô hình hỗn hợp Gaussian đa cụm:
+Các phương pháp sinh dữ liệu tổng hợp trước đây thường gặp ba hạn chế: (i) sự tương quan phức tạp giữa các đặc trưng khiến việc xác định mức độ đóng góp thực sự trở nên khó khăn, (ii) sự chồng lấn giữa các vùng quyết định cục bộ, hoặc (iii) giả định tuyến tính quá đơn giản. Để khắc phục, OpenXAI đề xuất bộ sinh dữ liệu \texttt{SynthGauss} hoạt động dựa trên mô hình hỗn hợp nhiều phân phối chuẩn (Gaussian mixture):
 \begin{itemize}
-    \item Sinh $K$ cụm dữ liệu trong không gian $d$ chiều từ phân phối chuẩn đa biến $\mathcal{N}(\mu_k, \Sigma_k)$, trong đó ma trận hiệp phương sai $\Sigma_k$ được kiểm soát để đảm bảo tính tách biệt rõ ràng giữa các cụm và tính độc lập có điều kiện của đặc trưng.
-    \item Với mỗi cụm $k$, hệ thống gán một mặt nạ nhị phân $m_k \in \{0, 1\}^d$ chỉ định chính xác tập đặc trưng thực sự quyết định nhãn của các điểm dữ liệu thuộc cụm đó.
-    \item Nhờ cơ chế mặt nạ theo cụm, mỗi điểm dữ liệu sinh ra đều đi kèm một lời giải thích chuẩn (ground-truth explanation) hoàn toàn xác định, cho phép đánh giá chính xác khả năng nhận diện đúng đặc trưng quan trọng của các phương pháp XAI.
+    \item Tạo ra $K$ cụm dữ liệu trong không gian $d$ chiều từ phân phối chuẩn nhiều chiều $\mathcal{N}(\mu_k, \Sigma_k)$, trong đó ma trận hiệp phương sai $\Sigma_k$ được kiểm soát chặt chẽ nhằm đảm bảo các cụm tách biệt rõ ràng và các đặc trưng giữ được tính độc lập có điều kiện.
+    \item Với mỗi cụm $k$, hệ thống gán một vector mặt nạ nhị phân $m_k \in \{0, 1\}^d$ để xác định chính xác tập các đặc trưng thực sự quyết định nhãn cho những điểm dữ liệu thuộc cụm đó.
+    \item Nhờ cơ chế này, mỗi điểm dữ liệu được sinh ra đều đi kèm một lời giải thích chuẩn rõ ràng và chính xác, tạo cơ sở đáng tin cậy để kiểm chứng khả năng nhận diện đúng các đặc trưng quan trọng của từng phương pháp XAI.
 \end{itemize}
 
 \subsection{Tổng hợp các tập dữ liệu trong OpenXAI}
-Phiên bản mở rộng của OpenXAI cung cấp tổng cộng 8 tập dữ liệu dạng bảng (1 tập tổng hợp và 7 tập thực tế) trải rộng trên các lĩnh vực tài chính -- tín dụng, y tế, xã hội và tư pháp hình sự, với sự đa dạng về số lượng mẫu, số chiều đặc trưng và loại thuộc tính (liên tục, rời rạc). Chi tiết các tập dữ liệu được tổng hợp trong Bảng~\ref{tab:openxai_datasets}.
+Phiên bản mở rộng của OpenXAI cung cấp tổng cộng 8 tập dữ liệu dạng bảng (gồm 1 tập tổng hợp và 7 tập thực tế) thuộc nhiều lĩnh vực như tài chính -- tín dụng, y tế, xã hội và tư pháp hình sự. Các tập dữ liệu này rất đa dạng về quy mô mẫu, số chiều đặc trưng cũng như kiểu dữ liệu (liên tục và rời rạc). Thông tin chi tiết của từng tập dữ liệu được tổng hợp trong Bảng~\ref{tab:openxai_datasets}.
 
 \begin{table}[H]
 \centering
@@ -344,10 +343,10 @@ SynthGauss & Tổng hợp & 5.000 & 20 & Dữ liệu phân cụm Gaussian có s�
 German Credit & Tài chính & 1.000 & 20 (60*) & Đánh giá rủi ro tín dụng tốt/xấu; chứa thuộc tính nhạy cảm về giới tính. \\
 HELOC & Tài chính & 9.871 & 23 & Dự đoán nguy cơ vỡ nợ hạn mức tín dụng thế chấp nhà trong 2 năm. \\
 COMPAS & Tư pháp & 6.172 & 7 & Dự đoán nguy cơ tái phạm tội; chứa thuộc tính nhạy cảm (chủng tộc, giới tính). \\
-Adult Income & Xã hội & 48.842 & 13 & Dự đoán thu nhập cá nhân vượt mức 50.000 USD/năm; có thuộc tính giới tính. \\
+Adult Income & Xã hội &  45,222 & 13 & Dự đoán thu nhập cá nhân vượt mức 50.000 USD/năm; có thuộc tính giới tính. \\
 GMSC & Tài chính & 102.209 & 10 & Dự đoán khả năng gặp khó khăn tài chính nghiêm trọng trong 2 năm tới. \\
 Pima Indians & Y tế & 768 & 8 & Chẩn đoán bệnh tiểu đường dựa trên các chỉ số sinh học của bệnh nhân. \\
-Heart Study & Y tế & 4.240 & 15 & Dự đoán nguy cơ mắc bệnh mạch vành trong 10 năm (Framingham Heart Study). \\
+Heart Study & Y tế & 3,658 & 15 & Dự đoán nguy cơ mắc bệnh mạch vành trong 10 năm (Framingham Heart Study). \\
 \bottomrule
 \multicolumn{5}{l}{\footnotesize\textit{Ghi chú: (*) Tập German Credit mở rộng thành 60 đặc trưng sau khi mã hóa one-hot các biến rời rạc.}}
 \end{tabularx}
@@ -358,12 +357,12 @@ Heart Study & Y tế & 4.240 & 15 & Dự đoán nguy cơ mắc bệnh mạch và
 \subsection{Mô hình học máy tiền huấn luyện}
 Trên mỗi tập dữ liệu, OpenXAI huấn luyện và cung cấp sẵn hai lớp mô hình đại diện cho hai thái cực về độ phức tạp (tổng cộng 16 mô hình trên 8 tập dữ liệu):
 \begin{itemize}
-    \item \textbf{Hồi quy Logistic (Logistic Regression -- LR):} Đại diện cho lớp mô hình tuyến tính vốn dĩ có khả năng tự giải thích (inherently interpretable). Đối với mô hình LR dạng $f(x) = \sigma(w^\top x + b)$, vector hệ số $w$ đóng vai trò là lời giải thích chuẩn (ground-truth explanation) chính xác cho cơ chế ra quyết định của mô hình, giúp đánh giá trực tiếp các độ đo Ground-truth Faithfulness ngay cả trên dữ liệu thực tế.
-    \item \textbf{Mạng nơ-ron nhân tạo (Artificial Neural Network -- ANN):} Mô hình mạng truyền thẳng nhiều tầng (Multi-Layer Perceptron) sử dụng hàm kích hoạt phi tuyến (như ReLU), đại diện cho lớp mô hình hộp đen phức tạp thường gặp trong thực tế mà không tồn tại lời giải thích chuẩn tường minh.
+\item \textbf{Hồi quy Logistic (Logistic Regression -- LR):} Đại diện cho nhóm mô hình tuyến tính có khả năng tự giải thích trực tiếp (inherently interpretable). Với mô hình LR có dạng $f(x) = \sigma(w^\top x + b)$, vector trọng số $w$ chính là lời giải thích chuẩn phản ánh đúng cơ chế ra quyết định của mô hình, qua đó cho phép đánh giá trực tiếp các độ đo Ground-truth Faithfulness ngay cả trên những tập dữ liệu thực tế.
+    \item \textbf{Mạng nơ-ron nhân tạo (Artificial Neural Network -- ANN):} Sử dụng kiến trúc mạng truyền thẳng nhiều tầng (Multi-Layer Perceptron) kết hợp với các hàm kích hoạt phi tuyến (như ReLU). Đây là đại diện tiêu biểu cho nhóm mô hình ``hộp đen'' phức tạp thường gặp trong thực tế, nơi không có sẵn lời giải thích chuẩn rõ ràng để đối chiếu.
 \end{itemize}
 
 \subsection{Các phương pháp giải thích hậu kiểm}
-OpenXAI tích hợp sẵn 6 phương pháp gán trọng số đặc trưng (feature attribution) tiêu biểu nhất cùng 1 phương pháp đối chứng ngẫu nhiên (\textbf{Random Baseline / Control}) để làm mốc so sánh tối thiểu. Các phương pháp này được phân thành hai trường phái chính như trình bày trong Bảng~\ref{tab:openxai_explainers}.
+OpenXAI tích hợp sẵn 6 phương pháp gán trọng số đặc trưng phổ biến nhất cùng 1 phương pháp giải thích ngẫu nhiên (\textbf{Random Baseline}) để làm mốc tham chiếu cơ bản. Các phương pháp này được chia thành hai nhóm chính như tổng hợp trong Bảng~\ref{tab:openxai_explainers}.
 
 \begin{table}[H]
 \centering
@@ -453,7 +452,7 @@ Bên cạnh độ trung thực và độ ổn định tổng thể, OpenXAI đo 
 \section{Tổng hợp kết quả và nhận xét chính của nhóm tác giả}
 Từ hệ thống thực nghiệm đối sánh quy mô lớn trên các tập dữ liệu và mô hình chuẩn, nhóm tác giả OpenXAI~\cite{agarwal2022openxai} đã rút ra những phát hiện khoa học quan trọng sau:
 \begin{itemize}
-    \item \textbf{Không có phương pháp giải thích nào vượt trội tuyệt đối (No single winner):} Thứ hạng của các phương pháp thay đổi đáng kể tùy thuộc vào độ đo, loại mô hình và đặc tính tập dữ liệu. Do đó, việc chỉ dùng một độ đo duy nhất để khẳng định tính ưu việt của một thuật toán XAI là không đầy đủ~\cite{krishna2022disagreement}.
+    \item \textbf{Không có phương pháp giải thích nào vượt trội tuyệt đối:} Thứ hạng của các phương pháp thay đổi đáng kể tùy thuộc vào độ đo, loại mô hình và đặc tính tập dữ liệu. Do đó, việc chỉ dùng một độ đo duy nhất để khẳng định tính ưu việt của một thuật toán XAI là không đầy đủ~\cite{krishna2022disagreement}.
     \item \textbf{Ưu thế theo cấu trúc mô hình:} Trên mô hình tuyến tính (LR), các phương pháp dựa trên đạo hàm (như Vanilla Gradients, SmoothGrad) thường đạt độ trung thực ground-truth (FA, RA, PRA, RC) rất cao do đạo hàm trùng khớp trực tiếp với vector trọng số tuyến tính. Tuy nhiên, trên mạng nơ-ron phi tuyến (ANN) và các tập dữ liệu thực tế phức tạp, các phương pháp dựa trên nhiễu như LIME và SHAP thường thể hiện sức cạnh tranh mạnh mẽ hơn ở các độ đo dự đoán (PGI, PGU).
     \item \textbf{Vấn đề thiếu ổn định phổ biến:} Nhiều phương pháp đạt điểm trung thực cao lại bộc lộ độ nhạy cảm lớn trước các nhiễu nhỏ ở đầu vào (chỉ số RIS, ROS cao), tiềm ẩn rủi ro bị thao túng lời giải thích trong các hệ thống vận hành thực tế.
     \item \textbf{Tồn tại bất bình đẳng trong giải thích:} Phân tích theo phân nhóm nhân khẩu học cho thấy hầu hết các phương pháp hậu kiểm hiện nay đều tạo ra sự chênh lệch rõ rệt về chất lượng giải thích giữa nhóm đa số và nhóm thiểu số, đặt ra yêu cầu cấp thiết về nghiên cứu XAI công bằng (Fair XAI)~\cite{dai2022fairness}.
@@ -462,7 +461,7 @@ Từ hệ thống thực nghiệm đối sánh quy mô lớn trên các tập d�
 % ========================================================
 % CHƯƠNG 3: TRIỂN KHAI THỰC NGHIỆM CỦA NHÓM NGHIÊN CỨU
 % ========================================================
-\chapter{Triển khai thực nghiệm của nhóm nghiên cứu}
+\chapter{Triển khai thực nghiệm của nhóm}
 
 \section{Mục tiêu và kịch bản thực nghiệm}
 Nhằm kiểm chứng tính đúng đắn của các nhận định trong bài báo OpenXAI đồng thời đánh giá khả năng ứng dụng thực tế của các phương pháp giải thích trong các hệ thống thông tin hiện đại, nhóm nghiên cứu xây dựng kế hoạch thực nghiệm gồm hai kịch bản trọng tâm:
@@ -614,7 +613,7 @@ LIME & 0.071$\pm$0.003 & 0.230$\pm$0.004 & -- & -- & -- \\
 % ========================================================
 % MỤC 3.4: KẾT QUẢ THỰC NGHIỆM MỞ RỘNG (N_SAMPLES)
 % ========================================================
-\section{Kết quả thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}
+\section{Thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}
 
 Trong bài báo gốc, nhóm tác giả cố định tham số số lượng mẫu nhiễu ở giá trị mặc định ($n_{\text{samples}} = 1000$ cho LIME và $500$ cho SHAP) mà không khảo sát chi phí thời gian thực thi. Để trả lời câu hỏi thực tiễn về việc tìm \textit{điểm cân bằng (điểm bão hòa)} giữa tốc độ phản hồi và độ trung thực của lời giải thích, nhóm đã tiến hành thay đổi $n_{\text{samples}} \in \{50, 100, 500, 1000, 2000\}$ trên 100 mẫu kiểm thử của tập \textbf{Pima-Indians Diabetes} với mô hình LR. Kết quả đo đạc được trình bày tại Bảng~\ref{tab:exp_nsamples} và trực quan hóa ở Hình~\ref{fig:tradeoff_nsamples}.
 
@@ -706,40 +705,7 @@ Trong bài báo gốc, nhóm tác giả cố định tham số số lượng m�
     \item \textbf{Khuyến nghị triển khai thực tế:} Đối với các hệ thống thông tin cần phản hồi thời gian thực (như sàng lọc hồ sơ tín dụng hoặc hỗ trợ chẩn đoán nhanh trên dữ liệu bảng ít chiều), việc thiết lập $n_{\text{samples}} \in [100, 500]$ cho LIME hoặc $n_{\text{samples}} \in [50, 100]$ cho SHAP giúp tiết kiệm từ $80\%$ đến hơn $95\%$ thời gian tính toán mà hầu như không làm suy giảm độ trung thực của lời giải thích.
 \end{enumerate}
 
-
-
-% ========================================================
-% CHƯƠNG 4: PHÂN TÍCH MỞ RỘNG TÀI LIỆU
-% ========================================================
-\chapter{Phân tích mở rộng tài liệu}
-
-\section{Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}
-
-Nhìn chung, các kết quả tái lập của nhóm khẳng định mạnh mẽ các luận điểm cốt lõi mà Agarwal và cộng sự (2022) đề xuất~\cite{agarwal2022openxai}, đồng thời làm nổi bật một số điểm khác biệt kỹ thuật đáng chú ý:
-\begin{itemize}
-    \item \textbf{Tính nhất quán của ``bài toán bất đồng'' (Disagreement Problem):} Cả kết quả của bài báo gốc~\cite{krishna2022disagreement} lẫn thực nghiệm của nhóm đều chỉ ra rằng không có phương pháp XAI nào đứng đầu trên mọi tiêu chí. Các phương pháp như \texttt{sg} và LIME đạt độ trung thực cao nhưng kém ổn định; trong khi \texttt{ig} cân bằng tốt nhất giữa trung thực và ổn định trên mô hình có thể tính đạo hàm.
-    \item \textbf{Sai lệch về giá trị tuyệt đối ở một số độ đo:} Trong thực nghiệm tái lập của nhóm với mã nguồn cập nhật của OpenXAI, nhóm Gradient thuần (\texttt{grad}, \texttt{ig}, \texttt{sg}) trên mô hình LR đạt điểm SA và SRA xấp xỉ $1,000$ trên HELOC và Adult Income, cao hơn so với bảng báo cáo ban đầu trong bản in NeurIPS 2022 (nơi SA của \texttt{grad} chỉ khoảng $0,469$ trên HELOC). Sự chênh lệch này xuất phát từ việc phiên bản mã nguồn OpenXAI mới đã chuẩn hóa lại dấu (sign alignment) của gradient theo lớp dự đoán và sử dụng cấu hình \texttt{AUC = true} với $k = 0,25$ trong \texttt{experiment\_config.json}.
-    \item \textbf{Đặc thù bỏ qua độ đo (\texttt{Skipping}) giữa LR và ANN:} Thực nghiệm cho thấy rõ giới hạn đánh giá phụ thuộc vào kiến trúc mô hình — các độ đo chuẩn gốc (PRA--SRA) chỉ khả dụng trên mô hình tuyến tính hoặc dữ liệu tổng hợp \texttt{SynthGauss}, trong khi RRS chỉ có ý nghĩa trên các mô hình có tầng biểu diễn ẩn như ANN.
-\end{itemize}
-
-\section{Đánh giá ưu điểm và hạn chế của OpenXAI}
-
-\noindent\textbf{Ưu điểm nổi bật:}
-\begin{itemize}
-    \item \textbf{Chuẩn hóa và tái lập dễ dàng:} Toàn bộ quy trình từ tải dữ liệu (\texttt{Dataloader}), nạp mô hình (\texttt{LoadModel}), sinh giải thích (\texttt{Explainer}) đến chấm điểm (\texttt{Evaluator}) được đóng gói thống nhất qua tệp cấu hình JSON, giảm thiểu sai sót cài đặt thủ công.
-    \item \textbf{Bộ tiêu chí toàn diện:} Là một trong những benchmark đầu tiên tích hợp đồng thời ba trụ cột \textit{Trung thực -- Ổn định -- Công bằng} cùng bảng xếp hạng công khai minh bạch.
-    \item \textbf{Cơ chế dữ liệu tổng hợp \texttt{SynthGauss} chặt chẽ:} Đảm bảo tính độc lập đặc trưng và lân cận cục bộ rõ ràng, khắc phục lỗ hổng đánh giá sai chuẩn gốc từng gặp ở XAI-Bench.
-\end{itemize}
-
-\noindent\textbf{Hạn chế và khoảng trống cần khắc phục:}
-\begin{itemize}
-    \item \textbf{Giới hạn về loại dữ liệu và mô hình:} Phiên bản hiện tại chủ yếu xoay quanh dữ liệu dạng bảng (tabular) với hai kiến trúc cơ bản (LR và MLP/ANN 2 tầng ẩn), chưa hỗ trợ sâu các mô hình cây quyết định tăng cường (XGBoost, LightGBM, CatBoost — vốn thống trị thực tế dữ liệu bảng) cũng như dữ liệu phi cấu trúc (văn bản, hình ảnh, chuỗi thời gian)~\cite{petsiuk2018rise}.
-    \item \textbf{Thiếu vắng tiêu chí hiệu năng tính toán:} Như thực nghiệm mở rộng và quá trình đo độ ổn định LIME/SHAP của nhóm đã chứng minh, việc thiếu độ đo thời gian thực thi (latency/runtime) và độ phức tạp bộ nhớ khiến bảng xếp hạng chưa phản ánh được tính khả thi khi triển khai trong các hệ thống sản xuất thực tế.
-    \item \textbf{Khoảng cách với người dùng cuối:} Toàn bộ 22 độ đo của OpenXAI (gồm 11 độ đo trung thực/ổn định và 11 độ đo công bằng tương ứng) đều mang tính định lượng thuật toán (functionally-grounded), chưa tích hợp đánh giá lấy con người làm trung tâm (human-grounded) để đo mức độ dễ hiểu và tác động thực sự đến quyết định của chuyên gia.
-\end{itemize}
-
-
-\section{Thử nghiệm mở rộng: Tích hợp mô hình cây (Random Forest và TreeSHAP)}
+\section{Thực nghiệm mở rộng: Tích hợp mô hình cây (Random Forest và TreeSHAP)}
 
 \subsection{Động cơ nghiên cứu và thiết kế kiến trúc tích hợp}
 Như đã phân tích ở Mục~4.2, một trong những hạn chế lớn nhất của khung đánh giá OpenXAI phiên bản gốc là chỉ hỗ trợ hai lớp mô hình khả vi được xây dựng bằng PyTorch (Hồi quy Logistic -- LR và Mạng nơ-ron nhân tạo -- ANN). Trong thực tiễn triển khai các hệ thống thông tin doanh nghiệp (tín dụng, bảo hiểm, y tế, phát hiện gian lận), các mô hình dựa trên cây quyết định (Tree-based models như Random Forest, XGBoost, LightGBM) mới là lựa chọn thống trị đối với dữ liệu dạng bảng nhờ độ chính xác cao, khả năng xử lý tốt các quan hệ phi tuyến và không đòi hỏi chuẩn hóa dữ liệu phức tạp. Do mô hình cây có cấu trúc phân nhánh rời rạc và không khả vi, toàn bộ nhóm phương pháp giải thích dựa trên đạo hàm (\texttt{grad}, \texttt{ig}, \texttt{itg}, \texttt{sg}) đều không thể áp dụng.
@@ -809,13 +775,42 @@ Phân tích đối chiếu liên mô hình từ Bảng~\ref{tab:cross_model_adul
 \end{enumerate}
 
 
+% ========================================================
+% CHƯƠNG 4: PHÂN TÍCH MỞ RỘNG TÀI LIỆU
+% ========================================================
+\chapter{Phân tích mở rộng tài liệu}
+
+\section{Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}
+
+Nhìn chung, các kết quả tái lập của nhóm khẳng định mạnh mẽ các luận điểm cốt lõi mà Agarwal và cộng sự (2022) đề xuất~\cite{agarwal2022openxai}, đồng thời làm nổi bật một số điểm khác biệt kỹ thuật đáng chú ý:
+\begin{itemize}
+    \item \textbf{Tính nhất quán của ``bài toán bất đồng'' (Disagreement Problem):} Cả kết quả của bài báo gốc~\cite{krishna2022disagreement} lẫn thực nghiệm của nhóm đều chỉ ra rằng không có phương pháp XAI nào đứng đầu trên mọi tiêu chí. Các phương pháp như \texttt{sg} và LIME đạt độ trung thực cao nhưng kém ổn định; trong khi \texttt{ig} cân bằng tốt nhất giữa trung thực và ổn định trên mô hình có thể tính đạo hàm.
+    \item \textbf{Sai lệch về giá trị tuyệt đối ở một số độ đo:} Trong thực nghiệm tái lập của nhóm với mã nguồn cập nhật của OpenXAI, nhóm Gradient thuần (\texttt{grad}, \texttt{ig}, \texttt{sg}) trên mô hình LR đạt điểm SA và SRA xấp xỉ $1,000$ trên HELOC và Adult Income, cao hơn so với bảng báo cáo ban đầu trong bản in NeurIPS 2022 (nơi SA của \texttt{grad} chỉ khoảng $0,469$ trên HELOC). Sự chênh lệch này xuất phát từ việc phiên bản mã nguồn OpenXAI mới đã chuẩn hóa lại dấu (sign alignment) của gradient theo lớp dự đoán và sử dụng cấu hình \texttt{AUC = true} với $k = 0,25$ trong \texttt{experiment\_config.json}.
+    \item \textbf{Đặc thù bỏ qua độ đo (\texttt{Skipping}) giữa LR và ANN:} Thực nghiệm cho thấy rõ giới hạn đánh giá phụ thuộc vào kiến trúc mô hình — các độ đo chuẩn gốc (PRA--SRA) chỉ khả dụng trên mô hình tuyến tính hoặc dữ liệu tổng hợp \texttt{SynthGauss}, trong khi RRS chỉ có ý nghĩa trên các mô hình có tầng biểu diễn ẩn như ANN.
+\end{itemize}
+
+\section{Đánh giá ưu điểm và hạn chế của OpenXAI}
+
+\noindent\textbf{Ưu điểm nổi bật:}
+\begin{itemize}
+    \item \textbf{Chuẩn hóa và tái lập dễ dàng:} Toàn bộ quy trình từ tải dữ liệu (\texttt{Dataloader}), nạp mô hình (\texttt{LoadModel}), sinh giải thích (\texttt{Explainer}) đến chấm điểm (\texttt{Evaluator}) được đóng gói thống nhất qua tệp cấu hình JSON, giảm thiểu sai sót cài đặt thủ công.
+    \item \textbf{Bộ tiêu chí toàn diện:} Là một trong những benchmark đầu tiên tích hợp đồng thời ba trụ cột \textit{Trung thực -- Ổn định -- Công bằng} cùng bảng xếp hạng công khai minh bạch.
+    \item \textbf{Cơ chế dữ liệu tổng hợp \texttt{SynthGauss} chặt chẽ:} Đảm bảo tính độc lập đặc trưng và lân cận cục bộ rõ ràng, khắc phục lỗ hổng đánh giá sai chuẩn gốc từng gặp ở XAI-Bench.
+\end{itemize}
+
+\noindent\textbf{Hạn chế và khoảng trống cần khắc phục:}
+\begin{itemize}
+    \item \textbf{Giới hạn về loại dữ liệu và mô hình:} Phiên bản hiện tại chủ yếu xoay quanh dữ liệu dạng bảng (tabular) với hai kiến trúc cơ bản (LR và MLP/ANN 2 tầng ẩn), chưa hỗ trợ sâu các mô hình cây quyết định tăng cường (XGBoost, LightGBM, CatBoost — vốn thống trị thực tế dữ liệu bảng) cũng như dữ liệu phi cấu trúc (văn bản, hình ảnh, chuỗi thời gian)~\cite{petsiuk2018rise}.
+    \item \textbf{Thiếu vắng tiêu chí hiệu năng tính toán:} Như thực nghiệm mở rộng và quá trình đo độ ổn định LIME/SHAP của nhóm đã chứng minh, việc thiếu độ đo thời gian thực thi (latency/runtime) và độ phức tạp bộ nhớ khiến bảng xếp hạng chưa phản ánh được tính khả thi khi triển khai trong các hệ thống sản xuất thực tế.
+    \item \textbf{Khoảng cách với người dùng cuối:} Toàn bộ 22 độ đo của OpenXAI (gồm 11 độ đo trung thực/ổn định và 11 độ đo công bằng tương ứng) đều mang tính định lượng thuật toán (functionally-grounded), chưa tích hợp đánh giá lấy con người làm trung tâm (human-grounded) để đo mức độ dễ hiểu và tác động thực sự đến quyết định của chuyên gia.
+\end{itemize}
 
 % ========================================================
 % CHƯƠNG 5: LIÊN HỆ VỚI ĐỊNH HƯỚNG NGHIÊN CỨU CỦA NHÓM
 % ========================================================
 \chapter{Liên hệ với định hướng nghiên cứu của nhóm}
 
-Từ quá trình nghiên cứu lý thuyết và trực tiếp triển khai OpenXAI, nhóm rút ra ba hướng liên hệ thiết thực với môn học \textbf{Cơ sở Hệ thống Thông tin} và định hướng nghiên cứu phát triển hệ thống AI tin cậy trong tương lai:
+Từ quá trình nghiên cứu lý thuyết và trực tiếp triển khai OpenXAI, nhóm rút ra ba hướng liên hệ:
 
 \begin{enumerate}
     \item \textbf{Xây dựng hệ thống hỗ trợ ra quyết định minh bạch (Explainable DSS):} Trong các hệ thống thông tin tài chính (chấm điểm tín dụng như German Credit, HELOC) hay y tế (chẩn đoán tiểu đường Pima, tim mạch Framingham), việc tích hợp mô-đun đánh giá XAI tự động giúp tổ chức không chỉ ``có lời giải thích'' mà còn kiểm chứng được lời giải thích đó có trung thực và công bằng giữa các nhóm khách hàng hay không trước khi đưa vào vận hành.

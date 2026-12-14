@@ -39,19 +39,19 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}Các phương pháp giải thích hậu kiểm}{13}{subsection.2.3.2}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Phân loại các phương pháp giải thích hậu kiểm trong OpenXAI}}{13}{table.2.2}\protected@file@percent }
 \newlabel{tab:openxai_explainers}{{2.2}{13}{Phân loại các phương pháp giải thích hậu kiểm trong OpenXAI}{table.2.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.4}Hệ thống 11 độ đo định lượng và đánh giá công bằng}{14}{section.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Hệ thống 11 độ đo định lượng và đánh giá công bằng}{13}{section.2.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4.1}Độ trung thực theo lời giải thích chuẩn (Ground-truth Faithfulness)}{14}{subsection.2.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}Độ trung thực dự đoán (Predictive Faithfulness)}{14}{subsection.2.4.2}\protected@file@percent }
 \citation{alvarez2018robustness}
 \citation{agarwal2022stability}
 \citation{dai2022fairness}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}Độ trung thực dự đoán (Predictive Faithfulness)}{15}{subsection.2.4.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4.3}Độ ổn định (Stability)}{15}{subsection.2.4.3}\protected@file@percent }
 \citation{agarwal2022openxai}
 \citation{krishna2022disagreement}
 \citation{dai2022fairness}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4.4}Đánh giá tính công bằng (Fairness)}{16}{subsection.2.4.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2.5}Tổng hợp kết quả và nhận xét chính của nhóm tác giả}{16}{section.2.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {3}Triển khai thực nghiệm của nhóm nghiên cứu}{17}{chapter.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Triển khai thực nghiệm của nhóm}{17}{chapter.3}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \@writefile{toc}{\contentsline {section}{\numberline {3.1}Mục tiêu và kịch bản thực nghiệm}{17}{section.3.1}\protected@file@percent }
@@ -61,33 +61,41 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Đánh giá độ trung thực trên mô hình Hồi quy Logistic (LR)}{18}{subsection.3.3.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu HELOC với mô hình LR (trung bình $\pm $ sai số chuẩn).}}{18}{table.3.1}\protected@file@percent }
 \newlabel{tab:lr_heloc_faith}{{3.1}{18}{Kết quả độ trung thực (Faithfulness) trên tập dữ liệu HELOC với mô hình LR (trung bình $\pm $ sai số chuẩn)}{table.3.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}}{19}{table.3.2}\protected@file@percent }
-\newlabel{tab:lr_adult_faith}{{3.2}{19}{Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR}{table.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}}{18}{table.3.2}\protected@file@percent }
+\newlabel{tab:lr_adult_faith}{{3.2}{18}{Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR}{table.3.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}Đánh giá độ ổn định (Stability) trên mô hình LR}{19}{subsection.3.3.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.3}{\ignorespaces Kết quả độ ổn định ($\log (\text  {RIS})$ và $\log (\text  {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}}{20}{table.3.3}\protected@file@percent }
-\newlabel{tab:lr_stability}{{3.3}{20}{Kết quả độ ổn định ($\log (\text {RIS})$ và $\log (\text {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt)}{table.3.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}{20}{subsection.3.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.3}{\ignorespaces Kết quả độ ổn định ($\log (\text  {RIS})$ và $\log (\text  {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}}{19}{table.3.3}\protected@file@percent }
+\newlabel{tab:lr_stability}{{3.3}{19}{Kết quả độ ổn định ($\log (\text {RIS})$ và $\log (\text {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt)}{table.3.3}{}}
 \citation{krishna2022disagreement}
-\@writefile{lot}{\contentsline {table}{\numberline {3.4}{\ignorespaces Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}}{21}{table.3.4}\protected@file@percent }
-\newlabel{tab:ann_adult}{{3.4}{21}{Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN}{table.3.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3.4}Kết quả thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}{21}{section.3.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3.5}{\ignorespaces So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text  {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}}{22}{table.3.5}\protected@file@percent }
-\newlabel{tab:exp_nsamples}{{3.5}{22}{So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử)}{table.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}{20}{subsection.3.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.4}{\ignorespaces Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}}{20}{table.3.4}\protected@file@percent }
+\newlabel{tab:ann_adult}{{3.4}{20}{Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN}{table.3.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}{21}{section.3.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.5}{\ignorespaces So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text  {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}}{21}{table.3.5}\protected@file@percent }
+\newlabel{tab:exp_nsamples}{{3.5}{21}{So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử)}{table.3.5}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Biểu đồ hai trục tung thể hiện sự đánh đổi giữa thời gian chạy (trục trái, nét liền) và độ trung thực PGI (trục phải, nét đứt) của LIME và SHAP theo $n_{\text  {samples}}$.}}{22}{figure.3.1}\protected@file@percent }
 \newlabel{fig:tradeoff_nsamples}{{3.1}{22}{Biểu đồ hai trục tung thể hiện sự đánh đổi giữa thời gian chạy (trục trái, nét liền) và độ trung thực PGI (trục phải, nét đứt) của LIME và SHAP theo $n_{\text {samples}}$}{figure.3.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.5}Thực nghiệm mở rộng: Tích hợp mô hình cây (Random Forest và TreeSHAP)}{23}{section.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.1}Động cơ nghiên cứu và thiết kế kiến trúc tích hợp}{23}{subsection.3.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.2}Kết quả đánh giá hiệu năng và độ trung thực trên mô hình Random Forest}{23}{subsection.3.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.6}{\ignorespaces Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text  {test}} = 1.000$, Accuracy $= 84{,}70\%$).}}{24}{table.3.6}\protected@file@percent }
+\newlabel{tab:rf_adult_extension}{{3.6}{24}{Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text {test}} = 1.000$, Accuracy $= 84{,}70\%$)}{table.3.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.3}Đối chiếu liên mô hình: LR, ANN và Random Forest trên tập Adult Income}{24}{subsection.3.5.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.7}{\ignorespaces Đối chiếu độ trung thực dự đoán (PGU, PGI) của các phương pháp bất khả tri và TreeSHAP qua ba họ mô hình trên tập Adult Income ($n_{\text  {test}} = 1.000$).}}{25}{table.3.7}\protected@file@percent }
+\newlabel{tab:cross_model_adult}{{3.7}{25}{Đối chiếu độ trung thực dự đoán (PGU, PGI) của các phương pháp bất khả tri và TreeSHAP qua ba họ mô hình trên tập Adult Income ($n_{\text {test}} = 1.000$)}{table.3.7}{}}
 \citation{agarwal2022openxai}
 \citation{krishna2022disagreement}
-\@writefile{toc}{\contentsline {chapter}{\numberline {4}Phân tích mở rộng tài liệu}{24}{chapter.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Phân tích mở rộng tài liệu}{26}{chapter.4}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {4.1}Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}{24}{section.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4.2}Đánh giá ưu điểm và hạn chế của OpenXAI}{24}{section.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}{26}{section.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Đánh giá ưu điểm và hạn chế của OpenXAI}{26}{section.4.2}\protected@file@percent }
 \citation{petsiuk2018rise}
-\@writefile{toc}{\contentsline {chapter}{\numberline {5}Liên hệ với định hướng nghiên cứu của nhóm}{26}{chapter.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Liên hệ với định hướng nghiên cứu của nhóm}{28}{chapter.5}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \citation{agarwal2022openxai}
-\@writefile{toc}{\contentsline {chapter}{Kết luận}{27}{chapter*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Kết luận}{29}{chapter*.4}\protected@file@percent }
 \bibcite{agarwal2022openxai}{1}
 \bibcite{agarwal2022stability}{2}
 \bibcite{alvarez2018robustness}{3}
@@ -98,10 +106,10 @@
 \bibcite{ribeiro2016lime}{8}
 \bibcite{smilkov2017smoothgrad}{9}
 \bibcite{sundararajan2017ig}{10}
-\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{28}{chapter*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{29}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{31}{chapter*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{32}{appendix.A}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{30}{table.A.1}\protected@file@percent }
-\newlabel{tab:appendix_lr_4datasets}{{A.1}{30}{Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR}{table.A.1}{}}
-\gdef \@abspage@last{33}
+\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{33}{table.A.1}\protected@file@percent }
+\newlabel{tab:appendix_lr_4datasets}{{A.1}{33}{Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR}{table.A.1}{}}
+\gdef \@abspage@last{36}
