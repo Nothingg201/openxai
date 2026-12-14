@@ -1,0 +1,859 @@
+\documentclass[12pt, a4paper]{report}
+
+% ========================================================
+% CẤU HÌNH PHÔNG CHỮ, NGÔN NGỮ & LỀ TRANG (CHUẨN VNU-UET)
+% ========================================================
+\usepackage[a4paper, top=2.5cm, bottom=2cm, left=3cm, right=2cm, includefoot, footskip=1cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[vietnamese, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{vietnamese}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Sử dụng phông Times New Roman (chuẩn báo cáo VNU-UET trên Windows/MiKTeX)
+\babelfont{rm}{Times New Roman}
+\babelfont[vietnamese]{rm}{Times New Roman}
+
+% Đảm bảo ký hiệu gạch đầu dòng hiển thị chuẩn với tiếng Việt
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+
+% ========================================================
+% CÁC GÓI LỆNH BỔ SUNG CHO TOÁN HỌC, BẢNG BIỂU & KHUNG BÌA
+% ========================================================
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{indentfirst}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% hyperref luôn được nạp cuối cùng
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!80!black
+}
+
+% ========================================================
+% VIỆT HÓA TIÊU ĐỀ MỤC LỤC, BẢNG, HÌNH VẼ & CHƯƠNG
+% ========================================================
+\addto\captionsvietnamese{%
+    \renewcommand{\contentsname}{Mục lục}%
+    \renewcommand{\listfigurename}{Danh sách hình vẽ}%
+    \renewcommand{\listtablename}{Danh sách bảng}%
+    \renewcommand{\tablename}{Bảng}%
+    \renewcommand{\figurename}{Hình}%
+    \renewcommand{\chaptername}{Chương}%
+    \renewcommand{\bibname}{Tài liệu tham khảo}%
+}
+
+% ========================================================
+% CẤU HÌNH CỘT & CHỐNG LỖI HIỂN THỊ BẢNG KHI MỞ RỘNG
+% ========================================================
+% 1. Tăng khoảng cách hàng để nội dung thoáng, không dính đường kẻ
+\renewcommand{\arraystretch}{1.25}
+
+% 2. Mở rộng độ rộng tiêu đề longtable bằng đúng chiều rộng vùng văn bản
+\setlength{\LTcapwidth}{\textwidth}
+
+% 3. Định nghĩa các kiểu cột tự động ngắt dòng & co giãn chống tràn lề ngang
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ========================================================
+% TÁI TẠO CÁC LỆNH & MÔI TRƯỜNG CHUẨN CỦA UETGRADUATION
+% ========================================================
+\makeatletter
+\newcommand{\studentname}[1]{\gdef\@meta@studentname{#1}}
+\newcommand{\reporttitle}[1]{\gdef\@meta@title{#1}}
+\newcommand{\documenttype}[1]{\gdef\@meta@documenttype{#1}}
+\newcommand{\major}[1]{\gdef\@meta@major{#1}}
+\newcommand{\reportyear}[1]{\gdef\@meta@year{#1}}
+\newcommand{\supervisor}[1]{\gdef\@meta@supervisor{#1}}
+\newcommand{\englishtitle}[1]{\gdef\@meta@englishtitle{#1}}
+\newcommand{\englishmajor}[1]{\gdef\@meta@englishmajor{#1}}
+\newcommand{\englishsupervisor}[1]{\gdef\@meta@englishsupervisor{#1}}
+
+\newcommand{\setfontsize}[1]{\fontsize{#1}{1.3\dimexpr#1\relax}\selectfont}
+
+% Môi trường trang bìa với khung viền đôi chuẩn VNU-UET
+\newenvironment{coverpage}{%
+    \clearpage
+    \thispagestyle{empty}
+    \setlength{\parindent}{0pt}
+    \begin{tikzpicture}[overlay, remember picture]
+        \draw[line width=2.5pt, color=black]
+            ($(current page.north west)+(2.5cm,-2cm)$) rectangle ($(current page.south east)-(1.5cm,-2.5cm)$);
+        \draw[line width=0.8pt, color=black]
+            ($(current page.north west)+(2.65cm,-2.15cm)$) rectangle ($(current page.south east)-(1.65cm,-2.65cm)$);
+    \end{tikzpicture}%
+}{\clearpage\normalsize}
+
+% Lệnh sinh 3 trang bìa: Bìa chính, Phụ bìa tiếng Việt và Phụ bìa tiếng Anh
+\newcommand{\makecovers}{%
+    % --- TRANG BÌA CHÍNH ---
+    \begin{coverpage}
+        \centering
+        \setfontsize{12pt}\textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}\par
+        \textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\par
+        \vspace{1.5cm}
+        \includegraphics[scale=0.6]{UET logo.pdf}\par
+        \vspace{0.8cm}
+        \setfontsize{14pt}\textbf{\@meta@studentname}\par
+        \vspace{1.5cm}
+        \setfontsize{18pt}\textbf{\MakeUppercase{\@meta@title}}\par
+        \vspace{2cm}
+        \setfontsize{14pt}\textbf{\MakeUppercase{\@meta@documenttype}}\par
+        \vspace{0.3cm}
+        \textbf{Ngành: \@meta@major}\par
+        \vfill
+        \setfontsize{12pt}\textbf{HÀ NỘI -- \@meta@year}\par
+    \end{coverpage}
+
+    % --- TRANG PHỤ BÌA TIẾNG VIỆT ---
+    \begin{coverpage}
+        {\centering
+            \setfontsize{12pt}\textbf{ĐẠI HỌC QUỐC GIA HÀ NỘI}\par
+            \textbf{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ}\par
+            \vspace{2cm}
+            \setfontsize{14pt}\textbf{\@meta@studentname}\par
+            \vspace{1.8cm}
+            \setfontsize{18pt}\textbf{\MakeUppercase{\@meta@title}}\par
+            \vspace{2.5cm}
+            \setfontsize{14pt}\textbf{\MakeUppercase{\@meta@documenttype}}\par
+            \vspace{0.3cm}
+            \textbf{Ngành: \@meta@major}\par
+        }
+        \vspace{2.2cm}
+        \setfontsize{14pt}\textbf{Cán bộ hướng dẫn: \@meta@supervisor}\par
+        {\centering\vfill\setfontsize{12pt}\textbf{HÀ NỘI -- \@meta@year}\par}
+    \end{coverpage}
+
+    % --- TRANG PHỤ BÌA TIẾNG ANH ---
+    \begin{coverpage}
+        {\centering
+            \setfontsize{12pt}\textbf{VIETNAM NATIONAL UNIVERSITY, HANOI}\par
+            \textbf{UNIVERSITY OF ENGINEERING AND TECHNOLOGY}\par
+            \vspace{2cm}
+            \setfontsize{14pt}\textbf{\@meta@studentname}\par
+            \vspace{1.8cm}
+            \setfontsize{18pt}\textbf{\MakeUppercase{\@meta@englishtitle}}\par
+            \vspace{2.5cm}
+            \setfontsize{14pt}\textbf{Major: \@meta@englishmajor}\par
+        }
+        \vspace{2.2cm}
+        \setfontsize{14pt}\textbf{Supervisor: \@meta@englishsupervisor}\par
+        {\centering\vfill\setfontsize{12pt}\textbf{HÀ NỘI -- \@meta@year}\par}
+    \end{coverpage}
+}
+
+% Môi trường cho các trang đầu (Tóm tắt, Danh sách từ viết tắt,...)
+\newenvironment{preamble}[1]{%
+    \clearpage
+    \setlength{\parindent}{0pt}
+    {\centering\Large\textbf{\MakeUppercase{#1}}\par}
+    \vspace{0.8cm}
+}{\clearpage\setlength{\parindent}{1cm}}
+
+% Môi trường bọc Mục lục, Danh sách hình vẽ, Danh sách bảng
+\newenvironment{contentlisting}{\clearpage}{\clearpage}
+\makeatother
+
+% Giãn đoạn và thụt đầu dòng gọn gàng
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+\sloppy
+
+\begin{document}
+
+% ========================================================
+% KHAI BÁO THÔNG TIN TRANG BÌA
+% ========================================================
+\studentname{Nguyễn Đình Vinh Lộc \\ Phạm Tuấn Minh}
+\reporttitle{OPENXAI: KHUNG ĐÁNH GIÁ MINH BẠCH CHO CÁC PHƯƠNG PHÁP GIẢI THÍCH MÔ HÌNH HỌC MÁY}
+\documenttype{BÁO CÁO BÀI TẬP LỚN}
+\major{Cơ sở Hệ thống Thông tin}
+\reportyear{2026}
+\supervisor{TS. Nguyễn Thị Hậu}
+
+\englishtitle{OPENXAI: TOWARDS A TRANSPARENT EVALUATION OF MODEL EXPLANATIONS}
+\englishmajor{Information Systems}
+\englishsupervisor{Dr. Nguyen Thi Hau}
+
+% Xuất 3 trang bìa
+\makecovers
+
+% Đánh số trang bằng số bình thường (1, 2, 3...)
+\pagenumbering{arabic}
+\pagestyle{plain}
+
+% ========================================================
+% TRANG TÓM TẮT
+% ========================================================
+\begin{preamble}{Tóm tắt}
+Trí tuệ nhân tạo có thể giải thích được (Explainable AI -- XAI) đóng vai trò then chốt trong việc xây dựng niềm tin và đảm bảo tính minh bạch cho các hệ thống học máy hiện đại, đặc biệt trong các lĩnh vực rủi ro cao như tài chính, y tế và tư pháp. Tuy nhiên, việc đánh giá khách quan và so sánh công bằng giữa các phương pháp giải thích hậu kiểm (post-hoc explanation methods) vẫn gặp nhiều thách thức do thiếu một khung chuẩn thống nhất về dữ liệu, mô hình và các độ đo đánh giá.
+
+\vspace{0.25cm}
+Báo cáo này tập trung nghiên cứu, phân tích và triển khai thực nghiệm khung đánh giá mã nguồn mở \textbf{OpenXAI} (Agarwal và cộng sự, 2022) — một hệ sinh thái toàn diện bao gồm bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}, các bộ dữ liệu thực tế đa lĩnh vực, các mô hình học máy chuẩn hóa (LR, ANN) cùng hệ thống 11 độ đo định lượng trên ba trụ cột cốt lõi: độ trung thực (faithfulness), độ ổn định (stability) và tính công bằng (fairness). Bên cạnh việc tái lập các kết quả chuẩn đối sánh (benchmark) của bài báo gốc, nhóm nghiên cứu còn mở rộng thực nghiệm đánh giá sự đánh đổi giữa chi phí thời gian tính toán và chất lượng giải thích khi thay đổi siêu tham số số lượng mẫu nhiễu ($n_{\text{samples}}$) của các phương pháp dựa trên nhiễu như LIME và SHAP.
+
+\vspace{0.5cm}
+\noindent\textbf{Từ khóa:} Explainable AI (XAI), OpenXAI, Giải thích hậu kiểm (Post-hoc Explanations), Độ trung thực (Faithfulness), Độ ổn định (Stability), Tính công bằng (Fairness).
+\end{preamble}
+
+% ========================================================
+% MỤC LỤC, DANH SÁCH HÌNH VẼ & BẢNG BIỂU
+% ========================================================
+\begin{contentlisting}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\end{contentlisting}
+
+% ========================================================
+% DANH SÁCH THUẬT NGỮ VIẾT TẮT
+% ========================================================
+\begin{preamble}{Danh sách thuật ngữ viết tắt}
+\centering
+\begin{tabularx}{\textwidth}{L{2.5cm} L{5.8cm} Y}
+\toprule
+\textbf{Từ viết tắt} & \textbf{Thuật ngữ tiếng Anh} & \textbf{Diễn giải tiếng Việt} \\
+\midrule
+AI & Artificial Intelligence & Trí tuệ nhân tạo \\
+ANN & Artificial Neural Network & Mạng nơ-ron nhân tạo \\
+AUC & Area Under the Curve & Diện tích dưới đường cong \\
+FA & Feature Agreement & Độ tương đồng tập đặc trưng \\
+GMSC & Give Me Some Credit & Tập dữ liệu đánh giá rủi ro tín dụng GMSC \\
+HELOC & Home Equity Line of Credit & Tập dữ liệu hạn mức tín dụng thế chấp nhà \\
+IG & Integrated Gradients & Phương pháp giải thích đạo hàm tích phân \\
+ITG & Input $\times$ Gradient & Phương pháp nhân đầu vào với đạo hàm \\
+LIME & Local Interpretable Model-agnostic Explanations & Giải thích cục bộ bất khả tri mô hình \\
+LR & Logistic Regression & Hồi quy Logistic \\
+ML & Machine Learning & Học máy \\
+PGI & Prediction Gap on Important feature perturbation & Độ chênh lệch dự đoán khi nhiễu đặc trưng quan trọng \\
+PGU & Prediction Gap on Unimportant feature perturbation & Độ chênh lệch dự đoán khi nhiễu đặc trưng không quan trọng \\
+PRA & Pairwise Rank Agreement & Độ tương đồng thứ hạng theo cặp \\
+RA & Rank Agreement & Độ tương đồng thứ hạng \\
+RC & Rank Correlation & Hệ số tương quan thứ hạng (Spearman) \\
+RIS & Relative Input Stability & Độ ổn định tương đối theo đầu vào \\
+ROS & Relative Output Stability & Độ ổn định tương đối theo đầu ra \\
+RRS & Relative Representation Stability & Độ ổn định tương đối theo biểu diễn ẩn \\
+SA & Sign Agreement & Độ tương đồng dấu đóng góp \\
+SG & SmoothGrad & Phương pháp làm mượt đạo hàm \\
+SHAP & SHapley Additive exPlanations & Phương pháp giải thích đóng góp đặc trưng Shapley \\
+SRA & Signed Rank Agreement & Độ tương đồng thứ hạng có dấu \\
+XAI & Explainable Artificial Intelligence & Trí tuệ nhân tạo có thể giải thích được \\
+\bottomrule
+\end{tabularx}
+\end{preamble}
+
+% ========================================================
+% CHƯƠNG 1: GIỚI THIỆU VÀ PHÂN TÍCH NỘI DUNG BÀI BÁO
+% ========================================================
+\chapter{Giới thiệu và phân tích nội dung bài báo}
+
+\section{Bối cảnh nghiên cứu và đặt vấn đề}
+Trong những năm gần đây, các mô hình học máy (Machine Learning -- ML) ngày càng được ứng dụng sâu rộng vào những bài toán ra quyết định có mức độ rủi ro cao (high-stakes domains) như thẩm định tín dụng, chẩn đoán y khoa, tuyển dụng nhân sự và hỗ trợ xét xử tư pháp. Tuy đạt được độ chính xác dự đoán vượt trội, phần lớn các mô hình hiện đại (như mạng nơ-ron sâu hay các mô hình tổ hợp phức tạp) lại hoạt động như những ``hộp đen'' (black-box), khiến người dùng cuối, chuyên gia nghiệp vụ và cơ quan quản lý khó có thể hiểu được cơ sở đằng sau từng quyết định dự đoán.
+
+Để khắc phục hạn chế này, lĩnh vực Trí tuệ nhân tạo có thể giải thích được (Explainable AI -- XAI) đã phát triển mạnh mẽ với hàng loạt phương pháp giải thích hậu kiểm (post-hoc explanation methods) nhằm gán trọng số đóng góp cho từng đặc trưng đầu vào (feature attribution), tiêu biểu như LIME~\cite{ribeiro2016lime}, SHAP~\cite{lundberg2017shap}, Vanilla Gradients, SmoothGrad~\cite{smilkov2017smoothgrad} hay Integrated Gradients~\cite{sundararajan2017ig}. Tuy nhiên, khi số lượng phương pháp giải thích ngày càng nhiều, cộng đồng nghiên cứu và thực hành lại phải đối mặt với một bài toán lớn: \textbf{làm thế nào để đánh giá khách quan và lựa chọn phương pháp giải thích đáng tin cậy nhất?}
+
+Phân tích thực trạng các nghiên cứu tiền nhiệm cho thấy bốn khoảng trống nghiêm trọng cản trở việc chuẩn hóa đánh giá XAI:
+\begin{itemize}
+    \item \textbf{Thiếu bộ dữ liệu chuẩn và lời giải thích chuẩn (ground-truth explanations):} Các bộ dữ liệu thực tế hiếm khi có sẵn lời giải thích đúng tuyệt đối để đối chiếu, trong khi các bộ dữ liệu tổng hợp trước đây thường mắc lỗi về tính tương quan giữa các đặc trưng hoặc sự chồng lấn cục bộ, làm sai lệch bản chất đánh giá.
+    \item \textbf{Độ đo phân tán và thiếu nhất quán:} Nhiều công trình chỉ đánh giá một khía cạnh đơn lẻ (chẳng hạn chỉ xem xét độ trung thực mà bỏ qua độ ổn định hay tính công bằng), dẫn đến những kết luận mâu thuẫn nhau giữa các bài báo.
+    \item \textbf{Khó khăn trong việc tái lập (reproducibility):} Các mã nguồn thử nghiệm nằm rải rác ở nhiều kho lưu trữ khác nhau, sử dụng quy trình tiền xử lý dữ liệu và cấu hình siêu tham số không đồng nhất, gây trở ngại lớn khi so sánh công bằng giữa phương pháp mới và các phương pháp nền tảng.
+    \item \textbf{Thiếu minh bạch trong quá trình đối sánh (benchmarking):} Chưa có một nền tảng bảng xếp hạng tập trung, công khai giúp theo dõi tiến bộ chung của cộng đồng XAI tương tự như vai trò của ImageNet trong thị giác máy tính hay GLUE trong xử lý ngôn ngữ tự nhiên.
+\end{itemize}
+
+\section{Tổng quan bài báo OpenXAI}
+Nhằm giải quyết triệt để các thách thức nêu trên, nhóm tác giả Chirag Agarwal, Satyapriya Krishna, Eshika Saxena, Martin Pawelczyk, Nari Johnson, Isha Puri, Marinka Zitnik và Himabindu Lakkaraju đã công bố công trình \textit{``OpenXAI: Towards a Transparent Evaluation of Model Explanations''}~\cite{agarwal2022openxai} tại hội nghị hàng đầu về học máy \textbf{NeurIPS 2022} (phân ban Datasets and Benchmarks Track) và liên tục mở rộng trong các phiên bản cập nhật sau đó (2023--2024).
+
+\textbf{OpenXAI} được định vị là một khung đánh giá mã nguồn mở toàn diện, linh hoạt và có khả năng mở rộng cao, cung cấp một đường ống (pipeline) tự động hóa đầu--cuối (end-to-end) để kiểm thử và đối sánh các phương pháp giải thích hậu kiểm trên dữ liệu dạng bảng (tabular data). Thay vì đề xuất thêm một thuật toán giải thích mới, giá trị cốt lõi của bài báo nằm ở việc xây dựng hạ tầng chuẩn mực, giúp đơn giản hóa toàn bộ quy trình từ tải dữ liệu, nạp mô hình tiền huấn luyện, sinh lời giải thích đến tính toán hệ thống độ đo đa chiều chỉ thông qua vài dòng mã nguồn Python.
+
+\section{Những đóng góp chính và điểm mới của bài báo}
+Qua quá trình phân tích nội dung, có thể khái quát bốn đóng góp mang tính nền tảng của bài báo OpenXAI:
+\begin{enumerate}
+    \item \textbf{Xây dựng hệ sinh thái API thống nhất và dễ mở rộng:} OpenXAI tích hợp toàn bộ các thành phần rời rạc (dữ liệu, mô hình, bộ giải thích, bộ đánh giá) vào một giao diện lập trình chuẩn hóa. Nhờ thiết kế hướng đối tượng trừu tượng, các nhà nghiên cứu có thể dễ dàng cắm thêm (plug-in) tập dữ liệu mới, mô hình mới hoặc thuật toán giải thích tự định nghĩa để đối sánh trực tiếp với các chuẩn hiện có.
+    \item \textbf{Đề xuất bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}:} Đây là điểm mới quan trọng về mặt phương pháp luận. \texttt{SynthGauss} cho phép tạo ra các tập dữ liệu tổng hợp có thể tùy chỉnh kích thước, số chiều và mức độ phức tạp, đồng thời đảm bảo sinh ra được lời giải thích chuẩn (ground-truth) rõ ràng và đáng tin cậy mà không vi phạm các giả định về tính độc lập đặc trưng.
+    \item \textbf{Bộ tài nguyên dữ liệu, mô hình và 11 độ đo đánh giá đa chiều:} Phiên bản hoàn thiện của OpenXAI quy tụ 8 tập dữ liệu (1 tập tổng hợp và 7 tập thực tế thuộc các lĩnh vực tài chính, y tế, tư pháp), 16 mô hình tiền huấn luyện (gồm Hồi quy Logistic -- LR và Mạng nơ-ron nhân tạo -- ANN), 6 phương pháp giải thích hậu kiểm phổ biến nhất cùng 11 độ đo định lượng bao phủ trọn vẹn ba chiều đánh giá: \textit{Độ trung thực (Faithfulness)}, \textit{Độ ổn định (Stability)} và \textit{Tính công bằng (Fairness)}.
+    \item \textbf{Xây dựng bảng xếp hạng công khai (OpenXAI Leaderboard):} Nhóm tác giả cung cấp hệ thống bảng xếp hạng trực tuyến minh bạch, thúc đẩy tinh thần khoa học mở và cho phép cộng đồng gửi kết quả đánh giá các phương pháp XAI mới một cách chuẩn xác, dễ kiểm chứng.
+\end{enumerate}
+
+\section{Mục tiêu và phạm vi nghiên cứu của báo cáo}
+Xuất phát từ tầm quan trọng của OpenXAI trong lĩnh vực Hệ thống Thông tin và Trí tuệ nhân tạo có trách nhiệm, báo cáo của nhóm hướng tới ba mục tiêu cụ thể:
+\begin{itemize}
+    \item Hệ thống hóa cơ sở lý thuyết, kiến trúc phần mềm, công thức toán học của 11 độ đo và các phát hiện khoa học trọng tâm từ bài báo gốc.
+    \item Triển khai cài đặt môi trường và tái lập thực nghiệm đối sánh (benchmark) các phương pháp giải thích trên các tập dữ liệu chuẩn của OpenXAI nhằm kiểm chứng độ tin cậy và tính tái lập của khung đánh giá.
+    \item Mở rộng phân tích theo góc độ triển khai hệ thống thực tế thông qua thực nghiệm khảo sát sự đánh đổi giữa \textit{thời gian thực thi (execution time)} và \textit{độ trung thực (PGI)} khi biến thiên siêu tham số số mẫu nhiễu ($n_{\text{samples}}$) của LIME và SHAP, từ đó rút ra khuyến nghị cấu hình và liên hệ với định hướng nghiên cứu của nhóm.
+\end{itemize}
+
+% ========================================================
+% CHƯƠNG 2: MÔ HÌNH, PHƯƠNG PHÁP VÀ ĐÁNH GIÁ CỦA TÁC GIẢ
+% ========================================================
+\chapter{Mô hình, phương pháp và đánh giá của tác giả}
+
+\section{Kiến trúc tổng thể của khung đánh giá OpenXAI}
+Khung phần mềm OpenXAI được thiết kế theo kiến trúc mô-đun gồm bốn khối chức năng liên kết tuần tự trong một quy trình khép kín:
+\begin{enumerate}
+    \item \textbf{Khối tải và tiền xử lý dữ liệu (\texttt{ReturnLoaders}):} Tự động tải xuống, chia tập huấn luyện/kiểm thử (train/test split), chuẩn hóa đặc trưng liên tục và mã hóa one-hot các đặc trưng phân loại để tạo ra dữ liệu ``sẵn sàng cho XAI'' (XAI-ready), đồng thời trả về ground-truth giải thích nếu có.
+    \item \textbf{Khối quản lý mô hình (\texttt{LoadModel}):} Cung cấp các mô hình học máy đã được huấn luyện sẵn (pre-trained models) theo chuẩn PyTorch trên từng tập dữ liệu, đảm bảo mọi nhóm nghiên cứu đều đánh giá các phương pháp XAI trên cùng một bộ trọng số mô hình đồng nhất.
+    \item \textbf{Khối sinh lời giải thích (\texttt{Explainer}):} Cài đặt lớp trừu tượng chung cho các thuật toán gán trọng số đặc trưng (feature attribution), nhận vào mô hình $f$ và điểm dữ liệu kiểm thử $x \in \mathbb{R}^d$ để xuất ra vector giải thích $e_x \in \mathbb{R}^d$.
+    \item \textbf{Khối đánh giá định lượng (\texttt{Evaluator}):} Nhận đầu vào gồm mô hình, dữ liệu, lời giải thích hậu kiểm và lời giải thích chuẩn (nếu áp dụng) để tính toán giá trị trung bình và sai số chuẩn của 11 độ đo đánh giá cùng các chỉ số chênh lệch công bằng giữa các phân nhóm dữ liệu.
+\end{enumerate}
+
+\section{Hệ thống tập dữ liệu và bộ sinh dữ liệu tổng hợp SynthGauss}
+OpenXAI là một trong những khung đối sánh đầu tiên kết hợp song song cả dữ liệu tổng hợp (để kiểm chứng độ chính xác so với ground-truth) và dữ liệu thực tế đa lĩnh vực (để phản ánh hành vi của thuật toán trong các bài toán đời thực phức tạp).
+
+\subsection{Cơ chế bộ sinh dữ liệu tổng hợp SynthGauss}
+Các phương pháp sinh dữ liệu tổng hợp trước đây thường mắc phải ba vấn đề: (i) các đặc trưng có tương quan phức tạp khiến khó xác định đóng góp thực sự, (ii) sự chồng lấn giữa các vùng quyết định cục bộ, hoặc (iii) giả định tuyến tính quá đơn giản. Để khắc phục, OpenXAI đề xuất \texttt{SynthGauss} hoạt động dựa trên mô hình hỗn hợp Gaussian đa cụm:
+\begin{itemize}
+    \item Sinh $K$ cụm dữ liệu trong không gian $d$ chiều từ phân phối chuẩn đa biến $\mathcal{N}(\mu_k, \Sigma_k)$, trong đó ma trận hiệp phương sai $\Sigma_k$ được kiểm soát để đảm bảo tính tách biệt rõ ràng giữa các cụm và tính độc lập có điều kiện của đặc trưng.
+    \item Với mỗi cụm $k$, hệ thống gán một mặt nạ nhị phân $m_k \in \{0, 1\}^d$ chỉ định chính xác tập đặc trưng thực sự quyết định nhãn của các điểm dữ liệu thuộc cụm đó.
+    \item Nhờ cơ chế mặt nạ theo cụm, mỗi điểm dữ liệu sinh ra đều đi kèm một lời giải thích chuẩn (ground-truth explanation) hoàn toàn xác định, cho phép đánh giá chính xác khả năng nhận diện đúng đặc trưng quan trọng của các phương pháp XAI.
+\end{itemize}
+
+\subsection{Tổng hợp các tập dữ liệu trong OpenXAI}
+Phiên bản mở rộng của OpenXAI cung cấp tổng cộng 8 tập dữ liệu dạng bảng (1 tập tổng hợp và 7 tập thực tế) trải rộng trên các lĩnh vực tài chính -- tín dụng, y tế, xã hội và tư pháp hình sự, với sự đa dạng về số lượng mẫu, số chiều đặc trưng và loại thuộc tính (liên tục, rời rạc). Chi tiết các tập dữ liệu được tổng hợp trong Bảng~\ref{tab:openxai_datasets}.
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp 8 tập dữ liệu chuẩn trong khung đánh giá OpenXAI}
+\label{tab:openxai_datasets}
+\begin{tabularx}{\textwidth}{L{2.8cm} L{2.4cm} C{1.7cm} C{1.9cm} Y}
+\toprule
+\textbf{Tập dữ liệu} & \textbf{Lĩnh vực} & \textbf{Số mẫu} & \textbf{Số đặc trưng} & \textbf{Đặc điểm nổi bật \& Mục tiêu dự đoán} \\
+\midrule
+SynthGauss & Tổng hợp & 5.000 & 20 & Dữ liệu phân cụm Gaussian có sẵn ground-truth giải thích theo từng cụm. \\
+German Credit & Tài chính & 1.000 & 20 (60*) & Đánh giá rủi ro tín dụng tốt/xấu; chứa thuộc tính nhạy cảm về giới tính. \\
+HELOC & Tài chính & 9.871 & 23 & Dự đoán nguy cơ vỡ nợ hạn mức tín dụng thế chấp nhà trong 2 năm. \\
+COMPAS & Tư pháp & 6.172 & 7 & Dự đoán nguy cơ tái phạm tội; chứa thuộc tính nhạy cảm (chủng tộc, giới tính). \\
+Adult Income & Xã hội & 48.842 & 13 & Dự đoán thu nhập cá nhân vượt mức 50.000 USD/năm; có thuộc tính giới tính. \\
+GMSC & Tài chính & 102.209 & 10 & Dự đoán khả năng gặp khó khăn tài chính nghiêm trọng trong 2 năm tới. \\
+Pima Indians & Y tế & 768 & 8 & Chẩn đoán bệnh tiểu đường dựa trên các chỉ số sinh học của bệnh nhân. \\
+Heart Study & Y tế & 4.240 & 15 & Dự đoán nguy cơ mắc bệnh mạch vành trong 10 năm (Framingham Heart Study). \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize\textit{Ghi chú: (*) Tập German Credit mở rộng thành 60 đặc trưng sau khi mã hóa one-hot các biến rời rạc.}}
+\end{tabularx}
+\end{table}
+
+\section{Các mô hình học máy và phương pháp giải thích hậu kiểm}
+
+\subsection{Mô hình học máy tiền huấn luyện}
+Trên mỗi tập dữ liệu, OpenXAI huấn luyện và cung cấp sẵn hai lớp mô hình đại diện cho hai thái cực về độ phức tạp (tổng cộng 16 mô hình trên 8 tập dữ liệu):
+\begin{itemize}
+    \item \textbf{Hồi quy Logistic (Logistic Regression -- LR):} Đại diện cho lớp mô hình tuyến tính vốn dĩ có khả năng tự giải thích (inherently interpretable). Đối với mô hình LR dạng $f(x) = \sigma(w^\top x + b)$, vector hệ số $w$ đóng vai trò là lời giải thích chuẩn (ground-truth explanation) chính xác cho cơ chế ra quyết định của mô hình, giúp đánh giá trực tiếp các độ đo Ground-truth Faithfulness ngay cả trên dữ liệu thực tế.
+    \item \textbf{Mạng nơ-ron nhân tạo (Artificial Neural Network -- ANN):} Mô hình mạng truyền thẳng nhiều tầng (Multi-Layer Perceptron) sử dụng hàm kích hoạt phi tuyến (như ReLU), đại diện cho lớp mô hình hộp đen phức tạp thường gặp trong thực tế mà không tồn tại lời giải thích chuẩn tường minh.
+\end{itemize}
+
+\subsection{Các phương pháp giải thích hậu kiểm}
+OpenXAI tích hợp sẵn 6 phương pháp gán trọng số đặc trưng (feature attribution) tiêu biểu nhất cùng 1 phương pháp đối chứng ngẫu nhiên (\textbf{Random Baseline / Control}) để làm mốc so sánh tối thiểu. Các phương pháp này được phân thành hai trường phái chính như trình bày trong Bảng~\ref{tab:openxai_explainers}.
+
+\begin{table}[H]
+\centering
+\caption{Phân loại các phương pháp giải thích hậu kiểm trong OpenXAI}
+\label{tab:openxai_explainers}
+\begin{tabularx}{\textwidth}{L{3.2cm} L{2.6cm} C{2.3cm} Y}
+\toprule
+\textbf{Phương pháp} & \textbf{Nhóm kỹ thuật} & \textbf{Yêu cầu mô hình} & \textbf{Nguyên lý hoạt động cốt lõi} \\
+\midrule
+Vanilla Gradients (Grad) & Dựa trên đạo hàm & Khả vi (White-box) & Tính trực tiếp vector đạo hàm riêng của đầu ra mô hình theo từng đặc trưng đầu vào $\nabla_x f(x)$. \\
+Input $\times$ Gradient (ITG) & Dựa trên đạo hàm & Khả vi (White-box) & Nhân từng phần tử giữa giá trị đầu vào và đạo hàm $x \odot \nabla_x f(x)$ để phản ánh độ lớn tác động. \\
+SmoothGrad (SG)~\cite{smilkov2017smoothgrad} & Dựa trên đạo hàm & Khả vi (White-box) & Lấy trung bình đạo hàm trên nhiều bản sao của $x$ đã cộng thêm nhiễu Gaussian nhằm giảm nhiễu cục bộ. \\
+Integrated Gradients (IG)~\cite{sundararajan2017ig} & Dựa trên đạo hàm & Khả vi (White-box) & Tích phân đạo hàm dọc theo đường thẳng từ điểm mốc $x'$ đến điểm đầu vào $x$, thỏa mãn tiên đề đầy đủ. \\
+LIME~\cite{ribeiro2016lime} & Dựa trên nhiễu & Bất khả tri (Black-box) & Sinh $n_{\text{samples}}$ điểm nhiễu quanh $x$ và khớp một mô hình tuyến tính cục bộ có trọng số khoảng cách. \\
+KernelSHAP (SHAP)~\cite{lundberg2017shap} & Dựa trên nhiễu & Bất khả tri (Black-box) & Ước lượng giá trị Shapley từ lý thuyết trò chơi bằng hồi quy tuyến tính có trọng số trên các tập con đặc trưng. \\
+Random (Control) & Đối chứng & Không yêu cầu & Sinh ngẫu nhiên vector trọng số đặc trưng để kiểm chứng ngưỡng sàn của các độ đo đánh giá. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hệ thống 11 độ đo định lượng và đánh giá công bằng}
+Điểm mạnh nổi bật nhất của OpenXAI là hệ thống 11 độ đo chuẩn hóa được chia thành ba nhóm chính (Độ trung thực theo ground-truth, Độ trung thực dự đoán, Độ ổn định) cùng cơ chế mở rộng đánh giá tính công bằng.
+
+\subsection{Độ trung thực theo lời giải thích chuẩn (Ground-truth Faithfulness)}
+Nhóm này gồm 6 độ đo đánh giá mức độ tương đồng giữa lời giải thích hậu kiểm $e_a$ và lời giải thích chuẩn $e_b$ (trích xuất từ \texttt{SynthGauss} hoặc trọng số của mô hình LR). Với tập $k$ đặc trưng có độ lớn trọng số cao nhất lần lượt là $\text{top\_k}(e_a)$ và $\text{top\_k}(e_b)$, các độ đo được định nghĩa như sau (giá trị càng cao càng tốt, ký hiệu $\uparrow$):
+
+\begin{itemize}
+    \item \textbf{Feature Agreement (FA):} Tỷ lệ các đặc trưng chung trong top-$k$ giữa hai lời giải thích:
+    \begin{equation}
+        \text{FA}(e_a, e_b, k) = \frac{|\text{top\_k}(e_a) \cap \text{top\_k}(e_b)|}{k}
+    \end{equation}
+    \item \textbf{Rank Agreement (RA):} Tỷ lệ các đặc trưng trong top-$k$ vừa xuất hiện chung vừa có cùng vị trí xếp hạng $\text{rank}(e, s)$:
+    \begin{equation}
+        \text{RA}(e_a, e_b, k) = \frac{|\{s \in S : s \in \text{top\_k}(e_a) \cap \text{top\_k}(e_b) \land \text{rank}(e_a, s) = \text{rank}(e_b, s)\}|}{k}
+    \end{equation}
+    \item \textbf{Sign Agreement (SA):} Tỷ lệ các đặc trưng trong top-$k$ vừa chung nhau vừa có cùng dấu đóng góp $\text{sign}(e, s)$ (cùng tăng hoặc cùng giảm xác suất dự đoán):
+    \begin{equation}
+        \text{SA}(e_a, e_b, k) = \frac{|\{s \in S : s \in \text{top\_k}(e_a) \cap \text{top\_k}(e_b) \land \text{sign}(e_a, s) = \text{sign}(e_b, s)\}|}{k}
+    \end{equation}
+    \item \textbf{Signed Rank Agreement (SRA):} Điều kiện khắt khe nhất trên top-$k$, đòi hỏi đặc trưng phải trùng cả tập top-$k$, trùng thứ hạng và trùng dấu đóng góp:
+    \begin{equation}
+        \begin{aligned}
+            \text{SRA}(e_a, e_b, k) = \frac{1}{k}\Big|\big\{s \in S :\;& s \in \text{top\_k}(e_a) \cap \text{top\_k}(e_b) \\
+            &\land \text{rank}(e_a, s) = \text{rank}(e_b, s) \\
+            &\land \text{sign}(e_a, s) = \text{sign}(e_b, s)\big\}\Big|
+        \end{aligned}
+    \end{equation}
+    \item \textbf{Rank Correlation (RC):} Hệ số tương quan thứ hạng Spearman giữa toàn bộ bảng xếp hạng đặc trưng của $e_a$ và $e_b$.
+    \item \textbf{Pairwise Rank Agreement (PRA):} Tỷ lệ tất cả các cặp đặc trưng $(i, j)$ mà thứ tự quan trọng tương đối giữa chúng được bảo toàn đồng nhất trong cả $e_a$ và $e_b$.
+\end{itemize}
+
+\subsection{Độ trung thực dự đoán (Predictive Faithfulness)}
+Đối với các mô hình hộp đen như ANN trên dữ liệu thực tế (không tồn tại ground-truth $e_b$), OpenXAI sử dụng 2 độ đo dựa trên cơ chế gây nhiễu (perturbation) để kiểm tra xem các đặc trưng được giải thích là ``quan trọng'' có thực sự chi phối đầu ra dự đoán $f(x)$ hay không:
+
+\begin{itemize}
+    \item \textbf{Prediction Gap on Important feature perturbation (PGI -- $\uparrow$):} Đo mức chênh lệch trung bình của xác suất dự đoán khi chỉ gây nhiễu lên top-$k$ đặc trưng quan trọng nhất (tạo điểm nhiễu $x' \sim \mathcal{P}_k(x)$):
+    \begin{equation}
+        \text{PGI}(x, f, e_x, k) = \mathbb{E}_{x' \sim \mathcal{P}_k(x)} \left[ |f(x) - f(x')| \right]
+    \end{equation}
+    Lời giải thích trung thực cần có giá trị PGI \textbf{cao}, vì việc làm nhiễu các đặc trưng thực sự quan trọng sẽ làm thay đổi mạnh dự đoán của mô hình.
+    \item \textbf{Prediction Gap on Unimportant feature perturbation (PGU -- $\downarrow$):} Đo mức chênh lệch trung bình của xác suất dự đoán khi gây nhiễu lên các đặc trưng \textit{không nằm trong} top-$k$ (nhóm đặc trưng kém quan trọng, ký hiệu $x' \sim \mathcal{P}_{-k}(x)$):
+    \begin{equation}
+        \text{PGU}(x, f, e_x, k) = \mathbb{E}_{x' \sim \mathcal{P}_{-k}(x)} \left[ |f(x) - f(x')| \right]
+    \end{equation}
+    Ngược lại với PGI, lời giải thích tốt cần có giá trị PGU \textbf{thấp}, chứng tỏ việc thay đổi các đặc trưng không quan trọng ít ảnh hưởng đến quyết định của mô hình.
+\end{itemize}
+Để tránh phụ thuộc vào một ngưỡng $k$ cố định, OpenXAI thường tính diện tích dưới đường cong (AUC) của PGI và PGU khi cho $k$ chạy qua toàn bộ số lượng đặc trưng từ $1$ đến $d$.
+
+\subsection{Độ ổn định (Stability)}
+Một lời giải thích đáng tin cậy không được phép biến thiên hỗn loạn khi đầu vào chỉ thay đổi rất nhỏ mà không làm đổi nhãn dự đoán của mô hình~\cite{alvarez2018robustness, agarwal2022stability}. OpenXAI tích hợp 3 độ đo ổn định tương đối (giá trị càng thấp càng tốt, ký hiệu $\downarrow$), xét trên lân cận $\mathcal{N}_x = \{x' : \|x - x'\|_p \le \epsilon, \hat{y}(x) = \hat{y}(x')\}$:
+
+\begin{itemize}
+    \item \textbf{Relative Input Stability (RIS -- $\downarrow$):} Mức biến thiên cực đại của lời giải thích chia cho mức biến thiên tương đối của đầu vào:
+    \begin{equation}
+        \text{RIS}(x, x', e_x, e_{x'}) = \max_{x' \in \mathcal{N}_x} \frac{\left\| \frac{e_x - e_{x'}}{e_x} \right\|_p}{\max\left(\left\| \frac{x - x'}{x} \right\|_p, \epsilon_{\min}\right)}
+    \end{equation}
+    \item \textbf{Relative Representation Stability (RRS -- $\downarrow$):} Tương tự RIS nhưng chuẩn hóa theo mức thay đổi của vector biểu diễn tầng ẩn $\mathcal{L}(x)$ bên trong mạng nơ-ron.
+    \item \textbf{Relative Output Stability (ROS -- $\downarrow$):} Chuẩn hóa mức biến thiên của lời giải thích theo mức thay đổi của xác suất đầu ra $f(x)$:
+    \begin{equation}
+        \text{ROS}(x, x', e_x, e_{x'}) = \max_{x' \in \mathcal{N}_x} \frac{\left\| \frac{e_x - e_{x'}}{e_x} \right\|_p}{\max\left(\left\| \frac{f(x) - f(x')}{f(x)} \right\|_p, \epsilon_{\min}\right)}
+    \end{equation}
+\end{itemize}
+
+\subsection{Đánh giá tính công bằng (Fairness)}
+Bên cạnh độ trung thực và độ ổn định tổng thể, OpenXAI đo lường tính công bằng của lời giải thích~\cite{dai2022fairness} bằng cách tính trị tuyệt đối hiệu số trung bình của các độ đo (tiêu biểu là PGI và PGU) giữa phân nhóm đa số (majority subgroup) và phân nhóm thiểu số (minority subgroup) dựa trên các thuộc tính nhạy cảm như giới tính hoặc chủng tộc (ví dụ trên tập German Credit và Adult Income). Độ chênh lệch càng gần $0$ cho thấy phương pháp giải thích càng công bằng, không cung cấp lời giải thích kém chất lượng hơn cho nhóm yếu thế.
+
+\section{Tổng hợp kết quả và nhận xét chính của nhóm tác giả}
+Từ hệ thống thực nghiệm đối sánh quy mô lớn trên các tập dữ liệu và mô hình chuẩn, nhóm tác giả OpenXAI~\cite{agarwal2022openxai} đã rút ra những phát hiện khoa học quan trọng sau:
+\begin{itemize}
+    \item \textbf{Không có phương pháp giải thích nào vượt trội tuyệt đối (No single winner):} Thứ hạng của các phương pháp thay đổi đáng kể tùy thuộc vào độ đo, loại mô hình và đặc tính tập dữ liệu. Do đó, việc chỉ dùng một độ đo duy nhất để khẳng định tính ưu việt của một thuật toán XAI là không đầy đủ~\cite{krishna2022disagreement}.
+    \item \textbf{Ưu thế theo cấu trúc mô hình:} Trên mô hình tuyến tính (LR), các phương pháp dựa trên đạo hàm (như Vanilla Gradients, SmoothGrad) thường đạt độ trung thực ground-truth (FA, RA, PRA, RC) rất cao do đạo hàm trùng khớp trực tiếp với vector trọng số tuyến tính. Tuy nhiên, trên mạng nơ-ron phi tuyến (ANN) và các tập dữ liệu thực tế phức tạp, các phương pháp dựa trên nhiễu như LIME và SHAP thường thể hiện sức cạnh tranh mạnh mẽ hơn ở các độ đo dự đoán (PGI, PGU).
+    \item \textbf{Vấn đề thiếu ổn định phổ biến:} Nhiều phương pháp đạt điểm trung thực cao lại bộc lộ độ nhạy cảm lớn trước các nhiễu nhỏ ở đầu vào (chỉ số RIS, ROS cao), tiềm ẩn rủi ro bị thao túng lời giải thích trong các hệ thống vận hành thực tế.
+    \item \textbf{Tồn tại bất bình đẳng trong giải thích:} Phân tích theo phân nhóm nhân khẩu học cho thấy hầu hết các phương pháp hậu kiểm hiện nay đều tạo ra sự chênh lệch rõ rệt về chất lượng giải thích giữa nhóm đa số và nhóm thiểu số, đặt ra yêu cầu cấp thiết về nghiên cứu XAI công bằng (Fair XAI)~\cite{dai2022fairness}.
+\end{itemize}
+
+% ========================================================
+% CHƯƠNG 3: TRIỂN KHAI THỰC NGHIỆM CỦA NHÓM NGHIÊN CỨU
+% ========================================================
+\chapter{Triển khai thực nghiệm của nhóm nghiên cứu}
+
+\section{Mục tiêu và kịch bản thực nghiệm}
+Nhằm kiểm chứng tính đúng đắn của các nhận định trong bài báo OpenXAI đồng thời đánh giá khả năng ứng dụng thực tế của các phương pháp giải thích trong các hệ thống thông tin hiện đại, nhóm nghiên cứu xây dựng kế hoạch thực nghiệm gồm hai kịch bản trọng tâm:
+
+\begin{enumerate}
+    \item \textbf{Kịch bản 1 -- Tái lập chuẩn đối sánh gốc (Benchmark Reproduction):} Triển khai chạy lại toàn bộ đường ống OpenXAI trên 8 tập dữ liệu chuẩn (\texttt{adult}, \texttt{compas}, \texttt{gaussian}, \texttt{german}, \texttt{gmsc}, \texttt{heart}, \texttt{heloc}, \texttt{pima}) với 7 phương pháp giải thích (\texttt{control}, \texttt{grad}, \texttt{ig}, \texttt{itg}, \texttt{sg}, \texttt{shap}, \texttt{lime}) trên các mô hình LR và ANN. Đánh giá đồng thời các nhóm độ đo trung thực (FA, RA, SA, SRA, RC, PRA, PGI, PGU) và độ ổn định (RIS, RRS, ROS) để đối chiếu với kết quả của nhóm tác giả.
+    \item \textbf{Kịch bản 2 -- Thực nghiệm mở rộng về chi phí tính toán và điểm bão hòa:} Trong bài báo gốc, tác giả chủ yếu tập trung vào chất lượng lời giải thích mà chưa phân tích sâu sự đánh đổi giữa \textit{độ trễ thời gian thực thi} và \textit{độ trung thực} của các thuật toán dựa trên nhiễu (LIME, SHAP) khi thay đổi số lượng mẫu nhiễu ($n_{\text{samples}}$). Nhóm tiến hành thực nghiệm khảo sát LIME và SHAP trên tập dữ liệu y tế \texttt{pima} (mô hình LR) tại 5 ngưỡng $n_{\text{samples}} \in \{50, 100, 500, 1000, 2000\}$, ghi nhận thời gian sinh lời giải thích (giây) song song với chỉ số PGI nhằm tìm ra ``điểm bão hòa'' (saturation point) phục vụ tối ưu hóa triển khai thực tế.
+\end{enumerate}
+
+\section{Môi trường triển khai và cấu hình hệ thống}
+Quá trình thực nghiệm được triển khai cục bộ trên mã nguồn mở chính thức của dự án \texttt{OpenXAI} trong môi trường ảo Python (\texttt{.venv}) cài đặt ở chế độ phát triển (\texttt{pip install -e .}). Toàn bộ cấu hình dữ liệu, mô hình, danh sách phương pháp và siêu tham số (bao gồm \texttt{n\_samples}) được quản lý tập trung thông qua tệp \texttt{experiment\_config.json}.
+
+Quy trình thực thi chuẩn hóa gồm ba bước tuần tự:
+\begin{itemize}
+    \item \textbf{Bước 1 -- Huấn luyện và nạp mô hình (\texttt{train\_models.py}):} Khởi tạo dữ liệu XAI-ready và lưu trữ trọng số các mô hình LR, ANN cho từng tập dữ liệu.
+    \item \textbf{Bước 2 -- Sinh lời giải thích và đo thời gian (\texttt{generate\_explanations.py}):} Chạy lần lượt các bộ giải thích trên tập kiểm thử, xuất ra các tệp trọng số đặc trưng và ghi nhận thời gian thực thi.
+    \item \textbf{Bước 3 -- Tính toán độ đo đánh giá (\texttt{evaluate\_metrics.py}):} Tổng hợp điểm trung bình và sai số chuẩn của các độ đo trung thực và ổn định để phục vụ phân tích định lượng.
+\end{itemize}
+
+% ========================================================
+% MỤC 3.3: KẾT QUẢ TÁI LẬP BENCHMARK GỐC
+% ========================================================
+\section{Kết quả tái lập thực nghiệm trên bộ dữ liệu chuẩn}
+
+Nhằm đối chiếu trực tiếp với các kết quả trọng tâm trong Mục 3 của bài báo gốc OpenXAI~\cite{agarwal2022openxai}, nhóm trình bày chi tiết kết quả đánh giá độ trung thực (Faithfulness) trên hai bộ dữ liệu tiêu biểu \textbf{HELOC} và \textbf{Adult Income}, độ ổn định (Stability) trên \textbf{Synthetic Gaussian} và \textbf{German Credit} đối với mô hình Hồi quy Logistic (LR), đồng thời trình bày kết quả trên mô hình Mạng nơ-ron nhân tạo (ANN) với bộ dữ liệu \textbf{Adult Income}. Kết quả chi tiết của bốn bộ dữ liệu còn lại (\textbf{COMPAS}, \textbf{Give Me Some Credit}, \textbf{Framingham Heart Study}, \textbf{Pima-Indians Diabetes}) được tổng hợp đầy đủ tại phần Phụ lục.
+
+\subsection{Đánh giá độ trung thực trên mô hình Hồi quy Logistic (LR)}
+
+Bảng~\ref{tab:lr_heloc_faith} và Bảng~\ref{tab:lr_adult_faith} tổng hợp 6 độ đo trung thực dựa trên chuẩn gốc (PRA, RC, FA, RA, SA, SRA) và 2 độ đo trung thực dự đoán (PGU, PGI) của cả 7 phương pháp giải thích. Với các độ đo có mũi tên $\uparrow$, giá trị càng lớn càng tốt; với mũi tên $\downarrow$ (PGU), giá trị càng nhỏ càng tốt.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả độ trung thực (Faithfulness) trên tập dữ liệu HELOC với mô hình LR (trung bình $\pm$ sai số chuẩn).}
+\label{tab:lr_heloc_faith}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Phương pháp} & \textbf{PRA ($\uparrow$)} & \textbf{RC ($\uparrow$)} & \textbf{FA ($\uparrow$)} & \textbf{RA ($\uparrow$)} & \textbf{SA ($\uparrow$)} & \textbf{SRA ($\uparrow$)} & \textbf{PGU ($\downarrow$)} & \textbf{PGI ($\uparrow$)} \\
+\midrule
+Random (Control) & 0.500$\pm$0.002 & 0.002$\pm$0.007 & 0.149$\pm$0.004 & 0.046$\pm$0.003 & 0.076$\pm$0.003 & 0.024$\pm$0.002 & 0.098$\pm$0.003 & 0.039$\pm$0.001 \\
+VanillaGrad (grad) & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{0.073$\pm$0.002} & \textbf{0.076$\pm$0.002} \\
+IntegratedGrad (ig) & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{0.073$\pm$0.002} & \textbf{0.076$\pm$0.002} \\
+Input$\times$Grad (itg) & 0.599$\pm$0.002 & 0.291$\pm$0.007 & 0.205$\pm$0.004 & 0.029$\pm$0.002 & 0.205$\pm$0.004 & 0.029$\pm$0.002 & 0.096$\pm$0.003 & 0.046$\pm$0.001 \\
+SmoothGrad (sg) & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{0.073$\pm$0.002} & \textbf{0.076$\pm$0.002} \\
+SHAP & 0.603$\pm$0.002 & 0.291$\pm$0.006 & 0.195$\pm$0.004 & 0.029$\pm$0.002 & 0.195$\pm$0.004 & 0.029$\pm$0.002 & 0.096$\pm$0.003 & 0.045$\pm$0.001 \\
+LIME & 0.923$\pm$0.001 & 0.946$\pm$0.002 & 0.910$\pm$0.003 & 0.682$\pm$0.010 & 0.910$\pm$0.003 & 0.682$\pm$0.010 & \textbf{0.073$\pm$0.002} & \textbf{0.076$\pm$0.002} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}
+\label{tab:lr_adult_faith}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Phương pháp} & \textbf{PRA ($\uparrow$)} & \textbf{RC ($\uparrow$)} & \textbf{FA ($\uparrow$)} & \textbf{RA ($\uparrow$)} & \textbf{SA ($\uparrow$)} & \textbf{SRA ($\uparrow$)} & \textbf{PGU ($\downarrow$)} & \textbf{PGI ($\uparrow$)} \\
+\midrule
+Random (Control) & 0.501$\pm$0.003 & 0.003$\pm$0.009 & 0.188$\pm$0.006 & 0.073$\pm$0.005 & 0.093$\pm$0.004 & 0.034$\pm$0.003 & 0.130$\pm$0.003 & 0.043$\pm$0.002 \\
+VanillaGrad (grad) & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & 0.999$\pm$0.000 & 0.998$\pm$0.001 & 0.999$\pm$0.000 & 0.998$\pm$0.001 & 0.065$\pm$0.002 & 0.124$\pm$0.004 \\
+IntegratedGrad (ig) & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & 0.065$\pm$0.002 & 0.124$\pm$0.004 \\
+Input$\times$Grad (itg) & 0.538$\pm$0.002 & 0.215$\pm$0.005 & 0.359$\pm$0.003 & 0.138$\pm$0.005 & 0.359$\pm$0.003 & 0.138$\pm$0.005 & 0.124$\pm$0.004 & 0.062$\pm$0.002 \\
+SmoothGrad (sg) & \textbf{1.000$\pm$0.000} & \textbf{1.000$\pm$0.000} & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.999$\pm$0.000 & 0.065$\pm$0.002 & 0.124$\pm$0.004 \\
+SHAP & 0.627$\pm$0.002 & 0.319$\pm$0.006 & 0.363$\pm$0.003 & 0.041$\pm$0.004 & 0.362$\pm$0.003 & 0.041$\pm$0.004 & 0.125$\pm$0.004 & 0.062$\pm$0.002 \\
+LIME & 0.881$\pm$0.003 & NaN$^*$ & 0.924$\pm$0.003 & 0.875$\pm$0.005 & 0.924$\pm$0.003 & 0.875$\pm$0.005 & \textbf{0.063$\pm$0.002} & \textbf{0.126$\pm$0.004} \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize $^*$Giá trị \textit{NaN} ở chỉ số RC của LIME phát sinh do một số mẫu đầu vào có vector trọng số giải thích toàn 0 (phương sai bằng 0).}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\noindent\textbf{Nhận xét chính về độ trung thực trên mô hình LR:}
+\begin{itemize}
+    \item \textbf{Nhóm Gradient thuần (\texttt{grad}, \texttt{ig}, \texttt{sg})} đạt mức tiệm cận hoàn hảo ($0.998$--$1.000$) trên toàn bộ 6 độ đo chuẩn gốc. Điều này hoàn toàn phù hợp về mặt toán học vì đạo hàm bậc nhất của mô hình tuyến tính LR tỷ lệ trực tiếp với vector trọng số chuẩn gốc $w$.
+    \item \textbf{Input$\times$Gradient (\texttt{itg}) và SHAP} có điểm trung thực chuẩn gốc và dự đoán thấp hơn đáng kể (trên Adult Income, PGI chỉ đạt $0.062$ so với $0.124$ của \texttt{ig}/\texttt{grad}/\texttt{sg}). Nguyên nhân là do phép nhân thêm giá trị đặc trưng $x_i$ (ở \texttt{itg}) và giá trị kỳ vọng nền (ở SHAP) làm thay đổi thứ tự xếp hạng các đặc trưng mang giá trị gần $0$ so với trọng số thuần của mô hình tuyến tính.
+    \item \textbf{LIME} là phương pháp hộp đen vượt trội hơn hẳn SHAP trên mô hình LR (đạt PGI $= 0.126$, PGU $= 0.063$ trên Adult Income và ngang bằng nhóm Gradient trên HELOC), do bản chất LIME khớp một mô hình tuyến tính cục bộ rất tương thích với biên quyết định của LR.
+\end{itemize}
+
+\subsection{Đánh giá độ ổn định (Stability) trên mô hình LR}
+
+Do mô hình LR không có tầng ẩn nên OpenXAI tự động bỏ qua chỉ số RRS (\texttt{Skipping RRS for lr}) và chỉ tính hai chỉ số RIS và ROS. Bảng~\ref{tab:lr_stability} trình bày đầy đủ giá trị ở thang logarit ($\log(\text{RIS})$ và $\log(\text{ROS})$) của cả 7 phương pháp trên hai bộ dữ liệu tiêu biểu \textbf{Synthetic Gaussian} và \textbf{German Credit}. Giá trị càng nhỏ (càng gần hoặc âm sâu dưới $0$) thể hiện lời giải thích càng ổn định trước nhiễu nhỏ ở đầu vào.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả độ ổn định ($\log(\text{RIS})$ và $\log(\text{ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}
+\label{tab:lr_stability}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\multirow{2}{*}{\textbf{Phương pháp}} & \multicolumn{2}{c}{\textbf{Synthetic Gaussian (LR)}} & \multicolumn{2}{c}{\textbf{German Credit (LR)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & $\log(\text{RIS})$ ($\downarrow$) & $\log(\text{ROS})$ ($\downarrow$) & $\log(\text{RIS})$ ($\downarrow$) & $\log(\text{ROS})$ ($\downarrow$) \\
+\midrule
+Random (Control) & 11.579 & 12.337 & 12.843 & 14.780 \\
+VanillaGrad (grad) & 2.491 & 0.837 & -0.016 & -0.225 \\
+IntegratedGrad (ig) & \textbf{1.168} & \textbf{-0.676} & \textbf{-0.784} & \textbf{-1.007} \\
+Input$\times$Grad (itg) & 2.495 & 2.911 & 0.473 & 3.108 \\
+SmoothGrad (sg) & 9.692 & 11.250 & 8.867 & 10.674 \\
+SHAP & 9.352 & 11.693 & 10.005 & 13.810 \\
+LIME & 9.125 & 12.041 & 9.623 & 11.276 \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize \textit{Ghi chú:} Chỉ số RRS không áp dụng cho LR do mô hình không có tầng ẩn.}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\noindent\textbf{Nhận xét chính về độ ổn định:}
+\begin{itemize}
+    \item \textbf{Integrated Gradients (\texttt{ig})} đạt độ ổn định tốt nhất một cách nhất quán trên cả hai tập dữ liệu ($\log(\text{RIS}) = -0.784$, $\log(\text{ROS}) = -1.007$ trên German Credit; và duy trì vị trí dẫn đầu trên tất cả 8 tập dữ liệu LR), tiếp theo là \texttt{grad} và \texttt{itg}.
+    \item \textbf{Nhóm phương pháp lấy mẫu ngẫu nhiên (\texttt{sg}, SHAP, LIME) có độ ổn định rất kém:} Cả SmoothGrad ($\log(\text{RIS})$ từ $8.867$ đến $9.692$), LIME ($9.125$--$9.623$) và SHAP ($9.352$--$10.005$) đều có chỉ số bất ổn định cao tương đương nhau, đặc biệt $\log(\text{ROS})$ của SHAP trên German Credit lên tới $13.810$ (gần sát mốc ngẫu nhiên $14.780$). Nguyên nhân cốt lõi là cơ chế lấy mẫu nhiễu ngẫu nhiên Monte Carlo nội tại tạo ra phương sai lớn giữa hai lần giải thích các điểm đầu vào sát nhau.
+    \item \textbf{Chi phí tính toán độ ổn định rất lớn ở LIME và SHAP:} Trong thực nghiệm đo RIS và ROS trên 2 tập dữ liệu này, tổng thời gian thực thi của LIME và SHAP lên tới $13.709$ giây (hơn $3,8$ giờ), trong đó riêng LIME trên Synthetic Gaussian tốn tới $10.977$ giây. Điều này phản ánh rõ gánh nặng tính toán bậc cao khi phải gọi lặp lại thuật toán nhiễu loạn cho từng điểm lân cận.
+\end{itemize}
+
+\subsection{Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}
+
+Khác với LR, mô hình ANN có kiến trúc phi tuyến hai tầng ẩn nên không có vector trọng số chuẩn gốc tường minh; do đó OpenXAI tự động bỏ qua 6 chỉ số chuẩn gốc (\texttt{Skipping PRA, RC, FA, RA, SA, SRA for ann}) và kích hoạt đầy đủ cả 3 chỉ số ổn định (RIS, RRS, ROS) cùng 2 chỉ số trung thực dự đoán (PGU, PGI). Bảng~\ref{tab:ann_adult} tổng hợp kết quả thực nghiệm đầy đủ 7 phương pháp trên tập \textbf{Adult Income}.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}
+\label{tab:ann_adult}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Phương pháp} & \textbf{PGU ($\downarrow$)} & \textbf{PGI ($\uparrow$)} & $\log(\text{RIS})$ ($\downarrow$) & $\log(\text{RRS})$ ($\downarrow$) & $\log(\text{ROS})$ ($\downarrow$) \\
+\midrule
+Random (Control) & 0.207$\pm$0.004 & 0.069$\pm$0.003 & 12.950 & 12.033 & 14.713 \\
+VanillaGrad (grad) & 0.071$\pm$0.003 & 0.230$\pm$0.004 & 5.727 & 3.976 & 3.571 \\
+IntegratedGrad (ig) & \textbf{0.070$\pm$0.003} & \textbf{0.233$\pm$0.004} & \textbf{3.810} & \textbf{1.967} & \textbf{3.394} \\
+Input$\times$Grad (itg) & 0.221$\pm$0.004 & 0.071$\pm$0.003 & 5.787 & 4.022 & 4.171 \\
+SmoothGrad (sg) & \textbf{0.070$\pm$0.003} & 0.230$\pm$0.004 & 13.330 & 13.983 & 16.729 \\
+SHAP & 0.223$\pm$0.004 & 0.068$\pm$0.003 & -- & -- & -- \\
+LIME & 0.071$\pm$0.003 & 0.230$\pm$0.004 & -- & -- & -- \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize \textit{Ghi chú:} Các chỉ số chuẩn gốc (PRA--SRA) bị bỏ qua do ANN là mô hình hộp đen phi tuyến; các chỉ số ổn định của SHAP và LIME không tính trên ANN do chi phí tính toán quá lớn.}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\noindent\textbf{Nhận xét chính trên mô hình ANN:}
+\begin{itemize}
+    \item \textbf{Integrated Gradients (\texttt{ig})} tiếp tục chứng tỏ sự cân bằng toàn diện nhất: vừa đạt độ trung thực dự đoán cao nhất (PGI $= 0.233$, PGU $= 0.070$), vừa đạt độ ổn định tốt nhất trên cả ba chiều đầu vào, tầng ẩn và đầu ra ($\log(\text{RIS}) = 3.810$, $\log(\text{RRS}) = 1.967$, $\log(\text{ROS}) = 3.394$).
+    \item \textbf{Đối lập rõ rệt giữa LIME và SHAP trên mô hình hộp đen:} LIME đạt chất lượng giải thích rất cao (PGI $= 0.230$, PGU $= 0.071$), tương đương trực tiếp với \texttt{grad} và \texttt{sg}, nhưng phải đánh đổi bằng thời gian tính toán lớn ($274,39$ giây cho 1.000 mẫu). Ngược lại, SHAP chỉ đạt PGI $= 0.068$ và PGU $= 0.223$ (tương đương mốc ngẫu nhiên \texttt{control} và \texttt{itg}), cho thấy sự nhạy cảm cao của KernelSHAP trước đặc trưng phân loại và thiết lập nền trên tập dữ liệu thực tế.
+    \item \textbf{Đánh đổi giữa Trung thực và Ổn định ở SmoothGrad:} Tương tự trên LR, \texttt{sg} đạt PGI rất cao ($0.230$) nhưng lại bất ổn định nghiêm trọng nhất trên ANN ($\log(\text{ROS}) = 16.729$, thậm chí cao hơn cả mốc ngẫu nhiên Control $14.713$), khẳng định cảnh báo của bài báo gốc rằng không tồn tại một phương pháp duy nhất tối ưu trên mọi tiêu chí và mọi mô hình~\cite{krishna2022disagreement}.
+\end{itemize}
+
+% ========================================================
+% MỤC 3.4: KẾT QUẢ THỰC NGHIỆM MỞ RỘNG (N_SAMPLES)
+% ========================================================
+\section{Kết quả thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}
+
+Trong bài báo gốc, nhóm tác giả cố định tham số số lượng mẫu nhiễu ở giá trị mặc định ($n_{\text{samples}} = 1000$ cho LIME và $500$ cho SHAP) mà không khảo sát chi phí thời gian thực thi. Để trả lời câu hỏi thực tiễn về việc tìm \textit{điểm cân bằng (điểm bão hòa)} giữa tốc độ phản hồi và độ trung thực của lời giải thích, nhóm đã tiến hành thay đổi $n_{\text{samples}} \in \{50, 100, 500, 1000, 2000\}$ trên 100 mẫu kiểm thử của tập \textbf{Pima-Indians Diabetes} với mô hình LR. Kết quả đo đạc được trình bày tại Bảng~\ref{tab:exp_nsamples} và trực quan hóa ở Hình~\ref{fig:tradeoff_nsamples}.
+
+\begin{table}[H]
+\centering
+\caption{So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text{samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}
+\label{tab:exp_nsamples}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Phương pháp} & \textbf{Số mẫu nhiễu ($n_{\text{samples}}$)} & \textbf{Thời gian chạy (giây)} & \textbf{Độ trung thực PGI ($\uparrow$)} \\
+\midrule
+\multirow{5}{*}{LIME} & 50 & 0.70 & 0.0201 \\
+ & 100 & 0.64 & 0.0212 \\
+ & 500 & 0.56 & \textbf{0.0213} \\
+ & 1000 & 0.75 & \textbf{0.0213} \\
+ & 2000 & 0.66 & 0.0212 \\
+\midrule
+\multirow{5}{*}{SHAP} & 50 & \textbf{2.83} & \textbf{0.0154} \\
+ & 100 & 5.59 & 0.0153 \\
+ & 500 & 26.74 & 0.0153 \\
+ & 1000 & 54.85 & 0.0153 \\
+ & 2000 & 109.10 & 0.0153 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.78\textwidth,
+    height=7.0cm,
+    xlabel={Số lượng mẫu nhiễu ($n_{\text{samples}}$)},
+    ylabel={Thời gian sinh giải thích (giây)},
+    axis y line*=left,
+    ymin=0, ymax=120,
+    xtick={50, 100, 500, 1000, 2000},
+    xticklabels={50, 100, 500, 1000, 2000},
+    xmode=log,
+    log ticks with fixed point,
+    grid=major,
+    grid style={dashed, gray!30},
+    legend style={at={(0.02,0.97)}, anchor=north west, font=\small, draw=gray!50},
+    title={Đánh đổi giữa thời gian chạy và độ trung thực PGI (Pima -- LR)},
+    title style={yshift=0.15cm}
+]
+\addplot[color=blue!80!black, mark=square*, thick] coordinates {
+    (50, 2.83) (100, 5.59) (500, 26.74) (1000, 54.85) (2000, 109.10)
+};
+\addlegendentry{Thời gian SHAP (giây)}
+
+\addplot[color=cyan!70!black, mark=triangle*, thick] coordinates {
+    (50, 0.70) (100, 0.64) (500, 0.56) (1000, 0.75) (2000, 0.66)
+};
+\addlegendentry{Thời gian LIME (giây)}
+\end{axis}
+
+\begin{axis}[
+    width=0.78\textwidth,
+    height=7.0cm,
+    axis y line*=right,
+    axis x line=none,
+    ylabel={Độ trung thực dự đoán (PGI)},
+    ymin=0.010, ymax=0.025,
+    scaled y ticks=false,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    xmode=log,
+    legend style={at={(0.98,0.03)}, anchor=south east, font=\small, draw=gray!50}
+]
+\addplot[color=red!80!black, mark=*, dashed, thick] coordinates {
+    (50, 0.0154) (100, 0.0153) (500, 0.0153) (1000, 0.0153) (2000, 0.0153)
+};
+\addlegendentry{PGI của SHAP}
+
+\addplot[color=orange!90!black, mark=diamond*, dashed, thick] coordinates {
+    (50, 0.0201) (100, 0.0212) (500, 0.0213) (1000, 0.0213) (2000, 0.0212)
+};
+\addlegendentry{PGI của LIME}
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ hai trục tung thể hiện sự đánh đổi giữa thời gian chạy (trục trái, nét liền) và độ trung thực PGI (trục phải, nét đứt) của LIME và SHAP theo $n_{\text{samples}}$.}
+\label{fig:tradeoff_nsamples}
+\end{figure}
+
+\noindent\textbf{Phân tích và khuyến nghị từ thực nghiệm mở rộng:}
+\begin{enumerate}
+    \item \textbf{Hiện tượng bão hòa rõ rệt ở SHAP:} Khi tăng $n_{\text{samples}}$ từ $50$ lên $2000$ (gấp $40$ lần), thời gian tính toán của SHAP tăng gần như tuyến tính gấp \textbf{38,5 lần} (từ $2,83$ giây vọt lên $109,10$ giây cho 100 mẫu), trong khi điểm chất lượng PGI hoàn toàn đi ngang quanh mức $0,0153$--$0,0154$. Điều này cho thấy cấu hình mặc định $n_{\text{samples}} = 500$ của bài báo gốc gây lãng phí tài nguyên đáng kể đối với các tập dữ liệu ít đặc trưng như Pima (8 đặc trưng).
+    \item \textbf{Hiệu năng vượt trội và điểm bão hòa sớm ở LIME:} Trên tập dữ liệu kích thước nhỏ với mô hình tuyến tính, LIME vừa đạt PGI cao hơn SHAP khoảng $39\%$ ($0,0213$ so với $0,0153$), vừa tốn thời gian thực thi dưới $1$ giây ($0,56$--$0,75$ giây) ở mọi mức thử nghiệm do chi phí khởi tạo chiếm tỷ trọng lớn hơn chi phí nội suy tuyến tính. Điểm chất lượng PGI của LIME tăng rõ rệt từ $n_{\text{samples}} = 50$ ($0,0201$) lên $100$ ($0,0212$) và bão hòa hoàn toàn từ mốc $n_{\text{samples}} = 500$ ($0,0213$).
+    \item \textbf{Khuyến nghị triển khai thực tế:} Đối với các hệ thống thông tin cần phản hồi thời gian thực (như sàng lọc hồ sơ tín dụng hoặc hỗ trợ chẩn đoán nhanh trên dữ liệu bảng ít chiều), việc thiết lập $n_{\text{samples}} \in [100, 500]$ cho LIME hoặc $n_{\text{samples}} \in [50, 100]$ cho SHAP giúp tiết kiệm từ $80\%$ đến hơn $95\%$ thời gian tính toán mà hầu như không làm suy giảm độ trung thực của lời giải thích.
+\end{enumerate}
+
+% ========================================================
+% CHƯƠNG 4: PHÂN TÍCH MỞ RỘNG TÀI LIỆU
+% ========================================================
+\chapter{Phân tích mở rộng tài liệu}
+
+\section{Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}
+
+Nhìn chung, các kết quả tái lập của nhóm khẳng định mạnh mẽ các luận điểm cốt lõi mà Agarwal và cộng sự (2022) đề xuất~\cite{agarwal2022openxai}, đồng thời làm nổi bật một số điểm khác biệt kỹ thuật đáng chú ý:
+\begin{itemize}
+    \item \textbf{Tính nhất quán của ``bài toán bất đồng'' (Disagreement Problem):} Cả kết quả của bài báo gốc~\cite{krishna2022disagreement} lẫn thực nghiệm của nhóm đều chỉ ra rằng không có phương pháp XAI nào đứng đầu trên mọi tiêu chí. Các phương pháp như \texttt{sg} và LIME đạt độ trung thực cao nhưng kém ổn định; trong khi \texttt{ig} cân bằng tốt nhất giữa trung thực và ổn định trên mô hình có thể tính đạo hàm.
+    \item \textbf{Sai lệch về giá trị tuyệt đối ở một số độ đo:} Trong thực nghiệm tái lập của nhóm với mã nguồn cập nhật của OpenXAI, nhóm Gradient thuần (\texttt{grad}, \texttt{ig}, \texttt{sg}) trên mô hình LR đạt điểm SA và SRA xấp xỉ $1,000$ trên HELOC và Adult Income, cao hơn so với bảng báo cáo ban đầu trong bản in NeurIPS 2022 (nơi SA của \texttt{grad} chỉ khoảng $0,469$ trên HELOC). Sự chênh lệch này xuất phát từ việc phiên bản mã nguồn OpenXAI mới đã chuẩn hóa lại dấu (sign alignment) của gradient theo lớp dự đoán và sử dụng cấu hình \texttt{AUC = true} với $k = 0,25$ trong \texttt{experiment\_config.json}.
+    \item \textbf{Đặc thù bỏ qua độ đo (\texttt{Skipping}) giữa LR và ANN:} Thực nghiệm cho thấy rõ giới hạn đánh giá phụ thuộc vào kiến trúc mô hình — các độ đo chuẩn gốc (PRA--SRA) chỉ khả dụng trên mô hình tuyến tính hoặc dữ liệu tổng hợp \texttt{SynthGauss}, trong khi RRS chỉ có ý nghĩa trên các mô hình có tầng biểu diễn ẩn như ANN.
+\end{itemize}
+
+\section{Đánh giá ưu điểm và hạn chế của OpenXAI}
+
+\noindent\textbf{Ưu điểm nổi bật:}
+\begin{itemize}
+    \item \textbf{Chuẩn hóa và tái lập dễ dàng:} Toàn bộ quy trình từ tải dữ liệu (\texttt{Dataloader}), nạp mô hình (\texttt{LoadModel}), sinh giải thích (\texttt{Explainer}) đến chấm điểm (\texttt{Evaluator}) được đóng gói thống nhất qua tệp cấu hình JSON, giảm thiểu sai sót cài đặt thủ công.
+    \item \textbf{Bộ tiêu chí toàn diện:} Là một trong những benchmark đầu tiên tích hợp đồng thời ba trụ cột \textit{Trung thực -- Ổn định -- Công bằng} cùng bảng xếp hạng công khai minh bạch.
+    \item \textbf{Cơ chế dữ liệu tổng hợp \texttt{SynthGauss} chặt chẽ:} Đảm bảo tính độc lập đặc trưng và lân cận cục bộ rõ ràng, khắc phục lỗ hổng đánh giá sai chuẩn gốc từng gặp ở XAI-Bench.
+\end{itemize}
+
+\noindent\textbf{Hạn chế và khoảng trống cần khắc phục:}
+\begin{itemize}
+    \item \textbf{Giới hạn về loại dữ liệu và mô hình:} Phiên bản hiện tại chủ yếu xoay quanh dữ liệu dạng bảng (tabular) với hai kiến trúc cơ bản (LR và MLP/ANN 2 tầng ẩn), chưa hỗ trợ sâu các mô hình cây quyết định tăng cường (XGBoost, LightGBM, CatBoost — vốn thống trị thực tế dữ liệu bảng) cũng như dữ liệu phi cấu trúc (văn bản, hình ảnh, chuỗi thời gian)~\cite{petsiuk2018rise}.
+    \item \textbf{Thiếu vắng tiêu chí hiệu năng tính toán:} Như thực nghiệm mở rộng và quá trình đo độ ổn định LIME/SHAP của nhóm đã chứng minh, việc thiếu độ đo thời gian thực thi (latency/runtime) và độ phức tạp bộ nhớ khiến bảng xếp hạng chưa phản ánh được tính khả thi khi triển khai trong các hệ thống sản xuất thực tế.
+    \item \textbf{Khoảng cách với người dùng cuối:} Toàn bộ 22 độ đo của OpenXAI (gồm 11 độ đo trung thực/ổn định và 11 độ đo công bằng tương ứng) đều mang tính định lượng thuật toán (functionally-grounded), chưa tích hợp đánh giá lấy con người làm trung tâm (human-grounded) để đo mức độ dễ hiểu và tác động thực sự đến quyết định của chuyên gia.
+\end{itemize}
+
+% ========================================================
+% CHƯƠNG 5: LIÊN HỆ VỚI ĐỊNH HƯỚNG NGHIÊN CỨU CỦA NHÓM
+% ========================================================
+\chapter{Liên hệ với định hướng nghiên cứu của nhóm}
+
+Từ quá trình nghiên cứu lý thuyết và trực tiếp triển khai OpenXAI, nhóm rút ra ba hướng liên hệ thiết thực với môn học \textbf{Cơ sở Hệ thống Thông tin} và định hướng nghiên cứu phát triển hệ thống AI tin cậy trong tương lai:
+
+\begin{enumerate}
+    \item \textbf{Xây dựng hệ thống hỗ trợ ra quyết định minh bạch (Explainable DSS):} Trong các hệ thống thông tin tài chính (chấm điểm tín dụng như German Credit, HELOC) hay y tế (chẩn đoán tiểu đường Pima, tim mạch Framingham), việc tích hợp mô-đun đánh giá XAI tự động giúp tổ chức không chỉ ``có lời giải thích'' mà còn kiểm chứng được lời giải thích đó có trung thực và công bằng giữa các nhóm khách hàng hay không trước khi đưa vào vận hành.
+    \item \textbf{Tối ưu hóa đánh đổi Chất lượng -- Chi phí (Cost-aware XAI):} Kết quả thực nghiệm mở rộng của nhóm gợi mở hướng nghiên cứu xây dựng cơ chế chọn tham số lấy mẫu thích nghi (\textit{adaptive sampling}) cho LIME và SHAP, tự động dừng lấy mẫu ngay khi vector đóng góp đặc trưng hội tụ nhằm giảm độ trễ hệ thống mà vẫn đảm bảo ngưỡng PGI yêu cầu.
+    \item \textbf{Mở rộng chuẩn đánh giá sang các mô hình hiện đại:} Nhóm định hướng tìm hiểu việc mở rộng triết lý thiết kế pipeline của OpenXAI sang hai nhóm bài toán đang được quan tâm mạnh mẽ là (i) các mô hình cây tăng cường (Tree-based models với TreeSHAP) trên dữ liệu nghiệp vụ doanh nghiệp, và (ii) đánh giá độ trung thực/ảo giác của lời giải thích ngôn ngữ tự nhiên sinh ra bởi các Mô hình Ngôn ngữ Lớn (LLMs).
+\end{enumerate}
+
+% ========================================================
+% KẾT LUẬN
+% ========================================================
+\chapter*{Kết luận}
+\addcontentsline{toc}{chapter}{Kết luận}
+
+Báo cáo đã hoàn thành việc nghiên cứu toàn diện công trình \textbf{OpenXAI} (Agarwal và cộng sự, NeurIPS 2022)~\cite{agarwal2022openxai} — một hệ sinh thái mã nguồn mở tiêu biểu giúp chuẩn hóa việc đánh giá các phương pháp giải thích hậu kiểm (post-hoc XAI) theo ba trụ cột cốt lõi: \textit{độ trung thực}, \textit{độ ổn định} và \textit{tính công bằng}.
+
+Về mặt thực nghiệm, nhóm đã triển khai thành công quy trình tái lập benchmark trên cả 8 bộ dữ liệu chuẩn của OpenXAI với mô hình LR (đủ cả 7 phương pháp cho độ trung thực và độ ổn định trên các tập tiêu biểu), đối chiếu đầy đủ 7 phương pháp trên mô hình phi tuyến ANN (tập Adult Income), đồng thời thực hiện kịch bản thực nghiệm mở rộng khảo sát sự đánh đổi giữa thời gian tính toán và độ trung thực PGI theo tham số $n_{\text{samples}}$ của LIME và SHAP. Kết quả thực nghiệm không chỉ củng cố phát hiện về sự đánh đổi giữa các tiêu chí đánh giá của bài báo gốc (trong đó \texttt{Integrated Gradients} thể hiện sự cân bằng tốt nhất), mà còn cung cấp bằng chứng định lượng rõ ràng về hiện tượng bão hòa chất lượng và gánh nặng thời gian tính toán ở các phương pháp nhiễu loạn, giúp đề xuất cấu hình tham số tối ưu cho triển khai thực tế.
+
+Trong thời gian tới, nhóm kỳ vọng sẽ mở rộng thực nghiệm sang toàn bộ các tập dữ liệu cho mô hình ANN, bổ sung đánh giá định lượng nhóm độ đo Công bằng (Fairness) giữa các nhóm nhân khẩu học và thử nghiệm tích hợp thêm các mô hình cây quyết định vào khung đánh giá của OpenXAI.
+
+% ========================================================
+% TÀI LIỆU THAM KHẢO
+% ========================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+
+\bibitem{agarwal2022openxai}
+C. Agarwal, S. Krishna, E. Saxena, M. Pawelczyk, N. Johnson, I. Puri, M. Zitnik, and H. Lakkaraju, ``OpenXAI: Towards a Transparent Evaluation of Post hoc Model Explanations,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS), Track on Datasets and Benchmarks}, 2022.
+
+\bibitem{agarwal2022stability}
+C. Agarwal, N. Johnson, M. Pawelczyk, S. Krishna, E. Saxena, M. Zitnik, and H. Lakkaraju, ``Rethinking Stability for Attribution-based Explanations,'' in \textit{ICLR Workshop on PAIR2Struct}, 2022.
+
+\bibitem{alvarez2018robustness}
+D. Alvarez-Melis and T. S. Jaakkola, ``On the Robustness of Interpretability Methods,'' \textit{arXiv preprint arXiv:1806.08049}, 2018.
+
+\bibitem{dai2022fairness}
+J. Dai, S. Upadhyay, U. Aivodji, S. H. Bach, and H. Lakkaraju, ``Fairness via Explanation Quality: Evaluating Disparities in the Quality of Post hoc Explanations,'' in \textit{AAAI/ACM Conference on AI, Ethics, and Society (AIES)}, 2022.
+
+\bibitem{krishna2022disagreement}
+S. Krishna, T. Han, A. Gu, J. Pombra, S. Jabbari, S. Wu, and H. Lakkaraju, ``The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective,'' \textit{arXiv preprint arXiv:2202.01602}, 2022.
+
+\bibitem{lundberg2017shap}
+S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \textit{Advances in Neural Information Processing Systems (NIPS)}, pp. 4765--4774, 2017.
+
+\bibitem{petsiuk2018rise}
+V. Petsiuk, A. Das, and K. Saenko, ``RISE: Randomized Input Sampling for Explanation of Black-box Models,'' in \textit{British Machine Vision Conference (BMVC)}, 2018.
+
+\bibitem{ribeiro2016lime}
+M. T. Ribeiro, S. Singh, and C. Guestrin, ``Why Should I Trust You?: Explaining the Predictions of Any Classifier,'' in \textit{ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pp. 1135--1144, 2016.
+
+\bibitem{smilkov2017smoothgrad}
+D. Smilkov, N. Thorat, B. Kim, F. Viégas, and M. Wattenberg, ``SmoothGrad: Removing Noise by Adding Noise,'' \textit{arXiv preprint arXiv:1706.03825}, 2017.
+
+\bibitem{sundararajan2017ig}
+M. Sundararajan, A. Taly, and Q. Yan, ``Axiomatic Attribution for Deep Networks,'' in \textit{International Conference on Machine Learning (ICML)}, pp. 3319--3328, 2017.
+
+\end{thebibliography}
+
+% ========================================================
+% PHỤ LỤC: KẾT QUẢ CHI TIẾT 4 TẬP DỮ LIỆU CÒN LẠI (LR)
+% ========================================================
+\appendix
+\chapter{Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}
+
+Tương tự cấu trúc trình bày của bài báo gốc OpenXAI, phần phụ lục này tổng hợp kết quả độ trung thực (PRA, RC, FA, RA, PGU, PGI) đối với mô hình Hồi quy Logistic (LR) trên bốn bộ dữ liệu còn lại trong bộ benchmark: \textbf{COMPAS}, \textbf{Give Me Some Credit (GMSC)}, \textbf{Framingham Heart Study} và \textbf{Pima-Indians Diabetes}.
+
+\begin{table}[H]
+\centering
+\caption{Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}
+\label{tab:appendix_lr_4datasets}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Phương pháp} & \textbf{PRA ($\uparrow$)} & \textbf{RC ($\uparrow$)} & \textbf{FA ($\uparrow$)} & \textbf{RA ($\uparrow$)} & \textbf{PGU ($\downarrow$)} & \textbf{PGI ($\uparrow$)} \\
+\midrule
+\multirow{7}{*}{COMPAS}
+ & Random (Control) & 0.504 & 0.009 & 0.209 & 0.137 & 0.072 & 0.029 \\
+ & VanillaGrad (grad) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.055} & \textbf{0.058} \\
+ & IntegratedGrad (ig) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.055} & \textbf{0.058} \\
+ & Input$\times$Grad (itg) & 0.622 & 0.320 & 0.311 & 0.142 & 0.070 & 0.033 \\
+ & SmoothGrad (sg) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.055} & \textbf{0.058} \\
+ & SHAP & 0.613 & 0.286 & 0.310 & 0.134 & 0.069 & 0.033 \\
+ & LIME & 0.977 & 0.981 & 0.999 & 0.997 & \textbf{0.055} & \textbf{0.058} \\
+\midrule
+\multirow{7}{*}{GMSC}
+ & Random (Control) & 0.499 & -0.006 & 0.197 & 0.098 & 0.026 & 0.009 \\
+ & VanillaGrad (grad) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.012} & \textbf{0.024} \\
+ & IntegratedGrad (ig) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.012} & \textbf{0.024} \\
+ & Input$\times$Grad (itg) & 0.499 & -0.006 & 0.124 & 0.067 & 0.023 & 0.013 \\
+ & SmoothGrad (sg) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.012} & \textbf{0.024} \\
+ & SHAP & 0.495 & -0.053 & 0.140 & 0.085 & 0.023 & 0.013 \\
+ & LIME & 0.909 & 0.920 & 0.954 & 0.953 & \textbf{0.012} & \textbf{0.024} \\
+\midrule
+\multirow{7}{*}{Heart}
+ & Random (Control) & 0.495 & -0.013 & 0.168 & 0.067 & 0.086 & 0.025 \\
+ & VanillaGrad (grad) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.074} & \textbf{0.042} \\
+ & IntegratedGrad (ig) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.074} & \textbf{0.042} \\
+ & Input$\times$Grad (itg) & 0.619 & 0.280 & 0.472 & 0.313 & 0.089 & 0.029 \\
+ & SmoothGrad (sg) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.074} & \textbf{0.042} \\
+ & SHAP & 0.573 & 0.208 & 0.475 & 0.321 & 0.089 & 0.029 \\
+ & LIME & 0.978 & 0.991 & 0.971 & 0.951 & \textbf{0.074} & \textbf{0.042} \\
+\midrule
+\multirow{7}{*}{Pima}
+ & Random (Control) & 0.470 & -0.076 & 0.154 & 0.109 & 0.031 & 0.013 \\
+ & VanillaGrad (grad) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.026} & \textbf{0.021} \\
+ & IntegratedGrad (ig) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.026} & \textbf{0.021} \\
+ & Input$\times$Grad (itg) & 0.492 & -0.047 & 0.195 & 0.133 & 0.030 & 0.015 \\
+ & SmoothGrad (sg) & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{0.026} & \textbf{0.021} \\
+ & SHAP & 0.488 & -0.047 & 0.195 & 0.135 & 0.030 & 0.015 \\
+ & LIME & 0.980 & 0.986 & 0.985 & 0.985 & \textbf{0.026} & \textbf{0.021} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\end{document}

@@ -1,0 +1,15 @@
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Tổng hợp 8 tập dữ liệu chuẩn trong khung đánh giá OpenXAI}}{12}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Phân loại các phương pháp giải thích hậu kiểm trong OpenXAI}}{13}{table.2.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu HELOC với mô hình LR (trung bình $\pm $ sai số chuẩn).}}{18}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}}{19}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Kết quả độ ổn định ($\log (\text {RIS})$ và $\log (\text {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}}{20}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}}{21}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}}{22}{table.3.5}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{30}{table.A.1}%
