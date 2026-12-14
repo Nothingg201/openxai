@@ -706,6 +706,8 @@ Trong bài báo gốc, nhóm tác giả cố định tham số số lượng m�
     \item \textbf{Khuyến nghị triển khai thực tế:} Đối với các hệ thống thông tin cần phản hồi thời gian thực (như sàng lọc hồ sơ tín dụng hoặc hỗ trợ chẩn đoán nhanh trên dữ liệu bảng ít chiều), việc thiết lập $n_{\text{samples}} \in [100, 500]$ cho LIME hoặc $n_{\text{samples}} \in [50, 100]$ cho SHAP giúp tiết kiệm từ $80\%$ đến hơn $95\%$ thời gian tính toán mà hầu như không làm suy giảm độ trung thực của lời giải thích.
 \end{enumerate}
 
+
+
 % ========================================================
 % CHƯƠNG 4: PHÂN TÍCH MỞ RỘNG TÀI LIỆU
 % ========================================================
@@ -736,6 +738,78 @@ Nhìn chung, các kết quả tái lập của nhóm khẳng định mạnh mẽ
     \item \textbf{Khoảng cách với người dùng cuối:} Toàn bộ 22 độ đo của OpenXAI (gồm 11 độ đo trung thực/ổn định và 11 độ đo công bằng tương ứng) đều mang tính định lượng thuật toán (functionally-grounded), chưa tích hợp đánh giá lấy con người làm trung tâm (human-grounded) để đo mức độ dễ hiểu và tác động thực sự đến quyết định của chuyên gia.
 \end{itemize}
 
+
+\section{Thử nghiệm mở rộng: Tích hợp mô hình cây (Random Forest và TreeSHAP)}
+
+\subsection{Động cơ nghiên cứu và thiết kế kiến trúc tích hợp}
+Như đã phân tích ở Mục~4.2, một trong những hạn chế lớn nhất của khung đánh giá OpenXAI phiên bản gốc là chỉ hỗ trợ hai lớp mô hình khả vi được xây dựng bằng PyTorch (Hồi quy Logistic -- LR và Mạng nơ-ron nhân tạo -- ANN). Trong thực tiễn triển khai các hệ thống thông tin doanh nghiệp (tín dụng, bảo hiểm, y tế, phát hiện gian lận), các mô hình dựa trên cây quyết định (Tree-based models như Random Forest, XGBoost, LightGBM) mới là lựa chọn thống trị đối với dữ liệu dạng bảng nhờ độ chính xác cao, khả năng xử lý tốt các quan hệ phi tuyến và không đòi hỏi chuẩn hóa dữ liệu phức tạp. Do mô hình cây có cấu trúc phân nhánh rời rạc và không khả vi, toàn bộ nhóm phương pháp giải thích dựa trên đạo hàm (\texttt{grad}, \texttt{ig}, \texttt{itg}, \texttt{sg}) đều không thể áp dụng.
+
+Nhằm khắc phục trực tiếp khoảng trống này và kiểm chứng khả năng mở rộng (extensibility) trong kiến trúc API của OpenXAI, nhóm đã thiết kế một lớp bọc tương thích (\texttt{TreeModelWrapper}) kế thừa từ \texttt{torch.nn.Module}. Lớp bọc này đóng vai trò cầu nối chuyển đổi hai chiều giữa cấu trúc \texttt{Tensor} của PyTorch và mảng \texttt{NumPy} của thư viện \texttt{scikit-learn}, cung cấp đầy đủ hai phương thức chuẩn \texttt{forward()} và \texttt{predict()} trả về phân phối xác suất lớp. Nhờ đó, mô hình cây có thể cắm trực tiếp vào bộ sinh giải thích (\texttt{Explainer}) và bộ đánh giá định lượng (\texttt{Evaluator}) chuẩn của OpenXAI mà không cần chỉnh sửa mã nguồn lõi.
+
+Thử nghiệm được tiến hành trên tập dữ liệu thực tế \textbf{Adult Income} với quy mô kiểm thử giữ nguyên chuẩn cấu hình gốc ($n_{\text{test}} = 1.000$ mẫu) nhằm đảm bảo tính đối sánh công bằng với hai mô hình LR và ANN ở Chương~3. Mô hình \textbf{Random Forest} được huấn luyện với cấu hình $100$ cây quyết định (\texttt{n\_estimators=100}), độ sâu tối đa $10$ (\texttt{max\_depth=10}, \texttt{random\_state=0}), hoàn tất huấn luyện trong $0{,}78$ giây và đạt độ chính xác kiểm thử (Test Accuracy) lên tới \textbf{$84{,}70\%$}. Nhóm tiến hành đối chứng trực tiếp bộ giải thích chuyên biệt cho mô hình cây là \textbf{TreeSHAP} với ba phương pháp bất khả tri sẵn có trong OpenXAI gồm \textbf{Random (Control)}, \textbf{KernelSHAP (SHAP)} và \textbf{LIME} trên hai tiêu chí: hiệu năng thời gian thực thi và độ trung thực dự đoán (PGU, PGI).
+
+\subsection{Kết quả đánh giá hiệu năng và độ trung thực trên mô hình Random Forest}
+Kết quả đo đạc thời gian sinh lời giải thích và điểm độ trung thực dự đoán (kèm sai số chuẩn trên $1.000$ mẫu kiểm thử) được tổng hợp tại Bảng~\ref{tab:rf_adult_extension}.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text{test}} = 1.000$, Accuracy $= 84{,}70\%$).}
+\label{tab:rf_adult_extension}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Phương pháp} & \textbf{Thời gian sinh giải thích (giây)} & \textbf{PGU ($\downarrow$)} & \textbf{PGI ($\uparrow$)} \\
+\midrule
+Random (Control) & 0.01 & 0.193$\pm$0.002 & 0.055$\pm$0.002 \\
+TreeSHAP & \textbf{10.94} & 0.192$\pm$0.002 & 0.062$\pm$0.002 \\
+KernelSHAP (SHAP) & 4543.85 & 0.199$\pm$0.002 & 0.058$\pm$0.002 \\
+LIME & 25.89 & \textbf{0.055$\pm$0.001} & \textbf{0.204$\pm$0.002} \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize \textit{Ghi chú:} Các độ đo chuẩn gốc (PRA--SRA) và ổn định tầng ẩn (RRS) không áp dụng cho mô hình cây.}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Từ số liệu tại Bảng~\ref{tab:rf_adult_extension}, nhóm rút ra ba phát hiện định lượng quan trọng:
+\begin{itemize}
+    \item \textbf{Sự chênh lệch tốc độ áp đảo giữa TreeSHAP và KernelSHAP (gấp hơn 415 lần):} Trong khi bộ giải thích mặc định \texttt{KernelSHAP} của OpenXAI tiêu tốn tới \textbf{$4.543{,}85$ giây} (tương đương hơn $75{,}7$ phút) để xử lý $1.000$ mẫu, \textbf{TreeSHAP} chỉ cần \textbf{$10{,}94$ giây} --- nhanh hơn gấp \textbf{$415{,}3$ lần}. Nguyên nhân nằm ở bản chất tính toán: KernelSHAP xem Random Forest như một hộp đen hoàn toàn, buộc phải sinh hàng trăm mẫu nhiễu cho từng điểm dữ liệu và gọi lặp lại hàng trăm nghìn lượt duyệt qua toàn bộ $100$ cây quyết định trên CPU. Ngược lại, TreeSHAP khai thác trực tiếp cấu trúc phân nhánh nội tại của tập cây để tính chính xác giá trị Shapley trong thời gian đa thức.
+    \item \textbf{TreeSHAP vượt trội KernelSHAP đồng thời ở cả chất lượng lẫn tốc độ:} Không chỉ giải quyết triệt để nút thắt hiệu năng, TreeSHAP còn đạt chất lượng giải thích tốt hơn KernelSHAP trên cả hai chỉ số: PGU giảm từ $0{,}199$ xuống $0{,}192$ và PGI tăng từ $0{,}058$ lên $0{,}062$. Kết quả này chứng minh rằng việc OpenXAI thiếu tích hợp các bộ giải thích chuyên biệt theo kiến trúc mô hình (model-specific explainers) là một điểm yếu lớn khi mở rộng sang bài toán thực tế.
+    \item \textbf{LIME dẫn đầu tuyệt đối về độ trung thực dự đoán với chi phí hợp lý:} Trên mô hình Random Forest, LIME chỉ tiêu tốn $25{,}89$ giây nhưng đạt kết quả vượt trội hoàn toàn với PGU $= 0{,}055 \pm 0{,}001$ (thấp hơn khoảng $3{,}5$ lần so với họ SHAP) và PGI $= 0{,}204 \pm 0{,}002$ (cao hơn gấp $3{,}3$ lần so với TreeSHAP).
+\end{itemize}
+
+\subsection{Đối chiếu liên mô hình: LR, ANN và Random Forest trên tập Adult Income}
+Để có cái nhìn toàn diện về hành vi của các phương pháp giải thích bất khả tri khi dịch chuyển qua ba họ kiến trúc mô hình đại diện (tuyến tính, mạng nơ-ron sâu và tổ hợp cây quyết định), Bảng~\ref{tab:cross_model_adult} đặt song song kết quả PGU và PGI trên cùng tập dữ liệu \textbf{Adult Income} ($n_{\text{test}} = 1.000$).
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu độ trung thực dự đoán (PGU, PGI) của các phương pháp bất khả tri và TreeSHAP qua ba họ mô hình trên tập Adult Income ($n_{\text{test}} = 1.000$).}
+\label{tab:cross_model_adult}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Phương pháp}} & \multicolumn{2}{c}{\textbf{LR (Tuyến tính)}} & \multicolumn{2}{c}{\textbf{ANN (Mạng nơ-ron)}} & \multicolumn{2}{c}{\textbf{Random Forest (Cây)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & PGU ($\downarrow$) & PGI ($\uparrow$) & PGU ($\downarrow$) & PGI ($\uparrow$) & PGU ($\downarrow$) & PGI ($\uparrow$) \\
+\midrule
+Random (Control) & 0.130$\pm$0.003 & 0.043$\pm$0.002 & 0.207$\pm$0.004 & 0.069$\pm$0.003 & 0.193$\pm$0.002 & 0.055$\pm$0.002 \\
+KernelSHAP (SHAP) & 0.125$\pm$0.004 & 0.062$\pm$0.002 & 0.223$\pm$0.004 & 0.068$\pm$0.003 & 0.199$\pm$0.002 & 0.058$\pm$0.002 \\
+TreeSHAP & -- & -- & -- & -- & 0.192$\pm$0.002 & 0.062$\pm$0.002 \\
+LIME & \textbf{0.063$\pm$0.002} & \textbf{0.126$\pm$0.004} & \textbf{0.071$\pm$0.003} & \textbf{0.230$\pm$0.004} & \textbf{0.055$\pm$0.001} & \textbf{0.204$\pm$0.002} \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize \textit{Ghi chú:} TreeSHAP là thuật toán chuyên biệt cho cấu trúc cây nên chỉ áp dụng cho mô hình Random Forest.}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Phân tích đối chiếu liên mô hình từ Bảng~\ref{tab:cross_model_adult} làm sáng tỏ hai quy luật mang tính hệ thống:
+\begin{enumerate}
+    \item \textbf{Tính nhất quán tuyệt đối của LIME dưới bộ đo PGI/PGU:} Trên cả ba họ mô hình hoàn toàn khác nhau về cấu trúc toán học (LR, ANN và Random Forest), LIME đều áp đảo hoàn toàn họ SHAP về cả PGU lẫn PGI (PGI đạt $0{,}126$ trên LR, $0{,}230$ trên ANN và $0{,}204$ trên Random Forest). Hiện tượng này phản ánh sự tương thích sâu sắc về mặt cơ chế: các độ đo PGI/PGU đánh giá mức độ thay đổi dự đoán khi làm nhiễu cục bộ xung quanh điểm $x$, vốn trùng khớp với cách LIME xấp xỉ độ dốc cục bộ của biên quyết định trong lân cận $x$.
+    \item \textbf{Hạn chế cố hữu của họ SHAP dưới góc nhìn nhiễu loạn cục bộ:} Ngược lại, cả KernelSHAP lẫn TreeSHAP đều chỉ đạt PGI dao động quanh mức $0{,}058$--$0{,}068$ trên cả ba mô hình, chỉ nhỉnh hơn một chút (thậm chí xấp xỉ) mốc đối chứng ngẫu nhiên \texttt{Control} ($0{,}043$--$0{,}069$). Điều này không có nghĩa là SHAP sai về mặt lý thuyết, mà xuất phát từ bản chất phân bổ giá trị Shapley: SHAP đo lường độ lệch đóng góp so với \textit{giá trị kỳ vọng nền} của toàn tập dữ liệu. Do đó, đối với các đặc trưng quan trọng nhưng có giá trị tại điểm $x$ trùng với giá trị phổ biến của tập dữ liệu (như nhiều biến nhị phân sau mã hóa one-hot trong tập Adult Income), SHAP sẽ gán trọng số gần bằng $0$. Khi PGI/PGU giữ nguyên hoặc làm nhiễu các đặc trưng này, dự đoán của mô hình vẫn thay đổi mạnh, dẫn đến điểm PGI thấp và PGU cao cho họ SHAP.
+    \item \textbf{Hàm ý thực tiễn cho việc thiết kế hệ thống XAI:} Thử nghiệm mở rộng khẳng định rằng khi triển khai XAI trên dữ liệu dạng bảng với mô hình cây, người thiết kế hệ thống cần cân nhắc rõ mục tiêu sử dụng: nếu ưu tiên tốc độ phản hồi và tính chặt chẽ theo lý thuyết trò chơi (tổng đóng góp bằng đúng chênh lệch dự đoán), \textbf{TreeSHAP} là lựa chọn tối ưu (nhanh hơn KernelSHAP $415$ lần); ngược lại, nếu mục tiêu là xác định các đặc trưng nhạy cảm nhất trước các thay đổi cục bộ quanh hồ sơ hiện tại (phục vụ tư vấn thay đổi điều kiện để đạt kết quả mong muốn -- \textit{actionable recourse}), \textbf{LIME} lại mang đến độ trung thực dự đoán vượt trội.
+\end{enumerate}
+
+
+
 % ========================================================
 % CHƯƠNG 5: LIÊN HỆ VỚI ĐỊNH HƯỚNG NGHIÊN CỨU CỦA NHÓM
 % ========================================================
@@ -746,7 +820,7 @@ Từ quá trình nghiên cứu lý thuyết và trực tiếp triển khai OpenX
 \begin{enumerate}
     \item \textbf{Xây dựng hệ thống hỗ trợ ra quyết định minh bạch (Explainable DSS):} Trong các hệ thống thông tin tài chính (chấm điểm tín dụng như German Credit, HELOC) hay y tế (chẩn đoán tiểu đường Pima, tim mạch Framingham), việc tích hợp mô-đun đánh giá XAI tự động giúp tổ chức không chỉ ``có lời giải thích'' mà còn kiểm chứng được lời giải thích đó có trung thực và công bằng giữa các nhóm khách hàng hay không trước khi đưa vào vận hành.
     \item \textbf{Tối ưu hóa đánh đổi Chất lượng -- Chi phí (Cost-aware XAI):} Kết quả thực nghiệm mở rộng của nhóm gợi mở hướng nghiên cứu xây dựng cơ chế chọn tham số lấy mẫu thích nghi (\textit{adaptive sampling}) cho LIME và SHAP, tự động dừng lấy mẫu ngay khi vector đóng góp đặc trưng hội tụ nhằm giảm độ trễ hệ thống mà vẫn đảm bảo ngưỡng PGI yêu cầu.
-    \item \textbf{Mở rộng chuẩn đánh giá sang các mô hình hiện đại:} Nhóm định hướng tìm hiểu việc mở rộng triết lý thiết kế pipeline của OpenXAI sang hai nhóm bài toán đang được quan tâm mạnh mẽ là (i) các mô hình cây tăng cường (Tree-based models với TreeSHAP) trên dữ liệu nghiệp vụ doanh nghiệp, và (ii) đánh giá độ trung thực/ảo giác của lời giải thích ngôn ngữ tự nhiên sinh ra bởi các Mô hình Ngôn ngữ Lớn (LLMs).
+  \item \textbf{Mở rộng chuẩn đánh giá sang các mô hình hiện đại:} Kế thừa kết quả thử nghiệm tích hợp thành công Random Forest và TreeSHAP vào khung OpenXAI tại Chương~4, nhóm định hướng mở rộng sâu hơn quy trình kiểm định sang hai nhóm bài toán đang được quan tâm mạnh mẽ trong thực tiễn: (i) các mô hình cây tăng cường hiệu năng cao (XGBoost, LightGBM, CatBoost) kết hợp đánh giá đầy đủ cả độ ổn định và tính công bằng trên dữ liệu nghiệp vụ doanh nghiệp; và (ii) áp dụng triết lý đánh giá độ trung thực định lượng của OpenXAI vào bài toán phát hiện ảo giác và kiểm chứng lời giải thích ngôn ngữ tự nhiên sinh ra bởi các Mô hình Ngôn ngữ Lớn (LLMs).
 \end{enumerate}
 
 % ========================================================
@@ -755,11 +829,17 @@ Từ quá trình nghiên cứu lý thuyết và trực tiếp triển khai OpenX
 \chapter*{Kết luận}
 \addcontentsline{toc}{chapter}{Kết luận}
 
-Báo cáo đã hoàn thành việc nghiên cứu toàn diện công trình \textbf{OpenXAI} (Agarwal và cộng sự, NeurIPS 2022)~\cite{agarwal2022openxai} — một hệ sinh thái mã nguồn mở tiêu biểu giúp chuẩn hóa việc đánh giá các phương pháp giải thích hậu kiểm (post-hoc XAI) theo ba trụ cột cốt lõi: \textit{độ trung thực}, \textit{độ ổn định} và \textit{tính công bằng}.
+Báo cáo đã hoàn thành việc nghiên cứu toàn diện công trình \textbf{OpenXAI} (Agarwal và cộng sự, NeurIPS 2022)~\cite{agarwal2022openxai} — một hệ sinh thái mã nguồn mở tiêu biểu giúp chuẩn hóa quy trình đánh giá các phương pháp giải thích hậu kiểm (post-hoc XAI) theo ba trụ cột cốt lõi: \textit{độ trung thực (faithfulness)}, \textit{độ ổn định (stability)} và \textit{tính công bằng (fairness)}. Thông qua việc hệ thống hóa kiến trúc bốn mô-đun, cơ chế sinh dữ liệu tổng hợp \texttt{SynthGauss}, hệ thống 8 tập dữ liệu chuẩn cùng các định nghĩa toán học của bộ độ đo định lượng, báo cáo đã làm rõ tầm quan trọng của việc kiểm định đa chiều nhằm giải quyết ``bài toán bất đồng'' giữa các thuật toán giải thích hiện nay.
 
-Về mặt thực nghiệm, nhóm đã triển khai thành công quy trình tái lập benchmark trên cả 8 bộ dữ liệu chuẩn của OpenXAI với mô hình LR (đủ cả 7 phương pháp cho độ trung thực và độ ổn định trên các tập tiêu biểu), đối chiếu đầy đủ 7 phương pháp trên mô hình phi tuyến ANN (tập Adult Income), đồng thời thực hiện kịch bản thực nghiệm mở rộng khảo sát sự đánh đổi giữa thời gian tính toán và độ trung thực PGI theo tham số $n_{\text{samples}}$ của LIME và SHAP. Kết quả thực nghiệm không chỉ củng cố phát hiện về sự đánh đổi giữa các tiêu chí đánh giá của bài báo gốc (trong đó \texttt{Integrated Gradients} thể hiện sự cân bằng tốt nhất), mà còn cung cấp bằng chứng định lượng rõ ràng về hiện tượng bão hòa chất lượng và gánh nặng thời gian tính toán ở các phương pháp nhiễu loạn, giúp đề xuất cấu hình tham số tối ưu cho triển khai thực tế.
+Về mặt tái lập thực nghiệm, nhóm đã triển khai thành công đường ống chuẩn của OpenXAI trên toàn bộ 8 bộ dữ liệu với mô hình tuyến tính LR (đủ cả 7 phương pháp cho độ trung thực và độ ổn định RIS/ROS trên các tập tiêu biểu \textbf{Synthetic Gaussian} và \textbf{German Credit}), đồng thời đối chiếu đầy đủ 7 phương pháp trên mô hình phi tuyến ANN với tập \textbf{Adult Income}. Kết quả thực nghiệm củng cố chặt chẽ các phát hiện của bài báo gốc: không tồn tại một phương pháp giải thích duy nhất vượt trội trên mọi tiêu chí và mọi kiến trúc mô hình. Trong khi \texttt{Integrated Gradients} thể hiện sự cân bằng toàn diện nhất giữa độ trung thực và độ ổn định trên các mô hình khả vi, các phương pháp như \texttt{SmoothGrad} lại bộc lộ sự đánh đổi nghiêm trọng khi đạt độ trung thực cao nhưng rất nhạy cảm với nhiễu đầu vào.
 
-Trong thời gian tới, nhóm kỳ vọng sẽ mở rộng thực nghiệm sang toàn bộ các tập dữ liệu cho mô hình ANN, bổ sung đánh giá định lượng nhóm độ đo Công bằng (Fairness) giữa các nhóm nhân khẩu học và thử nghiệm tích hợp thêm các mô hình cây quyết định vào khung đánh giá của OpenXAI.
+Bên cạnh việc tái lập benchmark gốc, nhóm đã thực hiện hai hướng thực nghiệm mở rộng mang tính thực tiễn cao nhằm bổ khuyết những khoảng trống của bài báo:
+\begin{itemize}
+    \item \textbf{Khảo sát đánh đổi chi phí tính toán và độ trung thực:} Thông qua việc biến thiên số lượng mẫu nhiễu $n_{\text{samples}}$ của LIME và SHAP trên tập \textbf{Pima-Indians Diabetes}, nhóm đã chứng minh định lượng hiện tượng bão hòa chất lượng sớm (thời gian chạy của SHAP tăng gấp $38{,}5$ lần nhưng chỉ số PGI gần như đi ngang), từ đó đề xuất cấu hình tham số tối ưu ($n_{\text{samples}} \in [100, 500]$ cho LIME và $[50, 100]$ cho SHAP) giúp cắt giảm đáng kể độ trễ khi triển khai trong các hệ thống thông tin thời gian thực.
+    \item \textbf{Mở rộng OpenXAI sang mô hình cây quyết định:} Nhóm đã xây dựng lớp bọc tương thích \texttt{TreeModelWrapper} để tích hợp mô hình \textbf{Random Forest} (đạt độ chính xác $84{,}70\%$) và bộ giải thích chuyên biệt \textbf{TreeSHAP} vào khung đánh giá chuẩn trên tập \textbf{Adult Income} ($n_{\text{test}} = 1.000$). Kết quả đối chứng liên mô hình (LR -- ANN -- Random Forest) không chỉ chứng minh ưu thế vượt trội về hiệu năng của TreeSHAP (nhanh hơn gấp $415$ lần so với KernelSHAP mặc định của OpenXAI cùng chất lượng tốt hơn), mà còn xác nhận tính nhất quán áp đảo của LIME dưới bộ đo độ trung thực dự đoán (PGI/PGU) trên cả ba họ kiến trúc mô hình.
+\end{itemize}
+
+Trong thời gian tới, kế thừa những kết quả đã đạt được, nhóm định hướng tiếp tục hoàn thiện và mở rộng nghiên cứu theo ba mũi nhọn chính: (i) mở rộng đánh giá mô hình ANN sang toàn bộ 7 tập dữ liệu còn lại và bổ sung đo đạc định lượng nhóm độ đo Công bằng (Fairness) giữa các phân nhóm nhân khẩu học; (ii) phát triển cơ chế lấy mẫu thích nghi (\textit{adaptive sampling}) tự dừng khi hội tụ cho các phương pháp nhiễu loạn, đồng thời mở rộng bộ thử nghiệm mô hình cây sang các kiến trúc tăng cường như XGBoost, LightGBM và CatBoost; và (iii) nghiên cứu kết hợp đánh giá lấy con người làm trung tâm (\textit{human-grounded evaluation}) cũng như vận dụng triết lý kiểm định độ trung thực của OpenXAI vào bài toán đánh giá lời giải thích và phát hiện ảo giác trên các Mô hình Ngôn ngữ Lớn (LLMs).
 
 % ========================================================
 % TÀI LIỆU THAM KHẢO
