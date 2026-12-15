@@ -17,8 +17,8 @@
 \contentsline {table}{\numberline {4.2}{\ignorespaces Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text {test}} = 1.000$, Accuracy $= 84{,}70\%$).}}{32}{table.4.2}%
 \contentsline {table}{\numberline {4.3}{\ignorespaces Đối chiếu độ trung thực dự đoán (PGU, PGI) của các phương pháp bất khả tri và TreeSHAP qua ba họ mô hình trên tập Adult Income ($n_{\text {test}} = 1.000$).}}{33}{table.4.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces So sánh OpenXAI (2024) với các thư viện và benchmark XAI đi trước được bài báo tham chiếu.}}{35}{table.5.1}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces So sánh OpenXAI (2024) với các thư viện và bộ benchmark XAI đi trước được bài báo tham chiếu.}}{35}{table.5.1}%
 \contentsline {table}{\numberline {5.2}{\ignorespaces Tổng hợp các công trình tiêu biểu (2023--2024) có tham chiếu, kế thừa hoặc mở rộng từ OpenXAI.}}{37}{table.5.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả tái lập độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{45}{table.A.1}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả tái lập độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{46}{table.A.1}%

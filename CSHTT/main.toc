@@ -1,12 +1,12 @@
 \babel@toc {vietnamese}{}\relax 
 \contentsline {chapter}{\numberline {1}Giới thiệu và phân tích tổng quan bài báo}{8}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Chủ đề và bối cảnh nghiên cứu}{8}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Tổng quan bài báo OpenXAI (phiên bản cập nhật 2024)}{9}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Những đóng góp chính của bài báo}{10}{section.1.3}%
+\contentsline {section}{\numberline {1.2}Tổng quan bài báo OpenXAI}{9}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Những đóng góp chính của bài báo}{9}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Bố cục bài báo gốc và cấu trúc báo cáo}{10}{section.1.4}%
 \contentsline {subsection}{\numberline {1.4.1}Bố cục bài báo OpenXAI (phiên bản 2024)}{10}{subsection.1.4.1}%
 \contentsline {subsection}{\numberline {1.4.2}Cấu trúc báo cáo của nhóm}{11}{subsection.1.4.2}%
-\contentsline {section}{\numberline {1.5}Phát biểu bài toán}{12}{section.1.5}%
+\contentsline {section}{\numberline {1.5}Phát biểu bài toán}{11}{section.1.5}%
 \contentsline {chapter}{\numberline {2}Mô hình, phương pháp, dữ liệu và thực nghiệm trong OpenXAI (2024)}{13}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Kiến trúc tổng thể và hệ sinh thái công cụ của OpenXAI}{13}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Hệ thống dữ liệu và thuật toán sinh dữ liệu tổng hợp SynthGauss}{14}{section.2.2}%
@@ -40,7 +40,7 @@
 \contentsline {subsection}{\numberline {4.3.3}Đối chiếu liên mô hình: LR, ANN và Random Forest trên tập Adult Income}{33}{subsection.4.3.3}%
 \contentsline {chapter}{\numberline {5}Phân tích mở rộng các tài liệu liên quan}{34}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Các công trình liên quan nhất được OpenXAI tham chiếu}{34}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Nhóm thư viện và chuẩn đối sánh XAI đi trước}{34}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.1}Nhóm thư viện và bộ benchmark XAI đi trước}{34}{subsection.5.1.1}%
 \contentsline {subsection}{\numberline {5.1.2}Nhóm công trình nền tảng về lý thuyết, độ đo và rủi ro trong XAI}{35}{subsection.5.1.2}%
 \contentsline {section}{\numberline {5.2}Các công trình tiêu biểu có tham chiếu tới OpenXAI (2023--2024)}{36}{section.5.2}%
 \contentsline {chapter}{\numberline {6}Liên hệ với định hướng nghiên cứu của nhóm}{38}{chapter.6}%
@@ -48,5 +48,5 @@
 \contentsline {section}{\numberline {6.2}Tối ưu hóa đánh đổi Chất lượng -- Chi phí (Cost-aware XAI)}{39}{section.6.2}%
 \contentsline {section}{\numberline {6.3}Mở rộng chuẩn đánh giá sang các mô hình hiện đại (GBDT và LLMs)}{39}{section.6.3}%
 \contentsline {chapter}{Kết luận}{40}{chapter*.4}%
-\contentsline {chapter}{Tài liệu tham khảo}{41}{chapter*.5}%
-\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{44}{appendix.A}%
+\contentsline {chapter}{Tài liệu tham khảo}{42}{chapter*.5}%
+\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{45}{appendix.A}%
