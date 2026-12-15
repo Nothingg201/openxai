@@ -1,17 +1,24 @@
 \babel@toc {vietnamese}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Tổng hợp 8 tập dữ liệu chuẩn trong khung đánh giá OpenXAI}}{12}{table.2.1}%
-\contentsline {table}{\numberline {2.2}{\ignorespaces Phân loại các phương pháp giải thích hậu kiểm trong OpenXAI}}{13}{table.2.2}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Tóm tắt Thuật toán~1 (\texttt {SynthGauss}) sinh dữ liệu tổng hợp trong OpenXAI~\cite {agarwal2024openxai}.}}{15}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Tổng hợp 8 tập dữ liệu chuẩn trong khung đánh giá OpenXAI phiên bản 2024~\cite {agarwal2024openxai}.}}{16}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Độ chính xác kiểm thử (Test Accuracy) của các mô hình LR và ANN tiền huấn luyện trên 8 tập dữ liệu trong OpenXAI 2024~\cite {agarwal2024openxai}.}}{17}{table.2.3}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Phân loại và cài đặt 6 phương pháp giải thích hậu kiểm cùng mốc đối chứng trong OpenXAI 2024~\cite {agarwal2024openxai}.}}{18}{table.2.4}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu HELOC với mô hình LR (trung bình $\pm $ sai số chuẩn).}}{18}{table.3.1}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Kết quả độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}}{18}{table.3.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Kết quả độ ổn định ($\log (\text {RIS})$ và $\log (\text {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}}{19}{table.3.3}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Kết quả độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}}{20}{table.3.4}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}}{21}{table.3.5}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text {test}} = 1.000$, Accuracy $= 84{,}70\%$).}}{24}{table.3.6}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Đối chiếu độ trung thực dự đoán (PGU, PGI) của các phương pháp bất khả tri và TreeSHAP qua ba họ mô hình trên tập Adult Income ($n_{\text {test}} = 1.000$).}}{25}{table.3.7}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Kết quả tái lập độ trung thực (Faithfulness) trên tập dữ liệu HELOC với mô hình LR (trung bình $\pm $ sai số chuẩn).}}{24}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Kết quả tái lập độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}}{24}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Kết quả tái lập độ ổn định ($\log (\text {RIS})$ và $\log (\text {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}}{25}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Kết quả tái lập độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}}{26}{table.3.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Đối chiếu kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo OpenXAI 2024 (Table~3~\cite {agarwal2024openxai}) và thực nghiệm tái lập của nhóm.}}{27}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Đối chiếu độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa OpenXAI 2024~\cite {agarwal2024openxai} và thực nghiệm tái lập của nhóm.}}{27}{table.3.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}}{30}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text {test}} = 1.000$, Accuracy $= 84{,}70\%$).}}{32}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Đối chiếu độ trung thực dự đoán (PGU, PGI) của các phương pháp bất khả tri và TreeSHAP qua ba họ mô hình trên tập Adult Income ($n_{\text {test}} = 1.000$).}}{33}{table.4.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces So sánh OpenXAI (2024) với các thư viện và benchmark XAI đi trước được bài báo tham chiếu.}}{35}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Tổng hợp các công trình tiêu biểu (2023--2024) có tham chiếu, kế thừa hoặc mở rộng từ OpenXAI.}}{37}{table.5.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{33}{table.A.1}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Tổng hợp kết quả tái lập độ trung thực trên 4 bộ dữ liệu bổ sung với mô hình LR.}}{45}{table.A.1}%

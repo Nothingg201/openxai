@@ -1,39 +1,52 @@
 \babel@toc {vietnamese}{}\relax 
-\contentsline {chapter}{\numberline {1}Giới thiệu và phân tích nội dung bài báo}{7}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Bối cảnh nghiên cứu và đặt vấn đề}{7}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Tổng quan bài báo OpenXAI}{8}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Những đóng góp chính và điểm mới của bài báo}{8}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Mục tiêu và phạm vi nghiên cứu của báo cáo}{9}{section.1.4}%
-\contentsline {chapter}{\numberline {2}Mô hình, phương pháp và đánh giá của tác giả}{10}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Kiến trúc tổng thể của khung đánh giá OpenXAI}{10}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Hệ thống tập dữ liệu và bộ sinh dữ liệu tổng hợp SynthGauss}{10}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Cơ chế bộ sinh dữ liệu tổng hợp SynthGauss}{11}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Tổng hợp các tập dữ liệu trong OpenXAI}{11}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Các mô hình học máy và phương pháp giải thích hậu kiểm}{12}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Mô hình học máy tiền huấn luyện}{12}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Các phương pháp giải thích hậu kiểm}{13}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Hệ thống 11 độ đo định lượng và đánh giá công bằng}{13}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Độ trung thực theo lời giải thích chuẩn (Ground-truth Faithfulness)}{14}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Độ trung thực dự đoán (Predictive Faithfulness)}{14}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Độ ổn định (Stability)}{15}{subsection.2.4.3}%
-\contentsline {subsection}{\numberline {2.4.4}Đánh giá tính công bằng (Fairness)}{16}{subsection.2.4.4}%
-\contentsline {section}{\numberline {2.5}Tổng hợp kết quả và nhận xét chính của nhóm tác giả}{16}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Triển khai thực nghiệm của nhóm}{17}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Mục tiêu và kịch bản thực nghiệm}{17}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Môi trường triển khai và cấu hình hệ thống}{17}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Kết quả tái lập thực nghiệm trên bộ dữ liệu chuẩn}{18}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Đánh giá độ trung thực trên mô hình Hồi quy Logistic (LR)}{18}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Đánh giá độ ổn định (Stability) trên mô hình LR}{19}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}{20}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Thực nghiệm mở rộng: Đánh đổi thời gian và chất lượng giải thích}{21}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Thực nghiệm mở rộng: Tích hợp mô hình cây (Random Forest và TreeSHAP)}{23}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Động cơ nghiên cứu và thiết kế kiến trúc tích hợp}{23}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Kết quả đánh giá hiệu năng và độ trung thực trên mô hình Random Forest}{23}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Đối chiếu liên mô hình: LR, ANN và Random Forest trên tập Adult Income}{24}{subsection.3.5.3}%
-\contentsline {chapter}{\numberline {4}Phân tích mở rộng tài liệu}{26}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Đối chiếu kết quả thực nghiệm của nhóm với bài báo gốc}{26}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Đánh giá ưu điểm và hạn chế của OpenXAI}{26}{section.4.2}%
-\contentsline {chapter}{\numberline {5}Liên hệ với định hướng nghiên cứu của nhóm}{28}{chapter.5}%
-\contentsline {chapter}{Kết luận}{29}{chapter*.4}%
-\contentsline {chapter}{Tài liệu tham khảo}{31}{chapter*.5}%
-\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{32}{appendix.A}%
+\contentsline {chapter}{\numberline {1}Giới thiệu và phân tích tổng quan bài báo}{8}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Chủ đề và bối cảnh nghiên cứu}{8}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Tổng quan bài báo OpenXAI (phiên bản cập nhật 2024)}{9}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Những đóng góp chính của bài báo}{10}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Bố cục bài báo gốc và cấu trúc báo cáo}{10}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Bố cục bài báo OpenXAI (phiên bản 2024)}{10}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Cấu trúc báo cáo của nhóm}{11}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Phát biểu bài toán}{12}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Mô hình, phương pháp, dữ liệu và thực nghiệm trong OpenXAI (2024)}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Kiến trúc tổng thể và hệ sinh thái công cụ của OpenXAI}{13}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Hệ thống dữ liệu và thuật toán sinh dữ liệu tổng hợp SynthGauss}{14}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Thuật toán sinh dữ liệu tổng hợp SynthGauss và Định lý 1}{14}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Tổng hợp 8 tập dữ liệu chuẩn trong OpenXAI (phiên bản 2024)}{15}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Các mô hình học máy và phương pháp giải thích hậu kiểm}{17}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Mô hình học máy tiền huấn luyện}{17}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Các phương pháp giải thích hậu kiểm}{17}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Hệ thống độ đo định lượng (Faithfulness, Stability và Fairness)}{18}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Độ trung thực theo lời giải thích chuẩn (Ground-truth Faithfulness)}{18}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Độ trung thực dự đoán (Predictive Faithfulness)}{19}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Độ ổn định (Stability)}{20}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Đánh giá tính công bằng (Fairness)}{20}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Kịch bản thực nghiệm và kết quả chính của OpenXAI (2024)}{21}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Kịch bản thực nghiệm và bộ siêu tham số chuẩn}{21}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Tổng hợp các phát hiện chính trong phiên bản OpenXAI 2024}{21}{subsection.2.5.2}%
+\contentsline {chapter}{\numberline {3}Triển khai thực nghiệm tái lập và đối chiếu với bài báo OpenXAI 2024}{23}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Mục tiêu và kịch bản tái lập thực nghiệm}{23}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Môi trường triển khai, công cụ và quy trình thực thi}{23}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Kết quả tái lập thực nghiệm trên bộ dữ liệu chuẩn}{24}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Đánh giá độ trung thực trên mô hình Hồi quy Logistic (LR)}{24}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Đánh giá độ ổn định (Stability) trên mô hình LR}{25}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}{26}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Đối chiếu kết quả tái lập của nhóm với phiên bản OpenXAI 2024}{26}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Phân tích và thực nghiệm mở rộng của nhóm}{29}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Đánh giá ưu điểm và hạn chế của OpenXAI (phiên bản 2024)}{29}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Thực nghiệm mở rộng 1: Đánh đổi thời gian và chất lượng giải thích theo $n_{\text {samples}}$}{30}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Thực nghiệm mở rộng 2: Tích hợp mô hình cây (Random Forest và TreeSHAP)}{31}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Thiết kế kiến trúc tích hợp vào OpenXAI}{31}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Kết quả đánh giá trên mô hình Random Forest}{32}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Đối chiếu liên mô hình: LR, ANN và Random Forest trên tập Adult Income}{33}{subsection.4.3.3}%
+\contentsline {chapter}{\numberline {5}Phân tích mở rộng các tài liệu liên quan}{34}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Các công trình liên quan nhất được OpenXAI tham chiếu}{34}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Nhóm thư viện và chuẩn đối sánh XAI đi trước}{34}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Nhóm công trình nền tảng về lý thuyết, độ đo và rủi ro trong XAI}{35}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Các công trình tiêu biểu có tham chiếu tới OpenXAI (2023--2024)}{36}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Liên hệ với định hướng nghiên cứu của nhóm}{38}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Xây dựng hệ thống hỗ trợ ra quyết định minh bạch (Explainable DSS)}{38}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Tối ưu hóa đánh đổi Chất lượng -- Chi phí (Cost-aware XAI)}{39}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Mở rộng chuẩn đánh giá sang các mô hình hiện đại (GBDT và LLMs)}{39}{section.6.3}%
+\contentsline {chapter}{Kết luận}{40}{chapter*.4}%
+\contentsline {chapter}{Tài liệu tham khảo}{41}{chapter*.5}%
+\contentsline {chapter}{\numberline {A}Kết quả thực nghiệm bổ sung trên 4 bộ dữ liệu còn lại}{44}{appendix.A}%

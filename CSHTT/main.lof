@@ -2,7 +2,8 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Biểu đồ hai trục tung thể hiện sự đánh đổi giữa thời gian chạy (trục trái, nét liền) và độ trung thực PGI (trục phải, nét đứt) của LIME và SHAP theo $n_{\text {samples}}$.}}{22}{figure.3.1}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Biểu đồ hai trục tung thể hiện sự đánh đổi giữa thời gian chạy (trục trái, nét liền) và độ trung thực PGI (trục phải, nét đứt) của LIME và SHAP theo $n_{\text {samples}}$.}}{31}{figure.4.1}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
