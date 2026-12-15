@@ -181,7 +181,7 @@
 \studentname{Nguyễn Đình Vinh Lộc \\ Phạm Tuấn Minh}
 \reporttitle{OPENXAI: KHUNG ĐÁNH GIÁ MINH BẠCH CHO CÁC PHƯƠNG PHÁP GIẢI THÍCH HẬU KIỂM MÔ HÌNH HỌC MÁY}
 \documenttype{BÁO CÁO BÀI TẬP LỚN}
-\major{Cơ sở Hệ thống Thông tin}
+\major{Hệ thống Thông tin}
 \reportyear{2026}
 \supervisor{TS. Nguyễn Thị Hậu}
 
@@ -201,10 +201,10 @@
 Trí tuệ nhân tạo có thể giải thích được (Explainable AI -- XAI) ngày càng giữ vai trò then chốt trong việc xây dựng niềm tin và đảm bảo tính minh bạch cho các hệ thống học máy hiện đại, đặc biệt trong những lĩnh vực nhạy cảm như tài chính, y tế và tư pháp. Mặc dù đã có rất nhiều phương pháp giải thích hậu kiểm (post-hoc explanation methods) được đề xuất, việc đánh giá khách quan và so sánh công bằng giữa chúng vẫn gặp nhiều trở ngại do thiếu một nền tảng chuẩn hóa về dữ liệu, mô hình và hệ thống độ đo.
 
 \vspace{0.25cm}
-Báo cáo này tập trung phân tích toàn diện công trình \textbf{OpenXAI} (Agarwal, Ley và cộng sự, phiên bản cập nhật năm 2024 -- \texttt{arXiv:2206.11104v5}, phát triển từ công bố tại NeurIPS 2022) — một khung đánh giá mã nguồn mở cung cấp bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}, 7 tập dữ liệu thực tế đa lĩnh vực, 16 mô hình học máy tiền huấn luyện (LR và ANN), 6 phương pháp gán trọng số đặc trưng phổ biến cùng hệ thống 11 độ đo cốt lõi (mở rộng thành 22 độ đo khi tính kèm đánh giá công bằng theo phân nhóm) xoay quanh ba trụ cột: \textit{độ trung thực}, \textit{độ ổn định} và \textit{tính công bằng}.
+Báo cáo này tập trung phân tích toàn diện công trình \textbf{OpenXAI} (Agarwal, Ley và cộng sự, phiên bản cập nhật năm 2024, phát triển từ công bố tại NeurIPS 2022). Đây là một khung đánh giá mã nguồn mở cung cấp bộ sinh dữ liệu tổng hợp \texttt{SynthGauss}, 7 tập dữ liệu thực tế đa lĩnh vực, 16 mô hình học máy tiền huấn luyện (LR và ANN), 6 phương pháp gán trọng số đặc trưng phổ biến cùng hệ thống 11 độ đo cốt lõi (mở rộng thành 22 độ đo khi tính kèm đánh giá công bằng theo phân nhóm) xoay quanh ba trụ cột: \textit{độ trung thực}, \textit{độ ổn định} và \textit{tính công bằng}.
 
 \vspace{0.25cm}
-Bên cạnh việc hệ thống hóa cơ sở lý thuyết, phát biểu bài toán và đối chiếu thực nghiệm tái lập của nhóm với số liệu chuẩn phiên bản OpenXAI 2024, báo cáo trình bày hai hướng thực nghiệm mở rộng do nhóm tự thiết kế và triển khai: (1) khảo sát sự đánh đổi giữa thời gian chạy và độ trung thực dự đoán theo số lượng mẫu nhiễu ($n_{\text{samples}}$) ở LIME và SHAP, và (2) tích hợp mô hình cây quyết định (Random Forest) cùng bộ giải thích chuyên biệt TreeSHAP vào OpenXAI để so sánh liên mô hình. Cuối cùng, nhóm tiến hành phân tích mở rộng các công trình cốt lõi được OpenXAI tham chiếu cũng như những nghiên cứu tiêu biểu (2023--2024) tham chiếu tới OpenXAI, từ đó rút ra định hướng nghiên cứu cụ thể gắn với lĩnh vực Hệ thống Thông tin.
+Bên cạnh việc hệ thống hóa cơ sở lý thuyết, phát biểu bài toán và đối chiếu thực nghiệm tái lập của nhóm với số liệu phiên bản OpenXAI 2024, báo cáo trình bày hai hướng thực nghiệm mở rộng do nhóm tự thiết kế và triển khai: (1) khảo sát sự đánh đổi giữa thời gian chạy và độ trung thực dự đoán theo số lượng mẫu nhiễu ($n_{\text{samples}}$) ở LIME và SHAP, và (2) tích hợp mô hình cây quyết định (Random Forest) cùng bộ giải thích chuyên biệt TreeSHAP vào OpenXAI để so sánh liên mô hình. Cuối cùng, nhóm tiến hành phân tích mở rộng các công trình cốt lõi được OpenXAI tham chiếu cũng như những nghiên cứu tiêu biểu (2023--2024) tham chiếu tới OpenXAI, từ đó rút ra định hướng nghiên cứu cụ thể gắn với lĩnh vực Hệ thống Thông tin.
 
 \vspace{0.5cm}
 \noindent\textbf{Từ khóa:} Explainable AI (XAI), OpenXAI (2024), Giải thích hậu kiểm (Post-hoc Explanations), Độ trung thực (Faithfulness), Độ ổn định (Stability), Tính công bằng (Fairness), SynthGauss, TreeSHAP.
@@ -272,24 +272,24 @@ XAI & Explainable Artificial Intelligence & Trí tuệ nhân tạo có thể gi�
 \chapter{Giới thiệu và phân tích tổng quan bài báo}
 
 \section{Chủ đề và bối cảnh nghiên cứu}
-Bài báo tập trung vào chủ đề \textbf{Đánh giá minh bạch và chuẩn hóa thực nghiệm trong Trí tuệ nhân tạo có thể giải thích được (XAI)}, đi sâu vào nhóm các phương pháp \textit{giải thích hậu kiểm cục bộ theo mức độ đóng góp đặc trưng} trên dữ liệu dạng bảng.
+Bài báo tập trung vào chủ đề \textbf{Đánh giá minh bạch và chuẩn hóa thực nghiệm trong Trí tuệ nhân tạo có thể giải thích được}, đi sâu vào nhóm các phương pháp \textit{giải thích hậu kiểm cục bộ theo mức độ đóng góp đặc trưng} trên dữ liệu dạng bảng.
 
 Hiện nay, các mô hình học máy dự đoán ngày càng được ứng dụng rộng rãi vào những lĩnh vực có mức độ rủi ro cao như chẩn đoán y khoa, thẩm định tín dụng hay hỗ trợ xét xử tư pháp~\cite{elshawi2019hypertension, verma2020counterfactual}. Dù đạt độ chính xác cao, phần lớn các mô hình hiện đại như mạng nơ-ron sâu lại hoạt động như những ``hộp đen'', khiến bác sĩ, chuyên viên tín dụng hay thẩm phán khó nắm bắt được cơ sở đằng sau từng dự đoán để quyết định có nên tin tưởng mô hình hay không. Để khắc phục điều này, nhiều kỹ thuật giải thích hậu kiểm đã ra đời nhằm lượng hóa mức độ ảnh hưởng của từng đặc trưng đầu vào lên quyết định của mô hình, tiêu biểu như LIME~\cite{ribeiro2016lime}, SHAP~\cite{lundberg2017shap}, Vanilla Gradients~\cite{simonyan2014saliency}, Gradient $\times$ Input~\cite{shrikumar2017deeplift}, SmoothGrad~\cite{smilkov2017smoothgrad} và Integrated Gradients~\cite{sundararajan2017ig}.
 
 Tuy nhiên, khi các phương pháp giải thích ngày càng đa dạng, cộng đồng nghiên cứu lại đối mặt với một câu hỏi cốt lõi~\cite{krishna2022disagreement}: \textit{``Phương pháp giải thích nào thực sự đáng tin cậy, xét theo tiêu chí nào và trong điều kiện nào?''}. Tổng hợp từ các nghiên cứu trước đây, bài báo chỉ ra bốn rào cản lớn khiến việc trả lời câu hỏi này vẫn chưa thống nhất:
 \begin{itemize}
-    \item \textbf{Thiếu dữ liệu có lời giải thích chuẩn đáng tin cậy:} Các tập dữ liệu thực tế hầu như không có sẵn đáp án giải thích chuẩn (ground-truth). Trong khi đó, các bộ dữ liệu tổng hợp trước đây (như XAI-Bench~\cite{liu2021xaibench}) lại gặp hạn chế do sự tương quan giữa các đặc trưng và tình trạng chồng lấn vùng quyết định, dẫn đến việc mô hình huấn luyện trên dữ liệu tổng hợp chưa chắc đã tuân theo đúng lời giải thích chuẩn ban đầu~\cite{faber2021groundtruth}.
-    \item \textbf{Độ đo phân tán và thiếu toàn diện:} Phần lớn các nghiên cứu trước chỉ đánh giá rời rạc từng khía cạnh (ví dụ chỉ xét độ trung thực mà bỏ qua độ ổn định hoặc tính công bằng), hoặc chỉ minh họa định tính trên quy mô nhỏ (như một vài ảnh MNIST~\cite{alvarez2018robustness}), nên khó mở rộng kết luận sang nhiều bài toán khác.
+    \item \textbf{Thiếu dữ liệu có lời giải thích chuẩn đáng tin cậy:} Các tập dữ liệu thực tế hầu như không có sẵn đáp án giải thích chuẩn. Trong khi đó, các bộ dữ liệu tổng hợp trước đây (như XAI-Bench~\cite{liu2021xaibench}) lại gặp hạn chế do sự tương quan giữa các đặc trưng và tình trạng chồng lấn vùng quyết định, dẫn đến việc mô hình huấn luyện trên dữ liệu tổng hợp chưa chắc đã tuân theo đúng lời giải thích chuẩn ban đầu~\cite{faber2021groundtruth}.
+    \item \textbf{Độ đo phân tán và thiếu toàn diện:} Phần lớn các nghiên cứu trước chỉ đánh giá rời rạc từng khía cạnh, chỉ xét độ trung thực mà bỏ qua độ ổn định hoặc tính công bằng, hoặc chỉ minh họa định tính trên quy mô nhỏ (như một vài ảnh MNIST~\cite{alvarez2018robustness}), nên khó mở rộng kết luận sang nhiều bài toán khác.
     \item \textbf{Khó khăn khi tái lập và thiếu chuẩn hóa:} Dữ liệu, mô hình đã huấn luyện sẵn, thuật toán giải thích và các độ đo nằm rải rác ở nhiều kho mã nguồn khác nhau với quy trình tiền xử lý và cấu hình siêu tham số không đồng bộ, gây trở ngại lớn khi muốn so sánh công bằng giữa các phương pháp.
     \item \textbf{Thiếu minh bạch trong việc theo dõi tiến bộ chung:} Lĩnh vực XAI vẫn thiếu một nền tảng công khai đi kèm bảng xếp hạng minh bạch để cộng đồng dễ dàng so sánh và kiểm chứng các thuật toán mới một cách nhất quán.
 \end{itemize}
 
 \section{Tổng quan bài báo OpenXAI}
-Để giải quyết đồng bộ các hạn chế nêu trên, nhóm tác giả từ Đại học Harvard và Đại học Carnegie Mellon do \textbf{Chirag Agarwal} đứng đầu đã công bố công trình \textit{``OpenXAI: Towards a Transparent Evaluation of Post hoc Model Explanations''}~\cite{agarwal2024openxai}. Công trình này được chấp nhận lần đầu tại hội nghị \textbf{NeurIPS 2022} và được nhóm tác giả tiếp tục hoàn thiện, rà soát mã nguồn, bổ sung thêm dữ liệu y tế cũng như cập nhật toàn bộ kết quả thực nghiệm chuẩn trong phiên bản \textbf{arXiv:2206.11104v5 (tháng 3 năm 2024)}.
+Để giải quyết đồng bộ các hạn chế nêu trên, nhóm tác giả từ Đại học Harvard và Đại học Carnegie Mellon do \textbf{Chirag Agarwal} đứng đầu đã công bố công trình \textit{``OpenXAI: Towards a Transparent Evaluation of Post hoc Model Explanations''}~\cite{agarwal2024openxai}. Công trình này được chấp nhận lần đầu tại hội nghị \textbf{NeurIPS 2022} và được nhóm tác giả tiếp tục hoàn thiện, rà soát mã nguồn, bổ sung thêm dữ liệu y tế cũng như cập nhật toàn bộ kết quả thực nghiệm chuẩn trong phiên bản \textbf{tháng 3 năm 2024}.
 
 Khác với những nghiên cứu tập trung đề xuất một thuật toán giải thích mới, giá trị cốt lõi của OpenXAI nằm ở việc xây dựng một nền tảng đánh giá mã nguồn mở toàn diện, minh bạch và dễ mở rộng. OpenXAI đóng gói toàn bộ quy trình thực nghiệm thành một luồng xử lý tự động khép kín: từ khâu tải và tiền xử lý dữ liệu theo định dạng chuẩn XAI, nạp các mô hình học máy đã huấn luyện sẵn, tạo lời giải thích qua giao diện lập trình thống nhất, cho đến tính toán các độ đo đa chiều và công bố kết quả lên bảng xếp hạng trực tuyến.
 
-So với bản công bố ban đầu năm 2022, phiên bản OpenXAI 2024 (\texttt{arXiv:2206.11104v5}) có một số cập nhật đáng chú ý về mặt kỹ thuật và số liệu benchmark:
+Phiên bản OpenXAI 2024 có một số điều chú ý về mặt kỹ thuật và số liệu benchmark:
 \begin{itemize}
     \item \textbf{Hoàn thiện hệ thống 8 tập dữ liệu chuẩn:} Bao gồm 1 tập dữ liệu tổng hợp từ \texttt{SynthGauss} và 7 tập dữ liệu thực tế đa lĩnh vực (đã tích hợp đầy đủ hai tập y tế là \textit{Pima-Indians Diabetes} và \textit{Framingham Heart Study} kèm kết quả thực nghiệm trên cả hai mô hình LR và ANN).
     \item \textbf{Chuẩn hóa cài đặt độ đo và căn chỉnh dấu giải thích:} Khắc phục hiện tượng lệch dấu đạo hàm theo lớp dự đoán ở các phương pháp dựa trên gradient, đồng thời thống nhất cách tính kết quả theo diện tích dưới đường cong (AUC) trên mọi giá trị $k$ cho nhóm độ đo trung thực (FA, RA, SA, SRA, PGI, PGU).
@@ -307,7 +307,7 @@ Tổng hợp từ Mục~1 và Mục~2 của bài báo phiên bản 2024~\cite{ag
 
 \section{Bố cục bài báo gốc và cấu trúc báo cáo}
 \subsection{Bố cục bài báo OpenXAI (phiên bản 2024)}
-Bài báo gốc \texttt{arXiv:2206.11104v5} dài 26 trang, gồm 4 mục nội dung chính (trang~1--9), danh mục 81 tài liệu tham khảo (trang~9--13) và 5 phụ lục kỹ thuật chuyên sâu A--E (trang~14--26). Cụ thể:
+Bài báo gốc dài 26 trang, gồm 4 mục nội dung chính (trang~1--9), danh mục 81 tài liệu tham khảo (trang~9--13) và 5 phụ lục kỹ thuật chuyên sâu A--E (trang~14--26). Cụ thể:
 \begin{itemize}
     \item \textbf{Mục 1 -- Giới thiệu (Introduction \& Related Work):} Đặt vấn đề về nhu cầu đánh giá minh bạch trong XAI, tổng kết các đóng góp chính và so sánh OpenXAI trực tiếp với các thư viện/benchmark đi trước như Captum, Quantus, SHAP Benchmark và XAI-Bench.
     \item \textbf{Mục 2 -- Tổng quan khung đánh giá OpenXAI (Overview of OpenXAI Framework):} Trình bày chi tiết ba trụ cột cấu thành khung đánh giá gồm: (1) Tập dữ liệu (cơ chế \texttt{SynthGauss}, 7 tập dữ liệu thực tế trong Bảng~1, hàm \texttt{ReturnLoaders} và \texttt{LoadModel}); (2) Các bộ giải thích (\texttt{Explainer}); và (3) Hệ thống độ đo đánh giá (\texttt{Evaluator}) kèm các đoạn mã minh họa API.
@@ -441,7 +441,7 @@ Give Me Some Credit (GMSC) & 102.209 & 10 & Rời rạc, liên tục & Nhân kh�
 Pima-Indians Diabetes & 768 & 8 & Rời rạc, liên tục & Nhân khẩu học, y tế & Không & Chẩn đoán nguy cơ mắc bệnh tiểu đường từ các chỉ số lâm sàng. \\
 Framingham Heart Study & 3.658 & 15 & Liên tục & Nhân khẩu học, y tế & Không & Dự đoán nguy cơ mắc bệnh mạch vành trong vòng 10 năm. \\
 \bottomrule
-\multicolumn{7}{l}{\footnotesize\textit{Ghi chú: (*) Tập German Credit mở rộng thành 60 đặc trưng sau khi mã hóa one-hot các biến rời rạc.}}
+
 \end{tabularx}
 \end{adjustbox}
 \end{table}
@@ -451,15 +451,15 @@ Framingham Heart Study & 3.658 & 15 & Liên tục & Nhân khẩu học, y tế &
 \subsection{Mô hình học máy tiền huấn luyện}
 Trên mỗi tập dữ liệu trong số 8 tập chuẩn, OpenXAI huấn luyện sẵn hai họ mô hình (tổng cộng 16 mô hình tiền huấn luyện) nhằm đại diện cho hai thái cực về khả năng tự giải thích:
 \begin{itemize}
-    \item \textbf{Hồi quy Logistic (Logistic Regression -- LR):} Đại diện cho lớp mô hình tuyến tính có khả năng tự giải thích tường minh (\textit{inherently interpretable}). Vì đầu ra có dạng $f(\mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b)$, chính vector trọng số $\mathbf{w}$ đóng vai trò là lời giải thích chuẩn gốc phản ánh trung thực cơ chế của mô hình, cho phép tính toàn bộ 6 độ đo Ground-truth Faithfulness ngay trên dữ liệu thực tế.
+    \item \textbf{Hồi quy Logistic (Logistic Regression -- LR):} Đại diện cho lớp mô hình tuyến tính có khả năng tự giải thích tường minh. Vì đầu ra có dạng      $f(\mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b)$, chính vector trọng số $\mathbf{w}$ đóng vai trò là lời giải thích chuẩn gốc phản ánh trung thực cơ chế của mô hình, cho phép tính toàn bộ 6 độ đo Ground-truth Faithfulness ngay trên dữ liệu thực tế.
     \item \textbf{Mạng nơ-ron nhân tạo (Artificial Neural Network -- ANN):} Kiến trúc mạng truyền thẳng nhiều tầng gồm \textbf{2 tầng ẩn kết nối đầy đủ}, mỗi tầng có \textbf{100 nơ-ron} với hàm kích hoạt \textbf{ReLU} và một tầng đầu ra \textbf{softmax}. Đây là đại diện tiêu biểu cho nhóm mô hình hộp đen phi tuyến phức tạp không có lời giải thích chuẩn tường minh.
 \end{itemize}
 
-Cả hai họ mô hình đều được huấn luyện trong $100$ epoch bằng thuật toán tối ưu \textbf{Adam} với tốc độ học $\eta = 0{,}001$, áp dụng chuẩn hóa min-max và trọng số lớp dương (\textit{positive class weights}) phù hợp theo từng tập dữ liệu để xử lý mất cân bằng lớp. Epoch tốt nhất theo độ chính xác kiểm thử được chọn sau giai đoạn khởi động (\textit{warmup}) 5 epoch đầu tiên. Bảng~\ref{tab:openxai_model_acc} tổng hợp độ chính xác kiểm thử của 16 mô hình tiền huấn luyện công bố tại Bảng~7 của bài báo~\cite{agarwal2024openxai}.
+Cả hai họ mô hình đều được huấn luyện trong $100$ epoch bằng thuật toán tối ưu \textbf{Adam} với tốc độ học $\eta = 0{,}001$, áp dụng chuẩn hóa min-max và trọng số lớp dương phù hợp theo từng tập dữ liệu để xử lý mất cân bằng lớp. Epoch tốt nhất theo độ chính xác kiểm thử được chọn sau giai đoạn khởi động 5 epoch đầu tiên. Bảng~\ref{tab:openxai_model_acc} tổng hợp độ chính xác kiểm thử của 16 mô hình tiền huấn luyện công bố tại Bảng~7 của bài báo~\cite{agarwal2024openxai}.
 
 \begin{table}[H]
 \centering
-\caption{Độ chính xác kiểm thử (Test Accuracy) của các mô hình LR và ANN tiền huấn luyện trên 8 tập dữ liệu trong OpenXAI 2024~\cite{agarwal2024openxai}.}
+\caption{Độ chính xác kiểm thử của các mô hình LR và ANN tiền huấn luyện trên 8 tập dữ liệu trong OpenXAI 2024~\cite{agarwal2024openxai}.}
 \label{tab:openxai_model_acc}
 \begin{tabular}{lcc}
 \toprule
@@ -609,7 +609,7 @@ Tổng thể, thực nghiệm năm 2024 của OpenXAI củng cố mạnh mẽ nh
 \chapter{Triển khai thực nghiệm tái lập và đối chiếu với bài báo OpenXAI 2024}
 
 \section{Mục tiêu và kịch bản tái lập thực nghiệm}
-Trong chương này, nhóm tập trung vào mục tiêu \textbf{tái lập kết quả benchmark gốc} của OpenXAI nhằm trực tiếp kiểm chứng khả năng tái lập, độ tin cậy của mã nguồn cũng như đối chiếu số liệu thu được với phiên bản OpenXAI 2024 (\texttt{arXiv:2206.11104v5}).
+Trong chương này, nhóm tập trung vào mục tiêu \textbf{tái lập kết quả benchmark gốc} của OpenXAI nhằm trực tiếp kiểm chứng khả năng tái lập, độ tin cậy của mã nguồn cũng như đối chiếu số liệu thu được với phiên bản OpenXAI 2024.
 
 Cụ thể, nhóm tiến hành chạy lại quy trình thực nghiệm chuẩn của OpenXAI trên toàn bộ 8 tập dữ liệu (\texttt{adult}, \texttt{compas}, \texttt{gaussian}, \texttt{german}, \texttt{gmsc}, \texttt{heart}, \texttt{heloc}, \texttt{pima}) với đầy đủ 7 phương pháp (\texttt{control}, \texttt{grad}, \texttt{ig}, \texttt{itg}, \texttt{sg}, \texttt{shap}, \texttt{lime}) trên hai dòng mô hình đại diện là Hồi quy Logistic (LR) và Mạng nơ-ron nhân tạo (ANN). Tất cả ba nhóm độ đo định lượng gồm độ trung thực theo lời giải thích chuẩn (PRA, RC, FA, RA, SA, SRA), độ trung thực dự đoán (PGU, PGI) và độ ổn định (RIS, RRS, ROS) đều được thu thập và đối chiếu trực tiếp với các bảng số liệu tương ứng trong bài báo OpenXAI 2024.
 
@@ -733,9 +733,11 @@ SmoothGrad (sg) & \textbf{0.070$\pm$0.003} & 0.230$\pm$0.004 & 13.330 & 13.983 &
 SHAP & 0.223$\pm$0.004 & 0.068$\pm$0.003 & -- & -- & -- \\
 LIME & 0.071$\pm$0.003 & 0.230$\pm$0.004 & -- & -- & -- \\
 \bottomrule
-\multicolumn{6}{l}{\footnotesize \textit{Ghi chú:} Các chỉ số chuẩn gốc (PRA--SRA) bị bỏ qua do ANN là mô hình phi tuyến; các chỉ số ổn định của SHAP và LIME trên ANN không chạy lại do chi phí tính toán quá lớn (tương đương 13.31/12.01/14.49 và 10.83/9.67/12.95 trong Bảng~33 của~\cite{agarwal2024openxai}).}
 \end{tabular}
 \end{adjustbox}
+
+\vspace{4pt}
+\parbox{\textwidth}{\footnotesize \textit{Ghi chú:} Các chỉ số chuẩn gốc (PRA--SRA) bị bỏ qua do ANN là mô hình phi tuyến; các chỉ số ổn định của SHAP và LIME trên ANN không chạy lại do chi phí tính toán quá lớn.}
 \end{table}
 
 \noindent\textbf{Nhận xét trên mô hình ANN:}
@@ -746,18 +748,18 @@ LIME & 0.071$\pm$0.003 & 0.230$\pm$0.004 & -- & -- & -- \\
 \end{itemize}
 
 \section{Đối chiếu kết quả tái lập của nhóm với phiên bản OpenXAI 2024}
-Để kiểm chứng mức độ tái lập một cách chặt chẽ, Bảng~\ref{tab:compare_paper_adult} và Bảng~\ref{tab:compare_paper_stab_ann} đặt song song kết quả tự chạy của nhóm với số liệu công bố trong bài báo \textbf{OpenXAI phiên bản 2024} (\texttt{arXiv:2206.11104v5}~\cite{agarwal2024openxai}), tương ứng với Bảng~3 (Adult Income -- LR), Bảng~4--5 (Stability -- LR) và Bảng~27, 33 (Adult Income -- ANN).
+Để kiểm chứng mức độ tái lập một cách chặt chẽ, Bảng~\ref{tab:compare_paper_adult} và Bảng~\ref{tab:compare_paper_stab_ann} đặt song song kết quả tự chạy của nhóm với số liệu chính thức công bố trong bài báo, tương ứng với Bảng~3 (Adult Income -- LR), Bảng~4--5 (Stability -- LR) và Bảng~27, 33 (Adult Income -- ANN).
 
 \begin{table}[H]
 \centering
-\caption{So sánh kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo gốc~\cite{agarwal2024openxai} (Table~3) và thực nghiệm tái lập của nhóm.}
+\caption{Đối chiếu kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo OpenXAI 2024 (Table~3~\cite{agarwal2024openxai}) và thực nghiệm tái lập của nhóm.}
 \label{tab:compare_paper_adult}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccccccc}
 \toprule
 \multirow{2}{*}{\textbf{Phương pháp}} & \multicolumn{2}{c}{\textbf{PRA ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{FA ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{SA ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{PGI ($\uparrow$)}} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
- & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm \\
+ & Báo gốc & Nhóm &Báo gốc & Nhóm & Báo gốc & Nhóm &Báo gốc & Nhóm \\
 \midrule
 Random (Control) & 0.501 & 0.501 & 0.188 & 0.188 & 0.093 & 0.093 & 0.043 & 0.043 \\
 VanillaGrad (grad) & 1.000 & 1.000 & 0.999 & 0.999 & 0.999 & 0.999 & 0.124 & 0.124 \\
@@ -773,14 +775,14 @@ LIME & 0.881 & 0.881 & 0.924 & 0.924 & 0.924 & 0.924 & 0.126 & 0.126 \\
 
 \begin{table}[H]
 \centering
-\caption{So sánh độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa bài báo gốc~\cite{agarwal2024openxai} và thực nghiệm tái lập của nhóm.}
+\caption{Đối chiếu độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa OpenXAI 2024~\cite{agarwal2024openxai} và thực nghiệm tái lập của nhóm.}
 \label{tab:compare_paper_stab_ann}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccccccc}
 \toprule
 \multirow{2}{*}{\textbf{Phương pháp}} & \multicolumn{2}{c}{\textbf{Synth LR -- RIS ($\downarrow$)}} & \multicolumn{2}{c}{\textbf{Synth LR -- ROS ($\downarrow$)}} & \multicolumn{2}{c}{\textbf{Adult ANN -- PGI ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{Adult ANN -- RIS ($\downarrow$)}} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
- & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm \\
+ & Báo gốc & Nhóm & Báo gốc & Nhóm &Báo gốc & Nhóm &Báo gốc & Nhóm \\
 \midrule
 Random (Control) & 11.58 & 11.58 & 12.34 & 12.34 & 0.069 & 0.069 & 12.95 & 12.95 \\
 VanillaGrad (grad) & 2.49 & 2.49 & 0.85 & 0.84 & 0.230 & 0.230 & 5.73 & 5.73 \\
@@ -794,11 +796,11 @@ LIME & 9.10 & 9.13 & 12.17 & 12.04 & 0.230 & 0.230 & 10.83 & -- \\
 \end{adjustbox}
 \end{table}
 
-Từ Bảng~\ref{tab:compare_paper_adult}, Bảng~\ref{tab:compare_paper_stab_ann} cùng phần đối chiếu mở rộng trên các tập HELOC (Table~2), German Credit (Table~5) và bốn tập dữ liệu bổ sung trong Phụ lục~A (Table~8, 9, 18, 19 của~\cite{agarwal2024openxai}), nhóm rút ra ba nhận xét chính:
+Từ Bảng~\ref{tab:compare_paper_adult}, Bảng~\ref{tab:compare_paper_stab_ann} cùng đối chiếu mở rộng trên HELOC (Table~2), German Credit (Table~5) và bốn tập dữ liệu bổ sung trong Phụ lục~A (Table~8, 9, 18, 19 của~\cite{agarwal2024openxai}), nhóm rút ra ba nhận xét quan trọng:
 \begin{itemize}
-    \item \textbf{Độ trùng khớp rất cao với bài báo OpenXAI 2024:} Trên toàn bộ các độ đo trung thực (PRA, FA, RA, SA, SRA, PGU, PGI) của cả mô hình LR (HELOC, Adult Income, COMPAS, GMSC, Heart, Pima) lẫn mô hình ANN (Adult Income), kết quả tái lập của nhóm khớp chính xác đến chữ số thập phân thứ ba so với số liệu công bố trong phiên bản \texttt{arXiv:2206.11104v5}. Điều này khẳng định khả năng tái lập rất tốt của khung đánh giá OpenXAI khi sử dụng đúng mã nguồn và bộ siêu tham số chuẩn.
-    \item \textbf{Chênh lệch nhỏ không đáng kể ở nhóm độ ổn định:} Đối với các chỉ số ổn định $\log(\text{RIS})$ và $\log(\text{ROS})$ (vốn phụ thuộc vào bước sinh $1.000$ điểm nhiễu nhỏ với $\sigma = 10^{-5}$ và chọn lọc $100$ điểm cùng nhãn), kết quả của nhóm vẫn giữ nguyên thứ hạng và bám rất sát số liệu gốc. Mức chênh lệch chỉ rơi vào khoảng $0{,}01$--$0{,}19$ ở một vài mục (ví dụ ROS của \texttt{ig} trên German Credit là $-1{,}01$ so với $-1{,}20$, hay ROS của \texttt{sg} trên Adult ANN là $16{,}73$ so với $17{,}08$) do khác biệt nhỏ về phiên bản thư viện PyTorch và NumPy khi sinh số ngẫu nhiên. Riêng chỉ số RC của LIME trên Adult Income (LR) xuất hiện giá trị \texttt{NaN} trong lần chạy của nhóm do có mẫu mang phương sai bằng 0 (trong khi bài báo gốc đã lọc bỏ các mẫu này để ra kết quả $0{,}876$).
-    \item \textbf{Hiệu quả từ những cải tiến ở phiên bản 2024:} Ở phiên bản đầu tiên năm 2022, một số lỗi kỹ thuật như lệch dấu đạo hàm (khiến SA của \texttt{grad} và \texttt{ig} bị thấp bất thường) hay báo cáo dư thừa chỉ số RRS trên mô hình LR từng gây khó khăn khi phân tích kết quả. Phiên bản 2024 đã khắc phục hoàn toàn các hạn chế này, giúp lý thuyết (nhóm gradient thuần khôi phục đúng trọng số của mô hình LR) và kết quả thực nghiệm thống nhất với nhau.
+    \item \textbf{Độ trùng khớp gần như tuyệt đối với phiên bản OpenXAI 2024:} Trên toàn bộ các độ đo độ trung thực (PRA, FA, RA, SA, SRA, PGU, PGI) của cả mô hình LR (HELOC, Adult Income, COMPAS, GMSC, Heart, Pima) lẫn mô hình ANN (Adult Income), kết quả tái lập của nhóm khớp chính xác đến chữ số thập phân thứ ba so với số liệu công bố trong phiên bản \texttt{arXiv:2206.11104v5} (2024). Điều này xác nhận tính tái lập rất cao của hệ sinh thái OpenXAI khi sử dụng đúng kho mã nguồn và bộ siêu tham số chuẩn.
+    \item \textbf{Sai lệch vi mô không đáng kể ở nhóm độ ổn định và trường hợp biên:} Ở các chỉ số ổn định $\log(\text{RIS})$ và $\log(\text{ROS})$ (vốn phụ thuộc vào quá trình sinh $1.000$ điểm nhiễu nhỏ $\sigma = 10^{-5}$ và chọn $100$ điểm cùng nhãn), kết quả tái lập của nhóm khớp về thứ hạng và sát đến phần trăm so với bản 2024 (chỉ chênh lệch khoảng $0{,}01$--$0{,}19$ ở một vài mục như ROS của \texttt{ig} trên German Credit là $-1{,}01$ so với $-1{,}20$, hay ROS của \texttt{sg} trên Adult ANN là $16{,}73$ so với $17{,}08$ do sai khác phiên bản thư viện PyTorch/NumPy khi sinh số ngẫu nhiên). Riêng chỉ số RC của LIME trên Adult Income (LR) xuất hiện giá trị \texttt{NaN} ở thực nghiệm của nhóm (trong khi bản 2024 xử lý lọc mẫu phương sai bằng 0 để ra $0{,}876$).
+    \item \textbf{Ý nghĩa của việc cập nhật lên phiên bản 2024:} Trong phiên bản ban đầu năm 2022, các lỗi kỹ thuật như lệch dấu đạo hàm (khiến SA của \texttt{grad} và \texttt{ig} bị thấp bất thường) hay báo cáo RRS dư thừa trên LR đã từng gây khó hiểu khi phân tích. Phiên bản 2024 đã xử lý triệt để các vấn đề này, giúp kết quả lý thuyết (nhóm gradient thuần khôi phục đúng trọng số LR) và kết quả thực nghiệm thống nhất hoàn toàn.
 \end{itemize}
 
 % ========================================================
@@ -820,7 +822,7 @@ Từ quá trình trực tiếp cài đặt, chạy thử nghiệm và đối chi
 \begin{itemize}
     \item \textbf{Chưa đánh giá chi phí và thời gian tính toán:} Phiên bản 2024 cố định sẵn số lượng mẫu nhiễu của LIME ($1.000$) và SHAP ($500$) mà chưa xét đến thời gian thực thi. Thực tế chạy thực nghiệm ở Chương~3 cho thấy đây là một trở ngại lớn (riêng việc đo độ ổn định của LIME và SHAP trên 2 tập dữ liệu với mô hình LR đã mất gần $4$ giờ), khiến bảng xếp hạng chưa phản ánh đầy đủ khả năng ứng dụng trong thực tế.
     \item \textbf{Giới hạn về loại mô hình và kiểu dữ liệu:} Ngay cả ở bản cập nhật 2024, OpenXAI vẫn chỉ cung cấp sẵn hai dòng mô hình PyTorch khả vi là LR và ANN (2 tầng ẩn). Khung đánh giá này chưa hỗ trợ nhóm mô hình dựa trên cây quyết định (như Random Forest, XGBoost, LightGBM -- vốn rất phổ biến cho dữ liệu bảng trong thực tế) cũng như các kiểu dữ liệu phi cấu trúc như hình ảnh hay văn bản~\cite{petsiuk2018rise}.
-    \item \textbf{Thiếu góc nhìn đánh giá từ người dùng cuối:} Toàn bộ 22 độ đo của OpenXAI đều là đánh giá tự động theo thuật toán (\textit{functionally-grounded}), chưa tích hợp đánh giá có sự tham gia của con người (\textit{human-grounded}) để kiểm chứng mức độ dễ hiểu và tính hữu ích thực sự đối với người dùng nghiệp vụ.
+    \item \textbf{Thiếu góc nhìn đánh giá từ người dùng cuối:} Toàn bộ 22 độ đo của OpenXAI đều là đánh giá tự động theo thuật toán, chưa tích hợp đánh giá có sự tham gia của con người để kiểm chứng mức độ dễ hiểu và tính hữu ích thực sự đối với người dùng nghiệp vụ.
 \end{itemize}
 
 Xuất phát từ hai hạn chế kỹ thuật đầu tiên nêu trên, nhóm đã thiết kế và triển khai hai thực nghiệm mở rộng nhằm bổ sung cho OpenXAI, được trình bày chi tiết trong Mục~4.2 và Mục~4.3 dưới đây.

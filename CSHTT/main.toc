@@ -30,7 +30,7 @@
 \contentsline {subsection}{\numberline {3.3.1}Đánh giá độ trung thực trên mô hình Hồi quy Logistic (LR)}{24}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Đánh giá độ ổn định (Stability) trên mô hình LR}{25}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Đánh giá trên mô hình Mạng nơ-ron nhân tạo (ANN)}{26}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Đối chiếu kết quả tái lập của nhóm với phiên bản OpenXAI 2024}{26}{section.3.4}%
+\contentsline {section}{\numberline {3.4}Đối chiếu kết quả tái lập của nhóm với phiên bản OpenXAI 2024}{27}{section.3.4}%
 \contentsline {chapter}{\numberline {4}Phân tích và thực nghiệm mở rộng của nhóm}{29}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Đánh giá ưu điểm và hạn chế của OpenXAI (phiên bản 2024)}{29}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Thực nghiệm mở rộng 1: Đánh đổi thời gian và chất lượng giải thích theo $n_{\text {samples}}$}{30}{section.4.2}%
