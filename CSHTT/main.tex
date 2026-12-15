@@ -746,18 +746,18 @@ LIME & 0.071$\pm$0.003 & 0.230$\pm$0.004 & -- & -- & -- \\
 \end{itemize}
 
 \section{Đối chiếu kết quả tái lập của nhóm với phiên bản OpenXAI 2024}
-Để kiểm chứng mức độ tái lập một cách chặt chẽ, Bảng~\ref{tab:compare_paper_adult} và Bảng~\ref{tab:compare_paper_stab_ann} đặt song song kết quả tự chạy của nhóm với số liệu chính thức công bố trong bài báo \textbf{OpenXAI phiên bản 2024} (\texttt{arXiv:2206.11104v5}~\cite{agarwal2024openxai}), tương ứng với Bảng~3 (Adult Income -- LR), Bảng~4--5 (Stability -- LR) và Bảng~27, 33 (Adult Income -- ANN).
+Để kiểm chứng mức độ tái lập một cách chặt chẽ, Bảng~\ref{tab:compare_paper_adult} và Bảng~\ref{tab:compare_paper_stab_ann} đặt song song kết quả tự chạy của nhóm với số liệu công bố trong bài báo \textbf{OpenXAI phiên bản 2024} (\texttt{arXiv:2206.11104v5}~\cite{agarwal2024openxai}), tương ứng với Bảng~3 (Adult Income -- LR), Bảng~4--5 (Stability -- LR) và Bảng~27, 33 (Adult Income -- ANN).
 
 \begin{table}[H]
 \centering
-\caption{Đối chiếu kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo OpenXAI 2024 (Table~3~\cite{agarwal2024openxai}) và thực nghiệm tái lập của nhóm.}
+\caption{So sánh kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo gốc~\cite{agarwal2024openxai} (Table~3) và thực nghiệm tái lập của nhóm.}
 \label{tab:compare_paper_adult}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccccccc}
 \toprule
 \multirow{2}{*}{\textbf{Phương pháp}} & \multicolumn{2}{c}{\textbf{PRA ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{FA ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{SA ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{PGI ($\uparrow$)}} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
- & Bản 2024 & Nhóm & Bản 2024 & Nhóm & Bản 2024 & Nhóm & Bản 2024 & Nhóm \\
+ & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm \\
 \midrule
 Random (Control) & 0.501 & 0.501 & 0.188 & 0.188 & 0.093 & 0.093 & 0.043 & 0.043 \\
 VanillaGrad (grad) & 1.000 & 1.000 & 0.999 & 0.999 & 0.999 & 0.999 & 0.124 & 0.124 \\
@@ -773,14 +773,14 @@ LIME & 0.881 & 0.881 & 0.924 & 0.924 & 0.924 & 0.924 & 0.126 & 0.126 \\
 
 \begin{table}[H]
 \centering
-\caption{Đối chiếu độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa OpenXAI 2024~\cite{agarwal2024openxai} và thực nghiệm tái lập của nhóm.}
+\caption{So sánh độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa bài báo gốc~\cite{agarwal2024openxai} và thực nghiệm tái lập của nhóm.}
 \label{tab:compare_paper_stab_ann}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccccccc}
 \toprule
 \multirow{2}{*}{\textbf{Phương pháp}} & \multicolumn{2}{c}{\textbf{Synth LR -- RIS ($\downarrow$)}} & \multicolumn{2}{c}{\textbf{Synth LR -- ROS ($\downarrow$)}} & \multicolumn{2}{c}{\textbf{Adult ANN -- PGI ($\uparrow$)}} & \multicolumn{2}{c}{\textbf{Adult ANN -- RIS ($\downarrow$)}} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
- & Bản 2024 & Nhóm & Bản 2024 & Nhóm & Bản 2024 & Nhóm & Bản 2024 & Nhóm \\
+ & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm & Gốc & Nhóm \\
 \midrule
 Random (Control) & 11.58 & 11.58 & 12.34 & 12.34 & 0.069 & 0.069 & 12.95 & 12.95 \\
 VanillaGrad (grad) & 2.49 & 2.49 & 0.85 & 0.84 & 0.230 & 0.230 & 5.73 & 5.73 \\
@@ -794,11 +794,11 @@ LIME & 9.10 & 9.13 & 12.17 & 12.04 & 0.230 & 0.230 & 10.83 & -- \\
 \end{adjustbox}
 \end{table}
 
-Từ Bảng~\ref{tab:compare_paper_adult}, Bảng~\ref{tab:compare_paper_stab_ann} cùng đối chiếu mở rộng trên HELOC (Table~2), German Credit (Table~5) và bốn tập dữ liệu bổ sung trong Phụ lục~A (Table~8, 9, 18, 19 của~\cite{agarwal2024openxai}), nhóm rút ra ba nhận xét quan trọng:
+Từ Bảng~\ref{tab:compare_paper_adult}, Bảng~\ref{tab:compare_paper_stab_ann} cùng phần đối chiếu mở rộng trên các tập HELOC (Table~2), German Credit (Table~5) và bốn tập dữ liệu bổ sung trong Phụ lục~A (Table~8, 9, 18, 19 của~\cite{agarwal2024openxai}), nhóm rút ra ba nhận xét chính:
 \begin{itemize}
-    \item \textbf{Độ trùng khớp gần như tuyệt đối với phiên bản OpenXAI 2024:} Trên toàn bộ các độ đo độ trung thực (PRA, FA, RA, SA, SRA, PGU, PGI) của cả mô hình LR (HELOC, Adult Income, COMPAS, GMSC, Heart, Pima) lẫn mô hình ANN (Adult Income), kết quả tái lập của nhóm khớp chính xác đến chữ số thập phân thứ ba so với số liệu công bố trong phiên bản \texttt{arXiv:2206.11104v5} (2024). Điều này xác nhận tính tái lập rất cao của hệ sinh thái OpenXAI khi sử dụng đúng kho mã nguồn và bộ siêu tham số chuẩn.
-    \item \textbf{Sai lệch vi mô không đáng kể ở nhóm độ ổn định và trường hợp biên:} Ở các chỉ số ổn định $\log(\text{RIS})$ và $\log(\text{ROS})$ (vốn phụ thuộc vào quá trình sinh $1.000$ điểm nhiễu nhỏ $\sigma = 10^{-5}$ và chọn $100$ điểm cùng nhãn), kết quả tái lập của nhóm khớp về thứ hạng và sát đến phần trăm so với bản 2024 (chỉ chênh lệch khoảng $0{,}01$--$0{,}19$ ở một vài mục như ROS của \texttt{ig} trên German Credit là $-1{,}01$ so với $-1{,}20$, hay ROS của \texttt{sg} trên Adult ANN là $16{,}73$ so với $17{,}08$ do sai khác phiên bản thư viện PyTorch/NumPy khi sinh số ngẫu nhiên). Riêng chỉ số RC của LIME trên Adult Income (LR) xuất hiện giá trị \texttt{NaN} ở thực nghiệm của nhóm (trong khi bản 2024 xử lý lọc mẫu phương sai bằng 0 để ra $0{,}876$).
-    \item \textbf{Ý nghĩa của việc cập nhật lên phiên bản 2024:} Trong phiên bản ban đầu năm 2022, các lỗi kỹ thuật như lệch dấu đạo hàm (khiến SA của \texttt{grad} và \texttt{ig} bị thấp bất thường) hay báo cáo RRS dư thừa trên LR đã từng gây khó hiểu khi phân tích. Phiên bản 2024 đã xử lý triệt để các vấn đề này, giúp kết quả lý thuyết (nhóm gradient thuần khôi phục đúng trọng số LR) và kết quả thực nghiệm thống nhất hoàn toàn.
+    \item \textbf{Độ trùng khớp rất cao với bài báo OpenXAI 2024:} Trên toàn bộ các độ đo trung thực (PRA, FA, RA, SA, SRA, PGU, PGI) của cả mô hình LR (HELOC, Adult Income, COMPAS, GMSC, Heart, Pima) lẫn mô hình ANN (Adult Income), kết quả tái lập của nhóm khớp chính xác đến chữ số thập phân thứ ba so với số liệu công bố trong phiên bản \texttt{arXiv:2206.11104v5}. Điều này khẳng định khả năng tái lập rất tốt của khung đánh giá OpenXAI khi sử dụng đúng mã nguồn và bộ siêu tham số chuẩn.
+    \item \textbf{Chênh lệch nhỏ không đáng kể ở nhóm độ ổn định:} Đối với các chỉ số ổn định $\log(\text{RIS})$ và $\log(\text{ROS})$ (vốn phụ thuộc vào bước sinh $1.000$ điểm nhiễu nhỏ với $\sigma = 10^{-5}$ và chọn lọc $100$ điểm cùng nhãn), kết quả của nhóm vẫn giữ nguyên thứ hạng và bám rất sát số liệu gốc. Mức chênh lệch chỉ rơi vào khoảng $0{,}01$--$0{,}19$ ở một vài mục (ví dụ ROS của \texttt{ig} trên German Credit là $-1{,}01$ so với $-1{,}20$, hay ROS của \texttt{sg} trên Adult ANN là $16{,}73$ so với $17{,}08$) do khác biệt nhỏ về phiên bản thư viện PyTorch và NumPy khi sinh số ngẫu nhiên. Riêng chỉ số RC của LIME trên Adult Income (LR) xuất hiện giá trị \texttt{NaN} trong lần chạy của nhóm do có mẫu mang phương sai bằng 0 (trong khi bài báo gốc đã lọc bỏ các mẫu này để ra kết quả $0{,}876$).
+    \item \textbf{Hiệu quả từ những cải tiến ở phiên bản 2024:} Ở phiên bản đầu tiên năm 2022, một số lỗi kỹ thuật như lệch dấu đạo hàm (khiến SA của \texttt{grad} và \texttt{ig} bị thấp bất thường) hay báo cáo dư thừa chỉ số RRS trên mô hình LR từng gây khó khăn khi phân tích kết quả. Phiên bản 2024 đã khắc phục hoàn toàn các hạn chế này, giúp lý thuyết (nhóm gradient thuần khôi phục đúng trọng số của mô hình LR) và kết quả thực nghiệm thống nhất với nhau.
 \end{itemize}
 
 % ========================================================

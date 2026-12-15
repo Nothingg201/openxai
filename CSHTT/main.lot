@@ -10,8 +10,8 @@
 \contentsline {table}{\numberline {3.2}{\ignorespaces Kết quả tái lập độ trung thực (Faithfulness) trên tập dữ liệu Adult Income với mô hình LR.}}{24}{table.3.2}%
 \contentsline {table}{\numberline {3.3}{\ignorespaces Kết quả tái lập độ ổn định ($\log (\text {RIS})$ và $\log (\text {ROS})$) của cả 7 phương pháp trên tập Synthetic Gaussian và German Credit với mô hình LR (càng nhỏ càng tốt).}}{25}{table.3.3}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces Kết quả tái lập độ trung thực dự đoán và độ ổn định trên tập Adult Income với mô hình ANN.}}{26}{table.3.4}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Đối chiếu kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo OpenXAI 2024 (Table~3~\cite {agarwal2024openxai}) và thực nghiệm tái lập của nhóm.}}{27}{table.3.5}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Đối chiếu độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa OpenXAI 2024~\cite {agarwal2024openxai} và thực nghiệm tái lập của nhóm.}}{27}{table.3.6}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces So sánh kết quả độ trung thực trên tập Adult Income (mô hình LR) giữa bài báo gốc~\cite {agarwal2024openxai} (Table~3) và thực nghiệm tái lập của nhóm.}}{27}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces So sánh độ ổn định trên Synthetic (LR, Table~4) và kết quả trên Adult Income (ANN, Table~27 \& 33) giữa bài báo gốc~\cite {agarwal2024openxai} và thực nghiệm tái lập của nhóm.}}{27}{table.3.6}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {4.1}{\ignorespaces So sánh thời gian sinh giải thích và độ trung thực PGI theo số lượng mẫu nhiễu ($n_{\text {samples}}$) trên tập Pima (LR, 100 mẫu kiểm thử).}}{30}{table.4.1}%
 \contentsline {table}{\numberline {4.2}{\ignorespaces Kết quả mở rộng đánh giá mô hình Random Forest trên tập Adult Income ($n_{\text {test}} = 1.000$, Accuracy $= 84{,}70\%$).}}{32}{table.4.2}%
